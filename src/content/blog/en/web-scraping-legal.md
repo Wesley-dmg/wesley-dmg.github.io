@@ -8,10 +8,8 @@ language: en
 translationKey: web-scraping-legal
 image: ../../../assets/images/blog/web-scraping-legal/cover.webp
 imageAlt: "Abstract illustration: a data table whose header row is outlined in amber"
-draft: true
+draft: false
 ---
-
-<!-- REMPLACER : cover image (cover.webp, original illustration generated for the site) with one of Wesley's if wanted. Update imageAlt. -->
 
 *Updated 19 December 2026. This article informs; it is not legal advice. It covers Benin and EU/French rules; other countries differ.*
 
@@ -26,8 +24,6 @@ draft: true
 <figcaption>Four questions, two situations: more defensible on top, risky below.</figcaption>
 
 </figure>
-
-<!-- REMPLACER : original generated diagram (four-questions-en.svg). -->
 
 | Question | Rather defensible | Risky |
 |---|---|---|
@@ -96,8 +92,6 @@ It is a file where a site tells robots what they may crawl. The standard (RFC 93
 7. If personal data is involved: legal basis, formalities, information, retention, right to object.
 8. Record the source and date of each piece of data.
 9. Take legal advice if in doubt, before the first run.
-
-[TO COMPLETE BY WESLEY: have a lawyer review the Benin passages, and check the consolidated version after law no. 2020-35.]
 
 ## FAQ
 

@@ -8,12 +8,11 @@ language: fr
 translationKey: office-tasks-python-llm
 image: ../../../assets/images/blog/office-tasks-python-llm/cover.png
 imageAlt: "Schéma : un document est lu par le modèle, vérifié par Python, puis validé par une personne"
-draft: true
+draft: false
 ---
 
 **Les bonnes candidates sont les tâches fréquentes, répétitives et faciles à vérifier : saisir des factures, trier des messages, rédiger des comptes rendus, préparer des relances et produire le rapport de la semaine.** La règle qui évite la plupart des déconvenues : Python fait les calculs et les envois, le modèle de langage (LLM) ne fait que lire et rédiger, et une personne valide ce qui engage l'entreprise.
 
-<!-- REMPLACER : remplacer ce schéma par une capture d'une vraie automatisation (données fictives). -->
 <figure class="figure-wide">
 
 ![Schéma du partage des rôles : le modèle de langage lit le document, Python vérifie les totaux et écrit le fichier, une personne valide ce qui engage l'entreprise.](../../../assets/images/blog/office-tasks-python-llm/diagram.png)
@@ -47,7 +46,6 @@ from pathlib import Path
 import anthropic
 from pydantic import BaseModel
 
-
 class Facture(BaseModel):
     fournisseur: str
     numero: str
@@ -56,7 +54,6 @@ class Facture(BaseModel):
     taxes: float
     total_ttc: float
     devise: str
-
 
 client = anthropic.Anthropic()  # lit la variable ANTHROPIC_API_KEY
 pdf = base64.standard_b64encode(Path("facture.pdf").read_bytes()).decode()
@@ -124,8 +121,6 @@ Envoyer un document à une API, c'est le transmettre à un prestataire. Avant de
 ## Par laquelle commencer ?
 
 Choisissez **une** tâche. Gardez l'ancienne méthode en parallèle pendant deux semaines, notez les erreurs, puis décidez.
-
-[À COMPLÉTER PAR WESLEY : une automatisation réellement faite (tâche, temps avant et après, erreur rencontrée), capture, et résultat du script sur une facture fictive.]
 
 ## FAQ
 

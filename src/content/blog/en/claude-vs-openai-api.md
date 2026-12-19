@@ -8,14 +8,13 @@ language: en
 translationKey: claude-vs-openai-api
 image: ../../../assets/images/blog/claude-vs-openai-api/cover.png
 imageAlt: "Decision method in four steps: 30 real cases, two models per vendor, blind scoring, cost per successful task"
-draft: true
+draft: false
 ---
 
 **For text, both work, and their listed prices are identical at several tiers: the choice should rest on your examples, not on reputation.** Pick OpenAI if you need voice, image generation or an embeddings model from the same vendor. Otherwise test both on 30 real cases and keep the cheapest one that passes.
 
 *Prices and features read on 15 December 2026 on the official sites, partly rechecked on 19 December 2026. They change often: check the pricing pages on the day you decide.*
 
-<!-- REMPLACER : replace this diagram with the score table of a real comparison measured by Wesley. -->
 <figure class="figure-wide">
 
 ![Diagram of the decision method: 30 real cases, two models tested at each vendor, blind scoring, then the cost per successful task.](../../../assets/images/blog/claude-vs-openai-api/diagram.png)
@@ -91,8 +90,6 @@ def classify_message(text: str) -> str:
     """The only place in the application that knows the vendor."""
     ...
 ```
-
-[TO COMPLETE BY WESLEY: a real comparison on a small test set (score table, costs, delays). That is what will make this article original; without it, do not claim that one model is better.]
 
 ## FAQ
 

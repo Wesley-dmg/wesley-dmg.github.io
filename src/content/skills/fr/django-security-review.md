@@ -7,7 +7,7 @@ language: fr
 translationKey: django-security-review
 category: skill
 license: "CC BY 4.0 (texte), MIT (code)"
-draft: true
+draft: false
 ---
 
 Examiner le code Django au regard des protections documentées par le framework, puis rapporter des constats concrets. Chaque constat donne le fichier et la ligne, le risque en une phrase et le correctif le plus petit. Ne jamais signaler un risque que l'on ne peut pas montrer dans le code.

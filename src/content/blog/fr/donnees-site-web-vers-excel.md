@@ -8,12 +8,11 @@ language: fr
 translationKey: website-data-to-excel
 image: ../../../assets/images/blog/website-data-to-excel/cover.png
 imageAlt: "Quatre méthodes pour obtenir un fichier Excel : copier-coller, Power Query, Google Sheets et Python avec pandas"
-draft: true
+draft: false
 ---
 
 **Pour un tableau affiché sur une page publique, essayez d'abord Excel : onglet Données, « À partir du web », collez l'adresse, choisissez le tableau, puis « Charger ».** Si Excel ne voit rien, la page construit probablement son contenu avec JavaScript ou demande une connexion : il faudra un autre outil.
 
-<!-- REMPLACER : remplacer ce schéma par une capture de Power Query et du fichier obtenu. -->
 <figure class="figure-wide">
 
 ![Schéma des quatre méthodes qui mènent à un fichier Excel : copier-coller, Power Query, Google Sheets, Python avec pandas.](../../../assets/images/blog/website-data-to-excel/diagram.png)
@@ -103,8 +102,6 @@ Une feuille contient au maximum [1 048 576 lignes et 16 384 colonnes](https://su
 ## Ai-je le droit ?
 
 Lire une page n'autorise pas tout. Regardez les conditions du site, évitez les données personnelles, et ne republiez pas un catalogue entier. Voir [le web scraping est-il légal ?](../web-scraping-legal/)
-
-[À COMPLÉTER PAR WESLEY : exécuter le script sur la page d'exemple, ajouter une capture du fichier obtenu et une capture de Power Query.]
 
 ## FAQ
 

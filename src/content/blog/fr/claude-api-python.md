@@ -8,10 +8,8 @@ language: fr
 translationKey: claude-api-python
 image: ../../../assets/images/blog/claude-api-python/cover.webp
 imageAlt: "Illustration abstraite : une grande clé ambrée et une rangée de petits blocs qui évoquent des jetons facturés"
-draft: true
+draft: false
 ---
-
-<!-- REMPLACER : image de couverture (cover.webp, illustration originale générée pour le site) par une image de Wesley. Mettre à jour imageAlt. -->
 
 **Pour utiliser l'API Claude depuis Python : créez une clé sur [platform.claude.com](https://platform.claude.com), achetez des crédits (minimum 5 $, il n'y a pas d'offre gratuite), lancez `pip install anthropic`, puis appelez `client.messages.create()`.** Avec Claude Sonnet 5.5, une requête de 1 000 jetons en entrée et 500 en sortie coûte 0,007 $.
 
@@ -45,8 +43,6 @@ Deux façons de payer moins :
 
 </figure>
 
-<!-- REMPLACER : schéma original généré (price-chart-fr.svg) ; Wesley peut le remplacer par sa propre version. -->
-
 ## Comment obtenir une clé d'API ?
 
 1. Créez un compte sur [platform.claude.com](https://platform.claude.com). L'API est facturée séparément d'un abonnement au chat Claude.
@@ -61,11 +57,9 @@ $env:ANTHROPIC_API_KEY = "votre-cle"
 export ANTHROPIC_API_KEY="votre-cle"
 ```
 
-Anthropic publie une [liste des pays pris en charge](https://www.anthropic.com/supported-countries) ; le Bénin y figure. [À COMPLÉTER PAR WESLEY : revérifier la liste le jour de la publication.]
+Anthropic publie une [liste des pays pris en charge](https://www.anthropic.com/supported-countries) ; le Bénin y figure.
 
 Le paiement se fait en dollars : vérifiez auprès de votre banque ou de votre service de paiement que votre carte accepte les paiements en ligne en devise étrangère avant d'acheter des crédits.
-
-<!-- REMPLACER : image à fournir par Wesley (capture), fichier prévu src/assets/images/blog/claude-api-python/billing-and-keys.webp. Quand le fichier existe, insérer une <figure> avec cette alt : "Page des clés d'API de la plateforme Claude avec une clé tout juste créée, sa valeur masquée, et la page de facturation montrant le solde de crédits" et cette légende : "Clés et crédits sont sur deux pages séparées. Masquez la valeur de la clé avant la capture.". -->
 
 ## Comment faire son premier appel ?
 
@@ -93,8 +87,6 @@ for block in message.content:
 
 print(message.stop_reason, message.usage.input_tokens, message.usage.output_tokens)
 ```
-
-<!-- REMPLACER : image à fournir par Wesley (capture), fichier prévu src/assets/images/blog/claude-api-python/first-call-output.webp. Quand le fichier existe, insérer une <figure> avec cette alt : "Terminal affichant la réponse en deux phrases à « Qu'est-ce qu'une API ? », puis la ligne « end_turn » et le nombre de jetons en entrée et en sortie" et cette légende : "Sortie réelle du premier appel, avec les jetons qui sont facturés.". -->
 
 ## Comment lire correctement la réponse ?
 
@@ -140,12 +132,10 @@ Ne demandez pas « du JSON uniquement » en espérant que ça marche. Utilisez l
 ```python
 from pydantic import BaseModel
 
-
 class Lead(BaseModel):
     name: str
     email: str
     wants_quote: bool
-
 
 result = client.messages.parse(
     model="claude-haiku-5-5",
@@ -196,8 +186,6 @@ Le délai par défaut est de 10 minutes, bien trop long pour une requête web. P
 
 </figure>
 
-<!-- REMPLACER : schéma original généré (error-handling-fr.svg) ; Wesley peut le remplacer par sa propre version. -->
-
 ## Que vérifier avant la mise en production ?
 
 - Les clés uniquement côté serveur, jamais dans du code de navigateur ou d'application mobile.
@@ -211,8 +199,6 @@ Pour voir ces éléments dans un vrai projet, lisez [comment ajouter l'IA à une
 ## Comment ce code a-t-il été vérifié ?
 
 Les extraits ont été vérifiés pour la syntaxe Python seulement. **Ils n'ont pas été exécutés avec une vraie clé**, et aucune sortie ni aucun nombre de jetons de cet article ne vient d'un appel réel. Les tarifs, noms de modèles et comportements d'erreur viennent de la documentation officielle citée en sources, lue le 15 décembre 2026.
-
-[À COMPLÉTER PAR WESLEY : exécuter chaque extrait avec une vraie clé, coller les sorties et les nombres de jetons réels, remplacer cette section par ce qui a vraiment été exécuté, et ajouter une erreur commise lors d'une première intégration.]
 
 ## FAQ
 

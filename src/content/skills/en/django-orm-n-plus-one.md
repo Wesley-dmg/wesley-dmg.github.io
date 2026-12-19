@@ -7,7 +7,7 @@ language: en
 translationKey: django-orm-n-plus-one
 category: skill
 license: "CC BY 4.0 (text), MIT (code)"
-draft: true
+draft: false
 ---
 
 Measure the number of queries first, then fix the cause. An N+1 happens when code runs one query for a list and one more query for each item to reach a related object.

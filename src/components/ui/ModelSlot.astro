@@ -1,0 +1,105 @@
+---
+// Machine à sous des modèles d'IA : tirage aléatoire, lancée quand elle devient visible, puis à la demande.
+// Les noms viennent du CV et de ragkit ; logos officiels, voir src/assets/logos/LICENSE.txt.
+import { useTranslations, type Lang } from '../../i18n/utils';
+import claude from '../../assets/logos/claude.svg';
+import gemini from '../../assets/logos/gemini.svg';
+import groq from '../../assets/logos/groq.svg';
+import openai from '../../assets/logos/openai.svg';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const models = [
+  { name: 'Claude', logo: claude },
+  { name: 'OpenAI', logo: openai },
+  { name: 'Gemini', logo: gemini },
+  { name: 'Groq', logo: groq },
+];
+const reels = [0, 1, 2];
+---
+
+<section class="border-t border-glass-border py-16 text-center" aria-labelledby="slot-title" data-slot>
+  <p class="hud-tag">// {t('home.slot.tag')}</p>
+  <h2 id="slot-title" class="mt-3 text-3xl font-semibold md:text-4xl">{t('home.slot.title')}</h2>
+  <p class="mx-auto mt-4 max-w-2xl text-muted">{t('home.slot.text')}</p>
+
+  <div class="mt-8 flex justify-center gap-3 md:gap-5" aria-hidden="true">
+    {reels.map((reel) => (
+      <div class="glass reel" data-reel>
+        {models.map((model, index) => (
+          <div class="symbol" data-symbol={model.name} hidden={index !== reel}>
+            <img src={model.logo.src} width="48" height="48" alt="" loading="lazy" />
+            <span class="mt-2 font-mono text-xs tracking-widest uppercase">{model.name}</span>
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+
+  <p class="mt-5 min-h-6 font-mono text-sm text-muted" aria-live="polite" data-result data-same={t('home.slot.same')}></p>
+  <button type="button" data-spin class="mt-4 cursor-pointer rounded-lg border border-cyan px-6 py-3 font-mono text-sm font-semibold tracking-widest text-cyan uppercase transition hover:bg-cyan hover:text-bg">
+    {t('home.slot.button')}
+  </button>
+</section>
+
+<style>
+  .reel { display: flex; width: 6.5rem; height: 7rem; align-items: center; justify-content: center; overflow: hidden; }
+  .symbol { display: flex; flex-direction: column; align-items: center; }
+  .symbol[hidden] { display: none; }
+  .reel.spinning .symbol { animation: roll 0.09s linear infinite; }
+  @keyframes roll { from { transform: translateY(-1.5rem); opacity: 0.4; } to { transform: translateY(1.5rem); opacity: 0.4; } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-slot]');
+  if (root) {
+    const reels = [...root.querySelectorAll<HTMLElement>('[data-reel]')];
+    const button = root.querySelector<HTMLButtonElement>('[data-spin]')!;
+    const result = root.querySelector<HTMLElement>('[data-result]')!;
+    const symbolsOf = (reel: HTMLElement) => [...reel.querySelectorAll<HTMLElement>('[data-symbol]')];
+    const show = (reel: HTMLElement, index: number) => symbolsOf(reel).forEach((symbol, i) => (symbol.hidden = i !== index));
+    const random = (max: number) => Math.floor(Math.random() * max);
+
+    const spin = () => {
+      const still = document.documentElement.dataset.motion === 'reduced';
+      button.disabled = true;
+      result.textContent = '';
+      const picks = reels.map((reel) => random(symbolsOf(reel).length));
+      reels.forEach((reel, position) => {
+        const stop = () => {
+          reel.classList.remove('spinning');
+          show(reel, picks[position]);
+          if (position === reels.length - 1) {
+            const names = picks.map((pick, i) => symbolsOf(reels[i])[pick].dataset.symbol);
+            const same = names.every((name) => name === names[0]);
+            result.textContent = same ? `${result.dataset.same} ${names[0]}` : names.join(' + ');
+            button.disabled = false;
+          }
+        };
+        if (still) return stop();
+        reel.classList.add('spinning');
+        const timer = window.setInterval(() => show(reel, random(symbolsOf(reel).length)), 90);
+        window.setTimeout(() => {
+          window.clearInterval(timer);
+          stop();
+        }, 900 + position * 450);
+      });
+    };
+
+    button.addEventListener('click', spin);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          spin();
+        }
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(root);
+  }
+</script>

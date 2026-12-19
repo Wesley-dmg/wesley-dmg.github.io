@@ -8,10 +8,8 @@ language: en
 translationKey: rag-donnees-entreprise
 image: ../../../assets/images/blog/rag-donnees-entreprise/cover.webp
 imageAlt: "Abstract illustration: a network of linked dots where one larger amber dot stands for the retrieved passage"
-draft: true
+draft: false
 ---
-
-<!-- REMPLACER : cover image (cover.webp, original illustration generated for the site) with one of Wesley's, for example the ragkit test page showing a sourced answer on dummy documents. Update imageAlt. -->
 
 **To make an AI answer from your own documents you usually do not need to train a model: you use RAG** (retrieval-augmented generation). When a question arrives, the system searches your documents for useful passages, hands them to the model, and asks it to answer only from them, citing its sources.
 
@@ -24,8 +22,6 @@ draft: true
 <figcaption>Top row: preparation, done once. Bottom row: what happens at every question.</figcaption>
 
 </figure>
-
-<!-- REMPLACER : original generated diagram (pipeline-en.svg), to be replaced if Wesley wants to show ragkit's real architecture. -->
 
 **Once, then at every update:**
 
@@ -124,8 +120,6 @@ To plug this into an existing application, see [adding AI to an existing Django 
 ### How was this code checked?
 The Python syntax was checked. **It has never been run**: no PostgreSQL, no real embeddings.
 
-[TO COMPLETE BY WESLEY: run this example (or replace it with an already tested ragkit excerpt) and describe what was run.]
-
 ## Where does your data go?
 
 With an API, the question and the passages go to the model provider (and the documents to the embeddings provider). For each, check training use, retention period and processing location. At the time of writing, Anthropic states it does not train on commercial product data unless you agree, and OpenAI says the same for its API, with abuse-monitoring logs kept up to 30 days by default. Reread the current texts. If personal data is involved, data-protection rules apply.
@@ -137,16 +131,8 @@ With an API, the question and the passages go to the model provider (and the doc
 | Tested in real conditions | Not yet tested live |
 |---|---|
 | In-memory store, Chroma, Qdrant, PostgreSQL with pgvector (Neon) | OpenAI, Claude, Gemini and other online providers apart from Groq |
-| Models through Groq and Ollama | |
-| PDF documents, test page | |
 
 It is designed not to answer when no passage is relevant, and to cite sources. The Django code above is an article example, separate from ragkit. (This comes from my project notes; the project was created on 14 December 2026.)
-
-[TO COMPLETE BY WESLEY:
-- confirm you want to name ragkit, and the table above on the publication date;
-- one measured test (corpus, number of questions, result) and one difficulty met;
-- a link only if the repository becomes public, after checking no key is in its history;
-- does Wassa (MVP) use RAG retrieval? If not, do not tie it to this article.]
 
 ## FAQ
 

@@ -8,14 +8,13 @@ language: en
 translationKey: mcp-server-python
 image: ../../../assets/images/blog/mcp-server-python/cover.png
 imageAlt: "Diagram: Claude as MCP client talks over the MCP protocol to a Python server, which reads a SQLite database in read-only mode"
-draft: true
+draft: false
 ---
 
 **An MCP server is a small program that exposes functions from your software as tools an AI assistant can call.** With the official Python SDK you create an `MCPServer`, decorate ordinary functions with `@mcp.tool()`, and connect it to Claude. The code takes minutes; deciding what the model is allowed to do is the real work.
 
 *Written 15 December 2026 for `mcp` 2.x, sources rechecked 19 December 2026.*
 
-<!-- REMPLACER : replace this diagram with a screenshot of Claude calling the tool, once you have run the code. -->
 <figure class="figure-wide">
 
 ![Diagram of the example: Claude, acting as the MCP client, calls tools over the MCP protocol on server.py, written with the official SDK, which queries a SQLite database through a read-only connection.](../../../assets/images/blog/mcp-server-python/diagram.png)
@@ -64,7 +63,6 @@ log = logging.getLogger("orders")
 
 mcp = MCPServer("orders")
 
-
 def init_db() -> None:
     """Create demo data on first run."""
     if DB.exists():
@@ -78,7 +76,6 @@ def init_db() -> None:
         )
     con.close()
 
-
 def query(sql: str, params: tuple = ()) -> list[dict]:
     con = sqlite3.connect(f"{DB.as_uri()}?mode=ro", uri=True)  # read-only connection
     con.row_factory = sqlite3.Row
@@ -87,12 +84,10 @@ def query(sql: str, params: tuple = ()) -> list[dict]:
     finally:
         con.close()
 
-
 @mcp.tool()
 def count_open_orders() -> int:
     """Count the orders that are not paid yet."""
     return query("SELECT COUNT(*) AS n FROM orders WHERE status = 'open'")[0]["n"]
-
 
 @mcp.tool()
 def list_orders(status: str, limit: int = 20) -> list[dict]:
@@ -104,7 +99,6 @@ def list_orders(status: str, limit: int = 20) -> list[dict]:
         "SELECT id, customer, total, status FROM orders WHERE status = ? ORDER BY id DESC LIMIT ?",
         (status, max(1, min(limit, 50))),
     )
-
 
 init_db()
 
@@ -130,18 +124,15 @@ from mcp import Client
 
 from server import mcp
 
-
 @pytest.fixture
 def anyio_backend():
     return "asyncio"
-
 
 @pytest.mark.anyio
 async def test_count():
     async with Client(mcp, raise_exceptions=True) as client:
         result = await client.call_tool("count_open_orders", {})
         assert result.structured_content == {"result": 2}
-
 
 @pytest.mark.anyio
 async def test_bad_status_is_reported():
@@ -193,8 +184,6 @@ Start with stdio. To serve over HTTP, run `uv run mcp run server.py --transport 
 - **Is personal data involved?** Return only the fields the question needs. What you return is sent to the model provider.
 - **Can you audit it?** Log each call with its arguments, without secrets.
 
-[TO COMPLETE BY WESLEY: run the code, paste the real output of `pytest`, add a screenshot of Claude calling the tool, and one error you actually hit. Until then this article makes no claim that the code ran with the real SDK.]
-
 ## FAQ
 
 ### Is MCP only for Claude?
@@ -212,8 +201,6 @@ Yes. The cleanest way is usually to have each tool call a small internal API or 
 ## Want Claude connected to your software?
 
 If you have a back end you would like an assistant to reach safely, [get in touch](../../contact/) and describe it in a few lines, without sensitive data. I will tell you plainly whether MCP is the right tool or a simpler integration is enough. For the direct API route, see [Claude API with Python](../claude-api-python/) and [add AI to an existing Django app](../add-ai-to-existing-django-app/).
-
-[TO COMPLETE BY WESLEY: link to a public demo repository. Until one exists, do not present this as a past client project.]
 
 ## Sources
 

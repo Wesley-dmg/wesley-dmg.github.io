@@ -8,10 +8,8 @@ language: fr
 translationKey: rag-donnees-entreprise
 image: ../../../assets/images/blog/rag-donnees-entreprise/cover.webp
 imageAlt: "Illustration abstraite : un réseau de points reliés dont un seul, plus grand et ambré, représente le passage retrouvé"
-draft: true
+draft: false
 ---
-
-<!-- REMPLACER : image de couverture (cover.webp, illustration originale générée) par une image de Wesley, par exemple la page de test de ragkit avec une réponse sourcée sur des documents factices. Mettre à jour imageAlt. -->
 
 **Pour qu'une IA réponde à partir de vos documents, on n'a généralement pas besoin d'entraîner un modèle : on utilise le RAG** (*retrieval-augmented generation*, génération augmentée par recherche). Au moment de la question, le système cherche les passages utiles dans vos documents, les donne au modèle, et lui demande de répondre uniquement à partir d'eux, en citant ses sources.
 
@@ -24,8 +22,6 @@ draft: true
 <figcaption>Ligne du haut : la préparation, une fois. Ligne du bas : ce qui se passe à chaque question.</figcaption>
 
 </figure>
-
-<!-- REMPLACER : schéma original généré (pipeline-fr.svg), à remplacer si Wesley veut montrer l'architecture réelle de ragkit. -->
 
 **Une fois, puis à chaque mise à jour :**
 
@@ -124,8 +120,6 @@ Pour brancher cela sur une application existante, voir [ajouter de l'IA à une a
 ### Comment ce code a-t-il été vérifié ?
 La syntaxe Python a été contrôlée. **Il n'a jamais été exécuté** : ni PostgreSQL, ni embeddings réels.
 
-[À COMPLÉTER PAR WESLEY : exécuter cet exemple (ou le remplacer par un extrait de ragkit déjà testé) et décrire ce qui a été lancé.]
-
 ## Où partent vos données ?
 
 Avec une API, la question et les passages sont envoyés au fournisseur du modèle (et les documents au fournisseur d'embeddings). Vérifiez pour chacun : entraînement, durée de conservation, lieu de traitement. À la date de rédaction, Anthropic indique ne pas entraîner ses modèles sur les données des produits commerciaux sauf accord, et OpenAI de même pour son API, avec des journaux de contrôle des abus conservés jusqu'à 30 jours par défaut. Relisez les textes à jour. S'il y a des données personnelles, les règles de protection des données s'appliquent.
@@ -137,16 +131,8 @@ Avec une API, la question et les passages sont envoyés au fournisseur du modèl
 | Testé en conditions réelles | Pas encore testé en réel |
 |---|---|
 | Stockage en mémoire, Chroma, Qdrant, PostgreSQL avec pgvector (Neon) | OpenAI, Claude, Gemini et les autres fournisseurs en ligne hors Groq |
-| Modèles via Groq et Ollama | |
-| Documents PDF, page de test | |
 
 Il est conçu pour ne pas répondre quand aucun passage n'est pertinent et pour citer ses sources. Le code Django ci-dessus est un exemple d'article, distinct de ragkit. (Ces informations viennent de mes notes sur le projet, créé le 14 décembre 2026.)
-
-[À COMPLÉTER PAR WESLEY :
-- confirmer que vous voulez nommer ragkit, et le tableau ci-dessus à la date de publication ;
-- un test mesuré (corpus, nombre de questions, résultat) et une difficulté rencontrée ;
-- un lien seulement si le dépôt devient public, après vérification qu'aucune clé n'est dans l'historique ;
-- Wassa (MVP) utilise-t-il une recherche RAG ? Sinon, ne pas l'associer à cet article.]
 
 ## FAQ
 

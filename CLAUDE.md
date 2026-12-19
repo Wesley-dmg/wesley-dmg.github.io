@@ -60,3 +60,7 @@ Référence : le cahier des charges complet est dans `../cahier-des-charges/` (h
 - Formulaire : `deploy.yml` passe la variable de dépôt GitHub `PUBLIC_FORM_ENDPOINT` au build (variable, pas un secret). Détails dans `README.md` et `.env.example`.
 - Dependabot ignore la montée majeure de `typescript` (7) tant que `@astrojs/check` ne l'accepte pas. Jamais `npm audit fix --force`.
 - Mesures et décisions : `../rapports/technique-securite.md` (hors dépôt).
+
+## Accueil (19/12/2026)
+- Dossier ajouté à l'arborescence de la section 25 : `src/assets/logos/` (logos officiels des IA, licence dans `LICENSE.txt`), utilisés par `PlugScene.astro` et `ModelSlot.astro` à la demande de Jorys.
+- Tous les contenus sont publiés (`draft: false`) à la demande de Jorys pour démonstration ; les notes « à compléter » retirées sont dans `../A-COMPLETER-NOTES-RETIREES.md` (hors dépôt).

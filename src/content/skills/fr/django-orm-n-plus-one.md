@@ -7,7 +7,7 @@ language: fr
 translationKey: django-orm-n-plus-one
 category: skill
 license: "CC BY 4.0 (texte), MIT (code)"
-draft: true
+draft: false
 ---
 
 Mesurer d'abord le nombre de requêtes, puis corriger la cause. Un N+1 survient quand le code lance une requête pour une liste, puis une requête de plus pour chaque élément afin d'atteindre un objet lié.

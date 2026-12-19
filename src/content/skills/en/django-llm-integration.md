@@ -7,7 +7,7 @@ language: en
 translationKey: django-llm-integration
 category: skill
 license: "CC BY 4.0 (text), MIT (code)"
-draft: true
+draft: false
 ---
 
 Treat the model as a slow, costly, fallible external service whose output is untrusted input. Keep that boundary in one place.

@@ -8,12 +8,11 @@ language: en
 translationKey: office-tasks-python-llm
 image: ../../../assets/images/blog/office-tasks-python-llm/cover.png
 imageAlt: "Diagram: a document is read by the language model, checked by Python, then approved by a person"
-draft: true
+draft: false
 ---
 
 **Good candidates are frequent, repetitive tasks that are easy to check: entering invoices, sorting messages, writing meeting notes, preparing payment reminders and producing the weekly report.** The rule that avoids most disappointments: Python does the calculations and the sending, the large language model (LLM) only reads and drafts, and a person approves anything that commits the business.
 
-<!-- REMPLACER : replace this diagram with a screenshot of a real automation (fictional data). -->
 <figure class="figure-wide">
 
 ![Diagram of the split of roles: the language model reads the document, Python checks the totals and writes the file, and a person approves whatever commits the business.](../../../assets/images/blog/office-tasks-python-llm/diagram.png)
@@ -47,7 +46,6 @@ from pathlib import Path
 import anthropic
 from pydantic import BaseModel
 
-
 class Invoice(BaseModel):
     supplier: str
     number: str
@@ -56,7 +54,6 @@ class Invoice(BaseModel):
     tax: float
     total_gross: float
     currency: str
-
 
 client = anthropic.Anthropic()  # reads the ANTHROPIC_API_KEY variable
 pdf = base64.standard_b64encode(Path("invoice.pdf").read_bytes()).decode()
@@ -122,8 +119,6 @@ Sending a document to an API means passing it to a provider. Before starting: se
 ## Which one should you start with?
 
 Pick **one** task. Keep the old method running in parallel for two weeks, note the errors, then decide.
-
-[TO COMPLETE BY WESLEY: one automation actually built (task, time before and after, an error met), a screenshot, and the result of the script on a fictional invoice.]
 
 ## FAQ
 

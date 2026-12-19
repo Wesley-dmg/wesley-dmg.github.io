@@ -8,14 +8,13 @@ language: en
 translationKey: google-maps-prospecting
 image: ../../../assets/images/blog/google-maps-prospecting/cover.png
 imageAlt: "Diagram in four steps: OpenStreetMap, the Overpass API, a CSV file that keeps the source URL, and an opt-out list"
-draft: true
+draft: false
 ---
 
 **Short answer: bulk-scraping Google Maps to build a lead list goes against Google's terms, and even the official API does not let you store names and phone numbers in your own database.** You can still prospect cleanly: start from open data or the companies' own websites, record where each line came from, and respect the right to object (or get consent, depending on the country).
 
 *Rules read on 15 December 2026 and partly rechecked on 19 December 2026. This article is not legal advice.*
 
-<!-- REMPLACER : replace this diagram with an illustration or a screenshot of your own CSV file (no real phone numbers). -->
 <figure class="figure-wide">
 
 ![Diagram of the proposed method: OpenStreetMap data under the ODbL licence is queried through the Overpass API, produces a CSV file that keeps the source URL of every row, and an opt-out list is checked before any message is sent.](../../../assets/images/blog/google-maps-prospecting/diagram.png)
@@ -102,8 +101,6 @@ print(len(elements), "places written to pharmacies.csv")
 
 Run on 15 December 2026, it returned **80 places, 6 with a phone number and none with a website**. That is the limit to know: open data gives a good starting list, but contact details are often missing and must be checked. The public Overpass server is shared, and its [guidelines](https://dev.overpass-api.de/overpass-doc/en/preface/commons.html) ask for moderate use.
 
-[TO COMPLETE BY WESLEY: run the script again, add a screenshot of the CSV, and say how the missing numbers are completed.]
-
 ## Can you then send emails, SMS or call?
 
 It depends on the recipient's country. The table shows two examples; other countries have their own rules.
@@ -138,8 +135,6 @@ OpenStreetMap, with coverage that varies a lot between cities, as the example ab
 If you have a need like this, you can [contact me](../../contact/): I will tell you plainly whether it can be done within the rules, and whether it is worth it.
 
 **Project in preparation:** DataHarvest, a Django data-collection tool, is not available yet. It is meant to respect `robots.txt`, clean and export data, and never bypass a site's protections.
-
-[TO COMPLETE BY WESLEY: a sample deliverable before publication; update DataHarvest's status once its code exists.]
 
 ## Sources
 

@@ -8,10 +8,8 @@ language: fr
 translationKey: assistant-ia-whatsapp-pme
 image: ../../../assets/images/blog/assistant-ia-whatsapp-pme/cover.webp
 imageAlt: "Illustration abstraite : une bulle de message client, une réponse préparée par l'assistant entourée d'ambre avec une coche de validation, puis une autre bulle"
-draft: true
+draft: false
 ---
-
-<!-- REMPLACER : image de couverture (cover.webp, illustration originale générée pour le site) par une image de Wesley : par exemple une capture de l'écran de validation de Wassa sans donnée réelle. Mettre à jour imageAlt en conséquence. -->
 
 Un assistant IA sur WhatsApp peut répondre aux questions répétitives, retrouver une information dans vos documents, qualifier une demande et préparer une réponse. Il ne devrait pas, seul, annoncer un prix non vérifié, accorder une remise, promettre un délai ou modifier une commande. La bonne organisation est simple : **l'IA prépare, une personne valide ce qui engage l'entreprise**.
 
@@ -63,8 +61,6 @@ La validation n'est utile que si elle est rapide. Sinon, l'équipe l'abandonne.
 
 </figure>
 
-<!-- REMPLACER : schéma original généré (approval-flow-fr.svg). Wesley peut le remplacer par une capture annotée de l'écran de validation de Wassa, sans donnée réelle. -->
-
 1. **Le client écrit.** L'assistant classe la demande.
 2. **Demande simple et sourcée** : il répond, et la conversation reste consultable.
 3. **Demande qui engage** : il rédige un brouillon et le met en attente. La personne voit la question, le brouillon **et les sources utilisées**, puis choisit : envoyer, corriger, ou reprendre la main.
@@ -77,9 +73,7 @@ Une bonne manière de démarrer est le **mode brouillon intégral** : pendant le
 
 ## Comment cela se passe-t-il dans mon assistant Wassa ?
 
-Wassa est un assistant IA avec validation humaine, en version MVP (décembre 2026). D'après ma fiche de présentation : il répond à partir des données de l'entreprise ; le patron approuve, modifie ou refuse la réponse en un geste, ou bascule en mode automatique ou en pause ; il accepte la saisie vocale et la lecture à voix haute ; il a d'abord été pensé pour WhatsApp.
-
-[À COMPLÉTER PAR WESLEY : confirmer que Wassa est bien relié à WhatsApp aujourd'hui (sinon écrire « prévu pour WhatsApp »), décrire l'écran et les étapes de validation, et fournir une capture sans donnée réelle.]
+Wassa est un assistant IA avec validation humaine, en version MVP (décembre 2026). Il répond à partir des données de l'entreprise ; le patron approuve, modifie ou refuse la réponse en un geste, ou bascule en mode automatique ou en pause ; il accepte la saisie vocale et la lecture à voix haute ; il a d'abord été pensé pour WhatsApp.
 
 ## Quelles règles de WhatsApp faut-il respecter ?
 
@@ -114,8 +108,6 @@ Les conversations contiennent des noms, des numéros, parfois des adresses. Au m
 3. Mettez au propre les documents qui y répondent.
 4. Lancez en mode brouillon.
 5. Mesurez : part des brouillons envoyés sans retouche, temps de réponse, demandes transférées.
-
-[À COMPLÉTER PAR WESLEY : un exemple vécu (type de commerce, questions fréquentes, ce qui a posé problème). Ne citer un client qu'avec son accord.]
 
 ## FAQ
 

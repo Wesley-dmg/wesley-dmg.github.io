@@ -8,18 +8,14 @@ language: en
 translationKey: web-scraping-python-exemple
 image: ../../../assets/images/blog/web-scraping-python-exemple/cover.webp
 imageAlt: "Abstract illustration: a table of collected data rows with an amber-outlined header"
-draft: true
+draft: false
 ---
-
-<!-- REMPLACER : cover image (cover.webp, original illustration generated for the site) with a screenshot by Wesley of the terminal and the CSV open in Excel. Update imageAlt. -->
 
 **For a page whose data is already in the HTML, Requests and BeautifulSoup are enough.** What separates a throwaway script from a reliable collection is not the library: it is delays, retries, reading `robots.txt`, checking the results and having a test.
 
 We collect the title, price, availability and address of the books on [books.toscrape.com](https://books.toscrape.com/), a fictional bookshop **built for practising scraping**.
 
 Result of the test run on 15 December 2026: **50 pages, 1,000 rows, 118 seconds**, with a one-second pause between pages. (That run used the French-named version of the script; the code below is the same script with English names, so rerun it before quoting the figures.)
-
-[TO COMPLETE BY WESLEY: rerun the script, put in your own measurement, add a screenshot of the terminal and of the file open in Excel, and the link to the public GitHub repository.]
 
 ## What should you check before coding?
 
@@ -47,8 +43,6 @@ On Linux or macOS: `source .venv/bin/activate`. In the `USER_AGENT` below, put a
 
 </figure>
 
-<!-- REMPLACER : original generated diagram (pipeline-en.svg). -->
-
 ```python
 """Collect the books of books.toscrape.com (a practice site) into a CSV."""
 import csv
@@ -70,7 +64,6 @@ FIELDS = ["title", "price_gbp", "in_stock", "url"]
 
 log = logging.getLogger("collect")
 
-
 def make_session() -> requests.Session:
     session = requests.Session()
     session.headers["User-Agent"] = USER_AGENT
@@ -83,7 +76,6 @@ def make_session() -> requests.Session:
     session.mount("https://", HTTPAdapter(max_retries=retry))
     return session
 
-
 def load_robots(session: requests.Session) -> RobotFileParser:
     robots = RobotFileParser()
     response = session.get(urljoin(BASE, "robots.txt"), timeout=10)
@@ -93,7 +85,6 @@ def load_robots(session: requests.Session) -> RobotFileParser:
         response.raise_for_status()  # server error: hold back
         robots.parse(response.text.splitlines())
     return robots
-
 
 def parse_page(html: str, page_url: str) -> tuple[list[dict], str | None]:
     soup = BeautifulSoup(html, "html.parser")
@@ -109,7 +100,6 @@ def parse_page(html: str, page_url: str) -> tuple[list[dict], str | None]:
         })
     next_link = soup.select_one("li.next a")
     return rows, urljoin(page_url, next_link["href"]) if next_link else None
-
 
 def crawl(max_pages: int) -> list[dict]:
     session = make_session()
@@ -132,13 +122,11 @@ def crawl(max_pages: int) -> list[dict]:
             time.sleep(DELAY)
     return rows
 
-
 def write_csv(rows: list[dict], path: str) -> None:
     with open(path, "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.DictWriter(f, fieldnames=FIELDS, delimiter=";")
         writer.writeheader()
         writer.writerows(rows)
-
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(message)s")
@@ -183,7 +171,6 @@ HTML = """
 <li class="next"><a href="page-3.html">next</a></li>
 """
 
-
 def test_parse_page():
     rows, next_url = parse_page(HTML, "https://books.toscrape.com/catalogue/page-2.html")
     assert rows == [{
@@ -201,8 +188,6 @@ pytest
 
 ### How was this code checked?
 The French-named script was run on 15 December 2026 (Python 3.12, requests 2.34.2, beautifulsoup4 4.15.0): 50 pages, 1,000 rows, 118 s. For the test, the function was called directly; **`pytest` itself was not run**. The English renaming has not been run separately.
-
-[TO COMPLETE BY WESLEY: run `collect.py` and `pytest` from this version and note the results.]
 
 ## And for a real project?
 

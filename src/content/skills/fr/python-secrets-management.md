@@ -7,7 +7,7 @@ language: fr
 translationKey: python-secrets-management
 category: skill
 license: "CC BY 4.0 (texte), MIT (code)"
-draft: true
+draft: false
 ---
 
 Un secret qui atteint un dépôt, un journal ou un navigateur doit être considéré comme fuité. Garder les secrets dans l'environnement, faire échouer bruyamment le démarrage quand l'un manque, et savoir faire une rotation.

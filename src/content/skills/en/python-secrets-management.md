@@ -7,7 +7,7 @@ language: en
 translationKey: python-secrets-management
 category: skill
 license: "CC BY 4.0 (text), MIT (code)"
-draft: true
+draft: false
 ---
 
 A secret that reaches a repository, a log or a browser must be treated as leaked. Keep secrets in the environment, make a missing one fail loudly, and know how to rotate.

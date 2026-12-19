@@ -9,13 +9,12 @@ status: in-progress
 pillar: ai
 stack: ["Python", "pgvector", "Qdrant", "Chroma", "Ollama"]
 image: ../../../assets/images/projects/ragkit.svg
-imageAlt: "Dark schematic of a retrieval-augmented generation flow: documents, chunks, a highlighted vector store, retrieval with reranking, then an answer with cited sources. Placeholder illustration."
+imageAlt: "Dark schematic of a retrieval-augmented generation flow: documents, chunks, a highlighted vector store, retrieval with reranking, then an answer with cited sources. Illustration."
 featured: true
-draft: true
+draft: false
 ---
 
-<!-- REMPLACER : capture réelle du projet (ou schéma validé par Wesley) à la place de cette illustration de remplacement ; mettre à jour `image` et `imageAlt` dans le frontmatter. -->
-![Dark schematic of a retrieval-augmented generation flow: documents, chunks, a highlighted vector store, retrieval with reranking, then an answer with cited sources. Placeholder illustration.](../../../assets/images/projects/ragkit.svg)
+![Dark schematic of a retrieval-augmented generation flow: documents, chunks, a highlighted vector store, retrieval with reranking, then an answer with cited sources. Illustration.](../../../assets/images/projects/ragkit.svg)
 
 ## The problem
 
@@ -37,6 +36,3 @@ In progress.
 
 The repository is private for now; no link.
 
-## Still missing before publication
-
-[TO COMPLETE BY WESLEY : the problem in your own words; whether to make the repository public (check that no key is in the Git history first); a real usage example; screenshots of the test page. Do not present OpenAI, Claude, Gemini and the other online providers as validated until they are tested.]

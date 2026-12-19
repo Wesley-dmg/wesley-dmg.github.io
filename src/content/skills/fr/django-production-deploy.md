@@ -7,7 +7,7 @@ language: fr
 translationKey: django-production-deploy
 category: skill
 license: "CC BY 4.0 (texte), MIT (code)"
-draft: true
+draft: false
 ---
 
 Faire passer un projet Django par une mise en production reproductible : configuration par l'environnement, vrai serveur d'application, fichiers statiques servis correctement, une étape de migration maîtrisée et des journaux lisibles.

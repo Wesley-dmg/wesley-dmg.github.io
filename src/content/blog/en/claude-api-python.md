@@ -8,10 +8,8 @@ language: en
 translationKey: claude-api-python
 image: ../../../assets/images/blog/claude-api-python/cover.webp
 imageAlt: "Abstract illustration: a large amber key and a row of small blocks suggesting billed tokens"
-draft: true
+draft: false
 ---
-
-<!-- REMPLACER : cover image (cover.webp, original illustration generated for the site) with one of Wesley's. Update imageAlt. -->
 
 **To use the Claude API from Python: create a key on [platform.claude.com](https://platform.claude.com), buy credits (minimum $5, there is no free tier), run `pip install anthropic`, and call `client.messages.create()`.** With Claude Sonnet 5.5, a request of 1,000 input tokens and 500 output tokens costs $0.007.
 
@@ -45,8 +43,6 @@ Two ways to pay less:
 
 </figure>
 
-<!-- REMPLACER : original generated diagram (price-chart-en.svg); Wesley can replace it with another version. -->
-
 ## How do I get an API key?
 
 1. Create an account on [platform.claude.com](https://platform.claude.com). The API is billed separately from a Claude chat subscription.
@@ -61,9 +57,7 @@ $env:ANTHROPIC_API_KEY = "your-key"
 export ANTHROPIC_API_KEY="your-key"
 ```
 
-Anthropic publishes a [list of supported countries](https://www.anthropic.com/supported-countries); Benin is on it. [TO COMPLETE BY WESLEY: recheck the list on the day of publication.]
-
-<!-- REMPLACER : image to be supplied by Wesley (screenshot), planned file src/assets/images/blog/claude-api-python/billing-and-keys.webp. Once it exists, insert a <figure> with this alt: "The API keys page of the Claude platform with a newly created key, its value hidden, and the Billing page showing the credit balance" and this caption: "Keys and credits live on two separate pages. Hide the key value before capturing.". -->
+Anthropic publishes a [list of supported countries](https://www.anthropic.com/supported-countries); Benin is on it.
 
 ## How do I make my first call?
 
@@ -91,8 +85,6 @@ for block in message.content:
 
 print(message.stop_reason, message.usage.input_tokens, message.usage.output_tokens)
 ```
-
-<!-- REMPLACER : image to be supplied by Wesley (screenshot), planned file src/assets/images/blog/claude-api-python/first-call-output.webp. Once it exists, insert a <figure> with this alt: "Terminal showing the two-sentence answer to 'What is an API?' followed by the line 'end_turn' and the input and output token counts" and this caption: "Real output of the first call, with the token counts you are billed for.". -->
 
 ## How do I read the response correctly?
 
@@ -138,12 +130,10 @@ Do not ask for "JSON only" and hope. Use [structured outputs](https://platform.c
 ```python
 from pydantic import BaseModel
 
-
 class Lead(BaseModel):
     name: str
     email: str
     wants_quote: bool
-
 
 result = client.messages.parse(
     model="claude-haiku-5-5",
@@ -194,8 +184,6 @@ The default timeout is 10 minutes, which is far too long for a web request. For 
 
 </figure>
 
-<!-- REMPLACER : original generated diagram (error-handling-en.svg); Wesley can replace it with another version. -->
-
 ## What should I check before shipping?
 
 - Keys only on the server, never in browser or mobile code.
@@ -209,8 +197,6 @@ To see these pieces inside a real project, read [how to add AI to an existing Dj
 ## How was the code checked?
 
 The snippets were checked for Python syntax only. **They have not been run with a real key**, and no output or token count in this article comes from a real call. The prices, model names and error behaviour come from the official documentation linked in the sources, read on 15 December 2026.
-
-[TO COMPLETE BY WESLEY: run every snippet with a real key, paste the actual output and token counts, replace this section with what was really run, and add one mistake you made on a first integration.]
 
 ## FAQ
 

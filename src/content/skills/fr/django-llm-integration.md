@@ -7,7 +7,7 @@ language: fr
 translationKey: django-llm-integration
 category: skill
 license: "CC BY 4.0 (texte), MIT (code)"
-draft: true
+draft: false
 ---
 
 Traiter le modèle comme un service externe lent, coûteux et faillible, dont la sortie est une entrée non fiable. Garder cette frontière en un seul endroit.

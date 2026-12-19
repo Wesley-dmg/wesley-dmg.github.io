@@ -8,14 +8,13 @@ language: fr
 translationKey: google-maps-prospecting
 image: ../../../assets/images/blog/google-maps-prospecting/cover.png
 imageAlt: "Schéma en quatre étapes : OpenStreetMap, API Overpass, fichier CSV avec l'adresse de la source, liste d'opposition"
-draft: true
+draft: false
 ---
 
 **Réponse courte : aspirer Google Maps en masse pour constituer un fichier de prospection est contraire aux règles de Google, et l'API officielle ne vous autorise pas non plus à stocker les noms et les numéros dans votre propre base.** Vous pouvez en revanche prospecter proprement : partir de données ouvertes ou des sites des entreprises elles-mêmes, garder la trace de chaque source, et respecter le droit d'opposition (ou obtenir le consentement, selon le pays).
 
 *Règles relevées le 15 décembre 2026 et revérifiées en partie le 19 décembre 2026. Cet article n'est pas un avis juridique.*
 
-<!-- REMPLACER : remplacer ce schéma par une illustration ou une capture de votre propre fichier CSV (sans numéros réels). -->
 <figure class="figure-wide">
 
 ![Schéma de la méthode proposée : OpenStreetMap (licence ODbL), interrogé par l'API Overpass, donne un fichier CSV qui garde l'adresse de la source, puis une liste d'opposition est consultée avant tout envoi.](../../../assets/images/blog/google-maps-prospecting/diagram.png)
@@ -102,8 +101,6 @@ print(len(elements), "établissements écrits dans pharmacies.csv")
 
 Lancé le 15 décembre 2026, il a renvoyé **80 établissements, dont 6 avec un numéro de téléphone et aucun avec un site web**. C'est la limite à connaître : les données ouvertes donnent une bonne liste de départ, mais les coordonnées manquent souvent et il faut les vérifier. Le serveur public Overpass est partagé : ses [consignes](https://dev.overpass-api.de/overpass-doc/en/preface/commons.html) demandent un usage modéré.
 
-[À COMPLÉTER PAR WESLEY : relancer le script, ajouter une capture du CSV, et dire comment il complète les numéros manquants.]
-
 ## Peut-on ensuite envoyer des e-mails, des SMS ou appeler ?
 
 Cela dépend du pays du destinataire.
@@ -138,8 +135,6 @@ OpenStreetMap, avec une couverture très variable selon les villes, comme le mon
 Si vous avez un besoin de ce type, vous pouvez [me contacter](../../contact/) : je vous dirai franchement si c'est faisable dans les règles, et si cela vaut la peine.
 
 **Projet en préparation :** DataHarvest, un outil Django de collecte de données, n'est pas encore disponible. Il doit respecter `robots.txt`, nettoyer et exporter les données, sans contourner les protections des sites.
-
-[À COMPLÉTER PAR WESLEY : exemple de livrable avant publication ; actualiser le statut de DataHarvest quand son code existera.]
 
 ## Sources
 

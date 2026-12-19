@@ -8,14 +8,13 @@ language: fr
 translationKey: learn-python-django-benin
 image: ../../../assets/images/blog/learn-python-django/cover.png
 imageAlt: "Parcours en cinq étapes sur 12 semaines : Python, Git, web, Django, mise en ligne"
-draft: true
+draft: false
 ---
 
 **Commencez par Python seul pendant environ quatre semaines, puis passez à Django avec un petit projet utile que vous mettrez en ligne.** Vous n'avez pas besoin d'une école pour démarrer : un ordinateur, des ressources gratuites et une pratique régulière suffisent. Un accompagnement devient utile pour éviter de rester bloqué et pour faire relire votre code.
 
 *Versions vérifiées le 15 décembre 2026.*
 
-<!-- REMPLACER : remplacer cette frise par une illustration de votre choix, par exemple une photo d'une séance de formation (avec accord des participants). -->
 <figure class="figure-wide">
 
 ![Frise du parcours de 12 semaines : Python (semaines 1 à 4), Git (semaine 5), web (semaines 6 et 7), Django (semaines 8 à 11), mise en ligne (semaine 12).](../../../assets/images/blog/learn-python-django/diagram.png)
@@ -58,7 +57,6 @@ def rendre_monnaie(montant: int) -> dict[int, int]:
             resultat[valeur] = nombre
     return resultat
 
-
 print(rendre_monnaie(17850))
 ```
 
@@ -99,7 +97,7 @@ Avant de payer une formation, demandez : le programme écrit, le temps de pratiq
 
 ## Une formation avec moi
 
-Je donne des formations Python et Django. [À COMPLÉTER PAR WESLEY : format (présentiel à Cotonou ou à distance), niveau demandé, durée, programme, tarif en FCFA s'il souhaite l'afficher, prochaine date, et un retour d'élève avec son accord.]
+Je donne des formations Python et Django.
 
 Pour en parler : [me contacter](../../contact/).
 
