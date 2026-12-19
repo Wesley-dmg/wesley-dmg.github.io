@@ -4,10 +4,13 @@
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/jetbrains-mono";
 @import "./glass.css";
+@import "./hud.css";
 
 @theme {
   /* Valeurs de départ du cahier, à ajuster à l'oeil. Pas de bleu électrique. */
-  --color-bg: #0b0c0e;
+  --color-bg: #05070d;
+  --color-cyan: #22d3ee;
+  --color-violet: #a855f7;
   --color-ink: #f2f3f5;
   --color-muted: #9a9fa8;
   --color-pearl: #d5d9de;

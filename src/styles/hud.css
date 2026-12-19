@@ -1,0 +1,110 @@
+/* Look « tableau de bord » inspiré de slvcenter.com : dégradé cyan → violet, sol en perspective, équerres.
+   Tout en CSS (aucune image, aucune bibliothèque), et aucun style en ligne (CSP). */
+
+body {
+  background-image:
+    linear-gradient(rgb(34 211 238 / 0.035) 1px, transparent 1px);
+  background-size: 100% 4px;
+}
+
+body::before {
+  background:
+    radial-gradient(40rem 30rem at 10% 0%, rgb(34 211 238 / 0.13), transparent 70%),
+    radial-gradient(38rem 30rem at 95% 15%, rgb(168 85 247 / 0.12), transparent 70%),
+    radial-gradient(34rem 26rem at 50% 100%, rgb(34 211 238 / 0.07), transparent 70%);
+}
+
+.text-gradient {
+  background: linear-gradient(95deg, #ffffff 0%, var(--color-cyan) 55%, var(--color-violet) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hud-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-cyan);
+}
+
+.hero { position: relative; isolation: isolate; overflow: hidden; }
+
+/* Sol en perspective */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: -25%;
+  right: -25%;
+  bottom: 0;
+  height: 16rem;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(34 211 238 / 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(34 211 238 / 0.18) 1px, transparent 1px);
+  background-size: 100% 2.25rem, 5rem 100%;
+  transform: perspective(22rem) rotateX(58deg);
+  transform-origin: bottom;
+  -webkit-mask-image: linear-gradient(transparent, #000);
+  mask-image: linear-gradient(transparent, #000);
+}
+
+/* Équerres aux coins */
+.bracket {
+  position: absolute;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid var(--color-cyan);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.bracket-tl { top: 1.25rem; left: 1.25rem; border-right: 0; border-bottom: 0; }
+.bracket-tr { top: 1.25rem; right: 1.25rem; border-left: 0; border-bottom: 0; border-color: var(--color-violet); }
+
+.hud-mark { width: min(100%, 20rem); height: auto; }
+.hud-ring { transform-origin: 50% 50%; animation: hud-spin 40s linear infinite; }
+.hud-ring-back { animation-direction: reverse; animation-duration: 70s; }
+@keyframes hud-spin { to { transform: rotate(360deg); } }
+
+.hud-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  border-block: 1px solid rgb(34 211 238 / 0.18);
+  padding-block: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.hud-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.6rem;
+  border-radius: 999px;
+  background: var(--color-cyan);
+  box-shadow: 0 0 10px var(--color-cyan);
+}
+
+.hud-card { position: relative; transition: border-color 0.2s, box-shadow 0.2s; }
+.hud-card:hover, .hud-card:focus-within {
+  border-color: rgb(34 211 238 / 0.55);
+  box-shadow: 0 0 30px rgb(34 211 238 / 0.14);
+}
+
+/* Bandeau des technologies */
+.marquee { overflow: hidden; border-block: 1px solid rgb(255 255 255 / 0.1); }
+.marquee-track { display: flex; width: max-content; animation: hud-marquee 35s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes hud-marquee { to { transform: translateX(-50%); } }
+
+html[data-motion="reduced"] .marquee-track,
+html[data-motion="reduced"] .hud-ring { animation: none !important; }
+html[data-motion="reduced"] .marquee-track { width: auto; flex-wrap: wrap; }
+html[data-motion="reduced"] .marquee-track > [aria-hidden="true"] { display: none; }
+html[data-motion="reduced"] .marquee-track > ul { flex-wrap: wrap; }
