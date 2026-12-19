@@ -20,7 +20,7 @@ export const pageLinks: PageLink[] = [
   { label: 'nav.projects', path: 'projects/', area: 'main', ready: true },
   { label: 'nav.services', path: 'services/', area: 'main', ready: true },
   { label: 'nav.blog', path: 'blog/', area: 'main', ready: true },
-  { label: 'nav.skills', path: 'skills/', area: 'main', ready: false },
+  { label: 'nav.skills', path: 'skills/', area: 'main', ready: true },
   { label: 'nav.contact', path: 'contact/', area: 'main', ready: true },
   { label: 'nav.legal', path: 'legal/', area: 'footer', ready: true },
   { label: 'nav.privacy', path: 'privacy/', area: 'footer', ready: true },

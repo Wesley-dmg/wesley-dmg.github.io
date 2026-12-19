@@ -29,6 +29,8 @@ export default defineConfig({
   base: BASE || '/',
   trailingSlash: 'always',
   output: 'static',
+  // La coloration intégrée écrit des attributs style=, bloqués par la CSP : blocs de code en CSS seul.
+  markdown: { syntaxHighlight: false },
   i18n: {
     locales: ['en', 'fr'],
     defaultLocale: 'en',

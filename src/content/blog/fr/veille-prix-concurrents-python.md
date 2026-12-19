@@ -8,12 +8,11 @@ language: fr
 translationKey: price-monitoring-python
 image: ../../../assets/images/blog/price-monitoring-python/cover.png
 imageAlt: "Schéma : une page produit, ses données structurées JSON-LD Offer, un historique SQLite et une alerte"
-draft: true
+draft: false
 ---
 
 **Automatiser la veille des prix, c'est relever à heure fixe le prix de quelques produits sur les sites concurrents, conserver chaque relevé et vous prévenir quand quelque chose change.** Pour quelques dizaines de pages publiques, un script Python et une base SQLite suffisent. La difficulté n'est pas d'écrire le script, mais de savoir quand il se trompe.
 
-<!-- REMPLACER : remplacer ce schéma par une capture de votre historique de prix (sur un site de démonstration ou des pages autorisées). -->
 <figure class="figure-wide">
 
 ![Schéma du script de veille des prix : la page produit fournit des données structurées Offer, le script les enregistre dans un historique SQLite et déclenche une alerte si le prix change ou disparaît.](../../../assets/images/blog/price-monitoring-python/diagram.png)
@@ -62,7 +61,6 @@ PRODUITS = [
     # "https://boutique-exemple.com/produit/ordinateur-x",
 ]
 
-
 class JsonLd(HTMLParser):
     """Récupère le contenu des balises <script type="application/ld+json">."""
 
@@ -83,7 +81,6 @@ class JsonLd(HTMLParser):
         if self._lire:
             self.blocs[-1] += data
 
-
 def chercher_offre(noeud):
     """Parcourt le JSON et renvoie le premier objet qui a un prix."""
     if isinstance(noeud, dict):
@@ -96,7 +93,6 @@ def chercher_offre(noeud):
             if trouve:
                 return trouve
     return None
-
 
 def extraire_offre(html):
     parser = JsonLd()
@@ -114,12 +110,10 @@ def extraire_offre(html):
             )
     return None
 
-
 def telecharger(url):
     req = urllib.request.Request(url, headers={"User-Agent": AGENT})
     with urllib.request.urlopen(req, timeout=20) as r:
         return r.read().decode(r.headers.get_content_charset() or "utf-8", "replace")
-
 
 def autorise(url):
     robots = RobotFileParser()
@@ -130,7 +124,6 @@ def autorise(url):
     except urllib.error.URLError:
         return False
     return robots.can_fetch(AGENT, url)
-
 
 def enregistrer(db, url, prix, devise, stock):
     """Ajoute le relevé et renvoie le prix précédent (ou None)."""
@@ -144,7 +137,6 @@ def enregistrer(db, url, prix, devise, stock):
     db.commit()
     return ligne[0] if ligne else None
 
-
 def ouvrir_base(chemin="prix.db"):
     db = sqlite3.connect(chemin)
     db.execute(
@@ -153,7 +145,6 @@ def ouvrir_base(chemin="prix.db"):
             stock TEXT, releve_le TEXT DEFAULT CURRENT_TIMESTAMP)"""
     )
     return db
-
 
 def main():
     db = ouvrir_base()
@@ -174,7 +165,6 @@ def main():
         if ancien is not None and ancien != prix:
             print(f"Prix modifié : {ancien} -> {prix} {devise} ({url})")
         time.sleep(5)
-
 
 if __name__ == "__main__":
     main()
@@ -211,8 +201,6 @@ Voir aussi [notre guide sur la légalité du web scraping](../web-scraping-legal
 ## Combien cela coûte-t-il ?
 
 Les bibliothèques utilisées ici sont gratuites. Les coûts réels sont l'hébergement (un petit serveur, ou un ordinateur allumé), et surtout la **maintenance** : chaque refonte d'un site concurrent demande une correction. Prévoyez-la dès le devis.
-
-[À COMPLÉTER PAR WESLEY : résultat d'un essai réel sur des pages autorisées (ou un site de démonstration), capture de l'historique, fourchette de prix du service s'il souhaite l'afficher.]
 
 ## FAQ
 

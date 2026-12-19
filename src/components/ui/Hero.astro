@@ -2,6 +2,7 @@
 import { useTranslations, localizedPath, type Lang } from '../../i18n/utils';
 import { isReady } from '../../i18n/nav';
 import Button from './Button.astro';
+import PlugScene from './PlugScene.astro';
 
 interface Props {
   lang: Lang;
@@ -16,21 +17,8 @@ const pillars = [t('project.pillar.ai'), t('project.pillar.automation'), t('proj
   <span class="bracket bracket-tl" aria-hidden="true"></span>
   <span class="bracket bracket-tr" aria-hidden="true"></span>
 
-  <div class="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[18rem_1fr]">
-    <svg class="hud-mark mx-auto max-md:max-w-48" viewBox="0 0 320 320" aria-hidden="true">
-      <defs>
-        <radialGradient id="orb" cx="65%" cy="35%" r="70%">
-          <stop offset="0" stop-color="#e8fbff" />
-          <stop offset="0.45" stop-color="#22d3ee" stop-opacity="0.55" />
-          <stop offset="1" stop-color="#05070d" />
-        </radialGradient>
-      </defs>
-      <circle class="hud-ring hud-ring-back" cx="160" cy="160" r="156" fill="none" stroke="#a855f7" stroke-opacity="0.45" stroke-dasharray="3 7" />
-      <circle class="hud-ring" cx="160" cy="160" r="134" fill="none" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="300 120" />
-      <circle cx="160" cy="160" r="104" fill="url(#orb)" />
-      <text x="160" y="185" text-anchor="middle" font-family="Space Grotesk Variable, sans-serif" font-size="72" font-weight="700" fill="#ffffff">WD</text>
-    </svg>
-
+  <div class="hero-backdrop" aria-hidden="true"></div>
+  <div class="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[1fr_1.1fr]">
     <div>
       <p class="hud-tag">// {t('site.role')}</p>
       <p class="font-display mt-4 text-6xl leading-none font-bold tracking-wide uppercase md:text-8xl">
@@ -38,12 +26,13 @@ const pillars = [t('project.pillar.ai'), t('project.pillar.automation'), t('proj
         <span class="text-gradient block">Domingo</span>
       </p>
       <p class="mt-5 font-mono text-xs tracking-[0.3em] text-muted uppercase">{t('home.hero.motto')}</p>
-      <ul class="mt-6 flex flex-wrap gap-2">
+      <ul class="max-md:hidden mt-6 flex flex-wrap gap-2">
         {pillars.map((pillar) => (
           <li class="rounded-lg border border-glass-border bg-glass px-4 py-2 font-mono text-xs tracking-widest uppercase">{pillar}</li>
         ))}
       </ul>
     </div>
+    <PlugScene label={t('home.scene.label')} software={[t('home.scene.web'), t('home.scene.app'), t('home.scene.chat')]} person={t('home.scene.person')} />
   </div>
 
   <div class="hud-status mx-auto mt-24 max-w-6xl">

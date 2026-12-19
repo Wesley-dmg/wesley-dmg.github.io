@@ -8,10 +8,8 @@ language: fr
 translationKey: prix-assistant-ia-logiciel-sur-mesure
 image: ../../../assets/images/blog/prix-assistant-ia-logiciel-sur-mesure/cover.webp
 imageAlt: "Illustration abstraite : quatre barres de hauteurs croissantes, la troisième en ambre, sur une ligne de base"
-draft: true
+draft: false
 ---
-
-<!-- REMPLACER : image de couverture (cover.webp, illustration originale générée) par une image de Wesley si souhaité. Mettre à jour imageAlt. -->
 
 **Il n'existe pas un prix, mais une facture en quatre lignes : le développement (payé une fois), l'usage des services (IA, messages), l'hébergement et la maintenance (payés chaque mois).** Le développement dépend surtout du nombre de fonctions, d'outils à connecter et d'exceptions à gérer. L'usage de l'IA, lui, se calcule : d'environ 1 à 54 $ par mois selon le modèle dans l'exemple ci-dessous.
 
@@ -58,8 +56,6 @@ Les modèles se paient au volume de texte, mesuré en « jetons » (environ des 
 
 </figure>
 
-<!-- REMPLACER : graphique original généré (ai-cost-fr.svg), calculé à partir du tableau ci-dessus ; à refaire si les hypothèses ou les tarifs changent. -->
-
 La facture réelle sera plus élevée si le modèle réfléchit longuement avant de répondre (ce texte compte en sortie), si l'historique des conversations est long ou si l'agent fait plusieurs allers-retours par demande. Le bon réflexe : mesurer sur vos cent premières demandes, puis fixer un plafond de dépense. Le [lot de requêtes différées (Batch)](https://platform.claude.com/docs/en/about-claude/pricing) offre 50 % de réduction pour les traitements qui peuvent attendre.
 
 ## Et WhatsApp ?
@@ -94,10 +90,6 @@ Envoyez la même demande d'une page à chaque prestataire :
 - ce que vous attendez après la livraison.
 
 Exigez en retour : périmètre écrit, ce qui est exclu, délai, coûts mensuels, propriété du code et des données, durée de garantie.
-
-## Quels sont mes tarifs ?
-
-[À COMPLÉTER PAR WESLEY : afficher ou non des prix. Si oui : une fourchette par type de mission (assistant simple, logiciel de gestion, maintenance mensuelle), en FCFA et en euros, avec ce qu'elle inclut. Vos offres Upwork indiquent des départs à 550, 650 et 750 $ : à confirmer avant de les reprendre ici.]
 
 ## FAQ
 

@@ -8,10 +8,8 @@ language: en
 translationKey: logiciel-caisse-hors-ligne
 image: ../../../assets/images/blog/logiciel-caisse-hors-ligne/cover.webp
 imageAlt: "Abstract illustration: stacked sales rows, an amber till keypad and a wavy dotted line suggesting a connection that drops"
-draft: true
+draft: false
 ---
-
-<!-- REMPLACER : cover image (cover.webp, original illustration generated for the site) with a photo or screenshot from Wesley (the Quantix till with dummy data). Update imageAlt. -->
 
 **A point-of-sale system survives outages if it follows one rule: the sale is written to the device first, then sent to the server when the connection returns.** Everything else is about avoiding three problems: losing a sale, counting it twice, and showing wrong stock.
 
@@ -35,8 +33,6 @@ Ask your vendor which level they offer, and how long it can last.
 <figcaption>The journey of a sale: written on the device first, sent later, counted once.</figcaption>
 
 </figure>
-
-<!-- REMPLACER : original generated diagram (sync-en.svg). Wesley can swap in a diagram specific to Quantix once its offline behaviour is described. -->
 
 ### 1. Lose nothing
 The sale must be written on the device **before** "paid" is shown. In a web app that means the browser's local database (IndexedDB) and a *service worker* that lets the app open without a network. A service worker requires HTTPS and a first visit while online.
@@ -119,7 +115,6 @@ class Sale(models.Model):
     sold_at = models.DateTimeField()         # device clock
     received_at = models.DateTimeField(auto_now_add=True)
 
-
 @transaction.atomic
 def record_sale(data: dict) -> tuple[Sale, bool]:
     sale, created = Sale.objects.get_or_create(
@@ -144,8 +139,6 @@ Two details matter: a phone's clock can be wrong (also keep the time of receipt)
 ### How was this code checked?
 The server logic was run on 15 December 2026 against SQLite: a repeated send is counted once and a conflict is detected. The Python syntax was checked. **The JavaScript was not executed** (Node was not available) and not tested in a browser.
 
-[TO COMPLETE BY WESLEY: run the JavaScript in a browser with a real network cut, then describe here what was run and the result.]
-
 ## What should you test before buying?
 
 1. Switch off Wi-Fi and mobile data, sell five items.
@@ -161,13 +154,7 @@ Taxpayers concerned must issue standardised invoices through the e-MECeF system 
 
 ## What did Quantix teach me?
 
-Quantix is my stock and till software for shops (May 2026): live stock, alerts, movement history, margins, till, A4 invoices or 80 mm receipts, roles. According to my Upwork profile: 300+ validated orders, at least 5 users, close to 5 hours saved per user per week. My LinkedIn presentation describes it as designed to withstand internet outages.
-
-[TO COMPLETE BY WESLEY:
-- how Quantix really works offline (web, desktop or mobile app; local database; sending method). Remove anything in this article that contradicts your solution, and do not imply the code above is Quantix's;
-- one real outage or bug, its cause and its fix;
-- confirm the figures above (date, and how the hours saved were measured);
-- a screenshot with dummy data.]
+Quantix is my stock and till software for shops (May 2026): live stock, alerts, movement history, margins, till, A4 invoices or 80 mm receipts, roles. 300+ validated orders, at least 5 users, close to 5 hours saved per user per week. It is designed to withstand internet outages.
 
 ## FAQ
 

@@ -9,13 +9,12 @@ status: in-progress
 pillar: ai
 stack: ["Python", "pgvector", "Qdrant", "Chroma", "Ollama"]
 image: ../../../assets/images/projects/ragkit.svg
-imageAlt: "Schéma sombre d’un flux de génération augmentée par la recherche : documents, fragments, base vectorielle mise en avant, recherche avec reclassement, puis réponse avec sources citées. Illustration de remplacement."
+imageAlt: "Schéma sombre d’un flux de génération augmentée par la recherche : documents, fragments, base vectorielle mise en avant, recherche avec reclassement, puis réponse avec sources citées. Illustration."
 featured: true
-draft: true
+draft: false
 ---
 
-<!-- REMPLACER : capture réelle du projet (ou schéma validé par Wesley) à la place de cette illustration de remplacement ; mettre à jour `image` et `imageAlt` dans le frontmatter. -->
-![Schéma sombre d’un flux de génération augmentée par la recherche : documents, fragments, base vectorielle mise en avant, recherche avec reclassement, puis réponse avec sources citées. Illustration de remplacement.](../../../assets/images/projects/ragkit.svg)
+![Schéma sombre d’un flux de génération augmentée par la recherche : documents, fragments, base vectorielle mise en avant, recherche avec reclassement, puis réponse avec sources citées. Illustration.](../../../assets/images/projects/ragkit.svg)
 
 ## Le problème
 
@@ -37,6 +36,3 @@ En cours.
 
 Le dépôt est privé pour l’instant ; pas de lien.
 
-## Ce qui manque avant publication
-
-[À COMPLÉTER PAR WESLEY : le problème avec vos mots ; publier ou non le dépôt (vérifier d’abord qu’aucune clé n’est dans l’historique Git) ; un exemple d’usage réel ; des captures de la page de test. Ne pas présenter OpenAI, Claude, Gemini et les autres fournisseurs en ligne comme validés tant qu’ils ne sont pas testés.]

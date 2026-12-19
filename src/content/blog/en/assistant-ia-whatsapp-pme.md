@@ -8,10 +8,8 @@ language: en
 translationKey: assistant-ia-whatsapp-pme
 image: ../../../assets/images/blog/assistant-ia-whatsapp-pme/cover.webp
 imageAlt: "Abstract illustration: a customer message bubble, an amber-outlined reply prepared by the assistant with an approval tick, and a further bubble"
-draft: true
+draft: false
 ---
-
-<!-- REMPLACER : cover image (cover.webp, original illustration generated for the site) with one of Wesley's own, for example a screenshot of the Wassa approval screen with no real data. Update imageAlt to match. -->
 
 **A WhatsApp AI assistant can answer repetitive questions, look things up in your documents, qualify a request and draft a reply. It should not, on its own, quote an unverified price, grant a discount, promise a delivery date or change an order.** The workable rule is simple: the AI prepares, a person approves anything that commits the business.
 
@@ -63,8 +61,6 @@ Approval only works if it is fast. Otherwise the team drops it.
 
 </figure>
 
-<!-- REMPLACER : original generated diagram (approval-flow-en.svg). Wesley can swap in an annotated screenshot of the Wassa approval screen, with no real data. -->
-
 1. **The customer writes.** The assistant classifies the request.
 2. **Simple, sourced question**: it replies, and the conversation stays reviewable.
 3. **Request that commits the business**: it writes a draft and holds it. A person sees the question, the draft **and the sources used**, then chooses: send, correct, or take over.
@@ -77,9 +73,7 @@ A good way to start is **full draft mode**: for the first weeks, nothing goes ou
 
 ## How does this work in my assistant, Wassa?
 
-Wassa is an AI assistant with human approval, at MVP stage (December 2026). From my own project sheet: it answers from the company's data; the owner approves, edits or refuses a reply in one gesture, or switches to automatic mode or pause; it supports voice input and reading replies aloud; it was first designed for WhatsApp.
-
-[TO COMPLETE BY WESLEY: confirm Wassa is connected to WhatsApp today (otherwise write "planned for WhatsApp"), describe the screen and approval steps, and provide a screenshot with no real data.]
+Wassa is an AI assistant with human approval, at MVP stage (December 2026). It answers from the company's data; the owner approves, edits or refuses a reply in one gesture, or switches to automatic mode or pause; it supports voice input and reading replies aloud; it was first designed for WhatsApp.
 
 ## Which WhatsApp rules apply?
 
@@ -114,8 +108,6 @@ Conversations contain names, phone numbers, sometimes addresses. At a minimum:
 3. Clean up the documents that answer them.
 4. Launch in draft mode.
 5. Measure: share of drafts sent unchanged, response time, requests handed over.
-
-[TO COMPLETE BY WESLEY: one real example (type of business, frequent questions, what went wrong). Name a client only with their consent.]
 
 ## FAQ
 

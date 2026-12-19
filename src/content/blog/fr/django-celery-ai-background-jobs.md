@@ -8,10 +8,8 @@ language: fr
 translationKey: django-celery-ai-background-jobs
 image: ../../../assets/images/blog/django-celery-ai-background-jobs/cover.webp
 imageAlt: "Illustration abstraite : une pile de couches, dont une ambrée, et une flèche vers un cercle pointillé qui tourne en tâche de fond"
-draft: true
+draft: false
 ---
-
-<!-- REMPLACER : image de couverture (cover.webp, illustration originale générée pour le site) par une image de Wesley. Mettre à jour imageAlt. -->
 
 **N'appelez jamais un modèle de langage dans une requête Django si l'appel peut durer plus de quelques secondes.** Enregistrez une ligne de tâche, lancez une tâche Celery une fois la transaction validée, laissez un worker appeler le modèle, et faites interroger l'état de la tâche par la page. Redis transporte les messages ; votre base de données reste la source de vérité.
 
@@ -39,8 +37,6 @@ Choisissez Celery si vous voulez des reprises matures, des limites de temps, plu
 <figcaption>La requête répond en quelques millisecondes. La partie lente se passe dans le worker.</figcaption>
 
 </figure>
-
-<!-- REMPLACER : schéma original généré (flow-fr.svg) ; Wesley peut le remplacer par sa propre version. -->
 
 ## Comment installer et configurer ?
 
@@ -81,7 +77,6 @@ CELERY_TASK_IGNORE_RESULT = True  # les résultats vivent dans notre propre tabl
 from django.conf import settings
 from django.db import models
 
-
 class AiJob(models.Model):
     class Status(models.TextChoices):
         PENDING = "pending"
@@ -113,10 +108,8 @@ from celery.exceptions import SoftTimeLimitExceeded
 
 from .models import AiJob
 
-
 def finish(job_id, **fields):
     AiJob.objects.filter(pk=job_id).update(**fields)
-
 
 @shared_task(bind=True, acks_late=True, max_retries=4, soft_time_limit=90, time_limit=120)
 def summarise(self, job_id):
@@ -182,7 +175,6 @@ from django.views.decorators.http import require_POST
 from .models import AiJob
 from .tasks import summarise
 
-
 @require_POST
 @login_required
 def create_job(request):
@@ -192,7 +184,6 @@ def create_job(request):
     job = AiJob.objects.create(owner=request.user, text=text)
     summarise.delay_on_commit(job.pk)
     return JsonResponse({"id": job.pk}, status=202)
-
 
 @login_required
 def job_status(request, pk):
@@ -209,8 +200,6 @@ def job_status(request, pk):
 <figcaption>Quatre états suffisent : pending, running, done, failed.</figcaption>
 
 </figure>
-
-<!-- REMPLACER : schéma original généré (job-states-fr.svg) ; Wesley peut le remplacer par sa propre version. -->
 
 ## Comment le lancer ?
 
@@ -237,7 +226,6 @@ from django.test import TestCase
 from .models import AiJob
 from .tasks import summarise
 
-
 class SummariseTests(TestCase):
     @patch("ai.tasks.anthropic.Anthropic")
     def test_success(self, fake):
@@ -255,8 +243,6 @@ class SummariseTests(TestCase):
         self.assertEqual(job.status, AiJob.Status.DONE)
 ```
 
-<!-- REMPLACER : image à fournir par Wesley (capture), fichier prévu src/assets/images/blog/django-celery-ai-background-jobs/worker-log.webp. Quand le fichier existe, insérer une <figure> avec cette alt : "Journal d'un worker Celery montrant une tâche reçue, une reprise programmée après une erreur temporaire, puis la tâche qui réussit" et cette légende : "Une vraie reprise dans le journal du worker. À ajouter seulement après capture.". -->
-
 ## Que vérifier avant la production ?
 
 - Lancez le worker sous un gestionnaire de processus et redémarrez-le à chaque déploiement.
@@ -268,8 +254,6 @@ class SummariseTests(TestCase):
 ## Comment ce code a-t-il été vérifié ?
 
 Le code a été vérifié pour la syntaxe Python seulement. **Il n'a pas été exécuté** : ni worker, ni Redis, ni appel réel à l'API, et le test ci-dessus n'a pas été lancé. Le comportement décrit vient de la documentation de Celery, de Django et de l'API Claude citée en sources.
-
-[À COMPLÉTER PAR WESLEY : exécuter le code et le test, ajouter le journal du worker pour une vraie reprise, la durée mesurée d'une tâche et son coût en jetons, remplacer cette section par ce qui a vraiment été exécuté, et décrire un problème rencontré avec Celery dans l'un de vos propres projets.]
 
 ## FAQ
 

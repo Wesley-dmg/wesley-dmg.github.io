@@ -8,12 +8,11 @@ language: en
 translationKey: ai-agent-vs-chatbot-vs-automation
 image: ../../../assets/images/blog/agent-chatbot-automation/cover.png
 imageAlt: "Diagram of four levels of autonomy: fixed-step automation, automation with one LLM step, chatbot, AI agent"
-draft: true
+draft: false
 ---
 
 **An automation follows steps you wrote. A chatbot talks with a person. An AI agent receives a goal and chooses the steps and tools itself to reach it.** For most small businesses the right answer starts with a simple automation, and adds AI only where free text must be understood.
 
-<!-- REMPLACER : replace this diagram with a visual of your own, for example one real process shown in its three versions. -->
 <figure class="figure-wide">
 
 ![Diagram of rising autonomy: fixed-step automation, automation with one language-model step, a chatbot that converses, and an AI agent that chooses its own steps and tools.](../../../assets/images/blog/agent-chatbot-automation/diagram.png)
@@ -63,7 +62,7 @@ Anthropic's advice points the same way: look for the simplest solution and add c
 | Read invoices in different formats | Automation with one LLM step | Fixed path, variable reading |
 | Handle a complaint: check order, payment, stock, propose a solution | Agent, with human approval | The path depends on the case |
 
-On RAG, see the article on searching your own company data. [TO COMPLETE BY WESLEY: link to the English version of the RAG article once it is published.]
+On RAG, see the article on searching your own company data.
 
 ## What about WhatsApp?
 
@@ -76,7 +75,7 @@ In addition, the [platform terms](https://www.facebook.com/legal/Meta-Terms-for-
 
 ## How much does it cost?
 
-Count four items: development, subscription or hosting, model calls, and maintenance. An agent uses more calls than a single answer, because it rereads its context at each step. Always ask a provider for a **spending cap** and an action log. For a detailed breakdown, see the article on what an AI assistant costs. [TO COMPLETE BY WESLEY: link to the English version of the pricing article once it is published.]
+Count four items: development, subscription or hosting, model calls, and maintenance. An agent uses more calls than a single answer, because it rereads its context at each step. Always ask a provider for a **spending cap** and an action log. For a detailed breakdown, see the article on what an AI assistant costs.
 
 ## How do you start without mistakes?
 
@@ -84,8 +83,6 @@ Count four items: development, subscription or hosting, model calls, and mainten
 2. Automate the fixed steps.
 3. Add the LLM where something must be read or written.
 4. Consider an agent only if some cases keep escaping the rules.
-
-[TO COMPLETE BY WESLEY: a lived example where a simple solution was enough, or the Wassa case presented clearly as an MVP, with its human approval.]
 
 ## FAQ
 

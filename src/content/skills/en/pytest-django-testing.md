@@ -7,7 +7,7 @@ language: en
 translationKey: pytest-django-testing
 category: skill
 license: "CC BY 4.0 (text), MIT (code)"
-draft: true
+draft: false
 ---
 
 Write small tests that fail for one reason, run fast, and never touch the network. Prefer fixtures and parametrisation over repeated setup.

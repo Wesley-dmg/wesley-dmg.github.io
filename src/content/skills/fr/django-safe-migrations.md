@@ -7,7 +7,7 @@ language: fr
 translationKey: django-safe-migrations
 category: skill
 license: "CC BY 4.0 (texte), MIT (code)"
-draft: true
+draft: false
 ---
 
 Modifier le schéma de la base par petites étapes réversibles, sûres pendant que la version précédente du code tourne encore. Toujours lire ce qu'une migration exécute réellement avant de l'approuver.

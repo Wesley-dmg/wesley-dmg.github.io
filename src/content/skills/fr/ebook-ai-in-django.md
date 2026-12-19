@@ -8,7 +8,7 @@ translationKey: ebook-ai-in-django
 category: ebook
 license: "CC BY 4.0"
 downloadUrl: "/downloads/ebooks/add-ai-to-django-app-fr.md"
-draft: true
+draft: false
 ---
 
 Un guide court, gratuit et pratique pour ajouter une fonction à base de grand modèle de langage à un projet Django existant sans le désorganiser. Les exemples utilisent le SDK Python d'Anthropic ; la structure vaut pour n'importe quel fournisseur.

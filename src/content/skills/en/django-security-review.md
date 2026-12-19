@@ -7,7 +7,7 @@ language: en
 translationKey: django-security-review
 category: skill
 license: "CC BY 4.0 (text), MIT (code)"
-draft: true
+draft: false
 ---
 
 Review Django code against the protections the framework documents, then report concrete findings. Every finding needs a file and line, the risk in one sentence, and the smallest fix. Do not report a risk you cannot point to in the code.

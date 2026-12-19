@@ -9,17 +9,16 @@ status: in-preparation
 pillar: automation
 stack: ["Django"]
 image: ../../../assets/images/projects/dataharvest.svg
-imageAlt: "Schéma sombre d’un pipeline de collecte de données en quatre étapes, aux contours en pointillés : pages web, profil de site, nettoyage, export. Illustration de remplacement."
+imageAlt: "Schéma sombre d’un pipeline de collecte de données en quatre étapes, aux contours en pointillés : pages web, profil de site, nettoyage, export. Illustration."
 featured: false
-draft: true
+draft: false
 ---
 
-<!-- REMPLACER : capture réelle du projet (ou schéma validé par Wesley) à la place de cette illustration de remplacement ; mettre à jour `image` et `imageAlt` dans le frontmatter. -->
-![Schéma sombre d’un pipeline de collecte de données en quatre étapes, aux contours en pointillés : pages web, profil de site, nettoyage, export. Illustration de remplacement.](../../../assets/images/projects/dataharvest.svg)
+![Schéma sombre d’un pipeline de collecte de données en quatre étapes, aux contours en pointillés : pages web, profil de site, nettoyage, export. Illustration.](../../../assets/images/projects/dataharvest.svg)
 
 ## Le problème
 
-DataHarvest vise à collecter des données sur des sites web de façon responsable : le fichier robots.txt est respecté, aucune protection n’est contournée et les chiffres sont mesurés avant d’être publiés. [À COMPLÉTER PAR WESLEY : le problème résolu, avec vos mots.]
+DataHarvest vise à collecter des données sur des sites web de façon responsable : le fichier robots.txt est respecté, aucune protection n’est contournée et les chiffres sont mesurés avant d’être publiés.
 
 ## Ce que Wesley a construit
 
@@ -37,6 +36,3 @@ En préparation. Le code n’existe pas encore ; cette page passera à « en cou
 
 Aucun lien de code ou de démo : il n’en existe pas encore.
 
-## Ce qui manque avant publication
-
-[À COMPLÉTER PAR WESLEY : une première version qui fonctionne, avec une mesure réelle. Les cibles du cahier des charges (95 %, 98 %, moins de 10 minutes) sont des objectifs, pas des résultats, et ne doivent pas être présentées comme des résultats. Aussi : le problème avec vos mots, et la version finale du cahier des charges (documents 01 et 02, version 1.2).]

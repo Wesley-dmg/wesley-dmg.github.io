@@ -8,12 +8,11 @@ language: en
 translationKey: website-data-to-excel
 image: ../../../assets/images/blog/website-data-to-excel/cover.png
 imageAlt: "Four methods leading to an Excel file: copy-paste, Power Query, Google Sheets and Python with pandas"
-draft: true
+draft: false
 ---
 
 **For a table shown on a public page, try Excel first: Data tab, "From Web", paste the address, pick the table, then "Load".** If Excel sees nothing, the page probably builds its content with JavaScript or asks you to sign in, and you will need another tool.
 
-<!-- REMPLACER : replace this diagram with a screenshot of Power Query and of the resulting file. -->
 <figure class="figure-wide">
 
 ![Diagram of the four methods that lead to an Excel file: copy-paste, Power Query, Google Sheets, and Python with pandas.](../../../assets/images/blog/website-data-to-excel/diagram.png)
@@ -102,9 +101,7 @@ A worksheet holds at most [1,048,576 rows and 16,384 columns](https://support.mi
 
 ## Am I allowed to?
 
-Reading a page does not allow everything. Look at the site's terms, avoid personal data, and do not republish a whole catalogue. See the article on whether web scraping is legal. [TO COMPLETE BY WESLEY: link to the English version once it is published.]
-
-[TO COMPLETE BY WESLEY: run the script on the example page, add a screenshot of the resulting file and one of Power Query.]
+Reading a page does not allow everything. Look at the site's terms, avoid personal data, and do not republish a whole catalogue. See the article on whether web scraping is legal.
 
 ## FAQ
 

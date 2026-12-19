@@ -7,7 +7,7 @@ language: fr
 translationKey: pytest-django-testing
 category: skill
 license: "CC BY 4.0 (texte), MIT (code)"
-draft: true
+draft: false
 ---
 
 Écrire de petits tests qui n'échouent que pour une raison, s'exécutent vite et ne touchent jamais le réseau. Préférer les fixtures et la paramétrisation à la répétition de code de mise en place.

@@ -8,10 +8,8 @@ language: fr
 translationKey: web-scraping-legal
 image: ../../../assets/images/blog/web-scraping-legal/cover.webp
 imageAlt: "Illustration abstraite : un tableau de données dont la ligne d'en-tête est cerclée d'ambre"
-draft: true
+draft: false
 ---
-
-<!-- REMPLACER : image de couverture (cover.webp, illustration originale générée) par une image de Wesley si souhaité. Mettre à jour imageAlt. -->
 
 *Mis à jour le 19 décembre 2026. Cet article informe, il ne constitue pas un avis juridique.*
 
@@ -26,8 +24,6 @@ draft: true
 <figcaption>Quatre questions, deux situations : plus défendable en haut, à risque en bas.</figcaption>
 
 </figure>
-
-<!-- REMPLACER : schéma original généré (four-questions-fr.svg). -->
 
 | Question | Situation plutôt défendable | Situation à risque |
 |---|---|---|
@@ -96,8 +92,6 @@ C'est un fichier par lequel un site indique aux robots ce qu'ils peuvent parcour
 7. S'il y a des données personnelles : base légale, formalités, information, durée, droit d'opposition.
 8. Noter la source et la date de chaque donnée.
 9. Demander un avis juridique en cas de doute, avant le premier lancement.
-
-[À COMPLÉTER PAR WESLEY : faire relire les passages sur le Bénin par un juriste, et vérifier la version consolidée après la loi n° 2020-35.]
 
 ## FAQ
 

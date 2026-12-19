@@ -8,10 +8,8 @@ language: en
 translationKey: prix-assistant-ia-logiciel-sur-mesure
 image: ../../../assets/images/blog/prix-assistant-ia-logiciel-sur-mesure/cover.webp
 imageAlt: "Abstract illustration: four bars of rising height, the third in amber, on a baseline"
-draft: true
+draft: false
 ---
-
-<!-- REMPLACER : cover image (cover.webp, original illustration generated for the site) with one of Wesley's if wanted. Update imageAlt. -->
 
 **There is no single price, but a bill with four lines: development (paid once), usage of services (AI, messaging), hosting and maintenance (paid monthly).** Development depends mostly on the number of features, tools to connect and exceptions to handle. AI usage can be calculated: roughly $1 to $54 a month depending on the model in the example below.
 
@@ -58,8 +56,6 @@ Models are billed by volume of text, measured in "tokens" (roughly word fragment
 
 </figure>
 
-<!-- REMPLACER : original generated chart (ai-cost-en.svg), computed from the table above; redo it if the assumptions or rates change. -->
-
 The real bill will be higher if the model thinks at length before answering (that text counts as output), if conversation history is long, or if the agent makes several round trips per request. The good habit: measure your first hundred requests, then set a spending cap. The [Batch API](https://platform.claude.com/docs/en/about-claude/pricing) gives 50% off work that can wait.
 
 ## What about WhatsApp?
@@ -94,10 +90,6 @@ Send the same one-page brief to every provider:
 - what you expect after delivery.
 
 Ask for back: a written scope, what is excluded, lead time, monthly costs, who owns the code and the data, length of warranty.
-
-## What are my rates?
-
-[TO COMPLETE BY WESLEY: whether to show prices. If yes: one range per type of work (simple assistant, management software, monthly maintenance), in euros or dollars and CFA francs, with what it includes. Your Upwork offers list starting prices of $550, $650 and $750: confirm them before reusing them here.]
 
 ## FAQ
 

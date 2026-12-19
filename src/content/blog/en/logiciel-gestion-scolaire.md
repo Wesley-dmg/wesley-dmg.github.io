@@ -8,10 +8,8 @@ language: en
 translationKey: logiciel-gestion-scolaire
 image: ../../../assets/images/blog/logiciel-gestion-scolaire/cover.webp
 imageAlt: "Abstract illustration: three school blocks linked to one large shared base holding three amber data cylinders"
-draft: true
+draft: false
 ---
-
-<!-- REMPLACER : cover image (cover.webp, original illustration generated for the site) with a screenshot by Wesley (for example a report card or fee table with dummy data). Update imageAlt. -->
 
 **For a school with classic needs (enrolment, tuition fees, grades, report cards), start by trying off-the-shelf software.** Custom work is justified when your calculation, payment or organisation rules fit no tool, or when a group of several schools wants to run everything in one place.
 
@@ -44,8 +42,6 @@ There is also a middle path: a subscription, topped up with a small development 
 
 In Benin, EducMaster is the platform of the Ministry of Nursery and Primary Education, launched in 2023 to run the CEP exam and track school data, according to [UNICEF](https://www.unicef.org/benin/recits/au-b%C3%A9nin-educmaster-simpose-comme-un-outil-cl%C3%A9-pour-piloter-l%C3%A9ducation). It is not accounting or payment-tracking software for your school. Before buying, ask your supervising authority what your school must enter there, and ask the vendor how it avoids double entry.
 
-[TO COMPLETE BY WESLEY: EducMaster obligations for private schools (official source) and any experience of exporting or re-keying data.]
-
 ## How do you test software with the report card?
 
 Before signing, give the vendor a real report card (names removed) and its rules: coefficients, averages per term, rankings, remarks, how absentees are handled. If it cannot reproduce it identically on test data, you will be calculating by hand.
@@ -67,11 +63,7 @@ For a school group, or a vendor serving several schools, the data can sit:
 
 </figure>
 
-<!-- REMPLACER : original generic diagram (databases-en.svg); can be replaced by the real schema of Wesley's multi-school SaaS if it can be shown. -->
-
 Ask the vendor which method it uses and how it tests isolation.
-
-[TO COMPLETE BY WESLEY: experience with the multi-school SaaS (one database per school, created at enrolment, per your LinkedIn profile) and with SGU: problem, choice, result. Check first what you are allowed to show.]
 
 ## What precautions apply to student data?
 

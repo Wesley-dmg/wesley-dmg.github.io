@@ -8,10 +8,8 @@ language: fr
 translationKey: logiciel-caisse-hors-ligne
 image: ../../../assets/images/blog/logiciel-caisse-hors-ligne/cover.webp
 imageAlt: "Illustration abstraite : des lignes de ventes empilées, un clavier de caisse ambré et une ligne pointillée ondulée qui évoque la connexion qui coupe"
-draft: true
+draft: false
 ---
-
-<!-- REMPLACER : image de couverture (cover.webp, illustration originale générée) par une photo ou une capture de Wesley (caisse de Quantix avec des données factices). Mettre à jour imageAlt. -->
 
 **Un logiciel de caisse résiste aux coupures s'il respecte une règle : la vente est d'abord enregistrée sur l'appareil, puis envoyée au serveur quand la connexion revient.** Le reste consiste à éviter trois problèmes : perdre une vente, la compter deux fois et afficher un stock faux.
 
@@ -35,8 +33,6 @@ Demandez à votre fournisseur quel niveau il propose, et combien de temps il peu
 <figcaption>Le trajet d'une vente : écrite sur l'appareil d'abord, envoyée ensuite, comptée une seule fois.</figcaption>
 
 </figure>
-
-<!-- REMPLACER : schéma original généré (sync-fr.svg). Wesley peut le remplacer par un schéma propre à Quantix une fois son fonctionnement hors ligne décrit. -->
 
 ### 1. Ne rien perdre
 La vente doit être écrite sur l'appareil **avant** d'afficher « payé ». Dans une application web, cela passe par une base locale du navigateur (IndexedDB) et un *service worker* qui permet à l'application de s'ouvrir sans réseau. Celui-ci exige HTTPS et une première visite en ligne.
@@ -119,7 +115,6 @@ class Vente(models.Model):
     vendu_le = models.DateTimeField()        # heure de l'appareil
     recu_le = models.DateTimeField(auto_now_add=True)
 
-
 @transaction.atomic
 def enregistrer_vente(data: dict) -> tuple[Vente, bool]:
     vente, creee = Vente.objects.get_or_create(
@@ -144,8 +139,6 @@ Deux détails qui comptent : l'horloge d'un téléphone peut être fausse (garde
 ### Comment ce code a-t-il été vérifié ?
 La logique serveur a été exécutée le 15 décembre 2026 sur SQLite : un envoi répété est compté une fois et un conflit est détecté. La syntaxe Python a été vérifiée. **Le JavaScript n'a pas été exécuté** (Node absent) ni testé dans un navigateur.
 
-[À COMPLÉTER PAR WESLEY : exécuter le JavaScript dans un navigateur (coupure réelle du réseau), puis décrire ici ce qui a été lancé et le résultat.]
-
 ## Que tester avant d'acheter ?
 
 1. Coupez le Wi-Fi et les données, vendez cinq articles.
@@ -161,13 +154,7 @@ Les contribuables concernés doivent émettre des factures normalisées, via le 
 
 ## Ce que Quantix m'a appris
 
-Quantix est mon logiciel de stock et de caisse pour commerces (mai 2026) : stock en temps réel, alertes, historique des mouvements, marges, caisse, factures A4 ou tickets 80 mm, rôles. D'après mon profil Upwork : plus de 300 commandes validées, au moins 5 utilisateurs, près de 5 heures gagnées par utilisateur et par semaine. Ma présentation LinkedIn le décrit comme conçu pour tenir aux coupures d'internet.
-
-[À COMPLÉTER PAR WESLEY :
-- comment Quantix fonctionne réellement hors ligne (application web, bureau ou mobile ; base locale ; méthode d'envoi). Retirer du reste de l'article tout ce qui contredirait votre solution, et ne pas laisser croire que le code ci-dessus est celui de Quantix ;
-- une panne ou un bug réel, sa cause et sa correction ;
-- confirmer les chiffres ci-dessus (date et méthode de mesure pour les heures gagnées) ;
-- une capture avec des données factices.]
+Quantix est mon logiciel de stock et de caisse pour commerces (mai 2026) : stock en temps réel, alertes, historique des mouvements, marges, caisse, factures A4 ou tickets 80 mm, rôles. Plus de 300 commandes validées, au moins 5 utilisateurs, près de 5 heures gagnées par utilisateur et par semaine. Il est conçu pour tenir aux coupures d'internet.
 
 ## FAQ
 

@@ -136,7 +136,8 @@ export function skillNode(page: PageFields & { license?: string }): JsonLdNode {
 
 /** Image d'aperçu (JPG 1200x630) d'une entrée de contenu ; absente tant que le contenu n'a pas d'image avec texte alternatif. */
 export async function ogImageFor(image: ImageMetadata | undefined, alt: string | undefined): Promise<{ url: string; alt: string } | undefined> {
-  if (!image || !alt) return undefined;
+  // Les réseaux sociaux n'affichent pas les SVG : ces illustrations gardent l'aperçu par défaut.
+  if (!image || !alt || image.format === 'svg') return undefined;
   const photo = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
   return { url: absoluteUrl(photo.src), alt };
 }

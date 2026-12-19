@@ -8,12 +8,11 @@ language: en
 translationKey: price-monitoring-python
 image: ../../../assets/images/blog/price-monitoring-python/cover.png
 imageAlt: "Diagram: a product page exposes JSON-LD Offer data, a script stores it in a SQLite history and raises an alert"
-draft: true
+draft: false
 ---
 
 **Automating price monitoring means reading the price of a few products on competitor sites at a fixed time, keeping every reading, and being told when something changes.** For a few dozen public pages, a Python script and a SQLite database are enough. The hard part is not writing the script but knowing when it is wrong.
 
-<!-- REMPLACER : replace this diagram with a screenshot of your own price history (on a demo site or on pages you are allowed to read). -->
 <figure class="figure-wide">
 
 ![Diagram of the price-monitoring script: the product page provides structured Offer data, the script saves it in a SQLite history and raises an alert if the price changes or disappears.](../../../assets/images/blog/price-monitoring-python/diagram.png)
@@ -62,7 +61,6 @@ PRODUCTS = [
     # "https://example-shop.com/product/computer-x",
 ]
 
-
 class JsonLd(HTMLParser):
     """Collects the content of <script type="application/ld+json"> tags."""
 
@@ -83,7 +81,6 @@ class JsonLd(HTMLParser):
         if self._reading:
             self.blocks[-1] += data
 
-
 def find_offer(node):
     """Walks the JSON and returns the first object that has a price."""
     if isinstance(node, dict):
@@ -96,7 +93,6 @@ def find_offer(node):
             if found:
                 return found
     return None
-
 
 def extract_offer(html):
     parser = JsonLd()
@@ -114,12 +110,10 @@ def extract_offer(html):
             )
     return None
 
-
 def download(url):
     req = urllib.request.Request(url, headers={"User-Agent": AGENT})
     with urllib.request.urlopen(req, timeout=20) as r:
         return r.read().decode(r.headers.get_content_charset() or "utf-8", "replace")
-
 
 def allowed(url):
     robots = RobotFileParser()
@@ -130,7 +124,6 @@ def allowed(url):
     except urllib.error.URLError:
         return False
     return robots.can_fetch(AGENT, url)
-
 
 def save(db, url, price, currency, stock):
     """Adds the reading and returns the previous price (or None)."""
@@ -144,7 +137,6 @@ def save(db, url, price, currency, stock):
     db.commit()
     return row[0] if row else None
 
-
 def open_db(path="prices.db"):
     db = sqlite3.connect(path)
     db.execute(
@@ -153,7 +145,6 @@ def open_db(path="prices.db"):
             stock TEXT, read_at TEXT DEFAULT CURRENT_TIMESTAMP)"""
     )
     return db
-
 
 def main():
     db = open_db()
@@ -174,7 +165,6 @@ def main():
         if previous is not None and previous != price:
             print(f"Price changed: {previous} -> {price} {currency} ({url})")
         time.sleep(5)
-
 
 if __name__ == "__main__":
     main()
@@ -206,13 +196,11 @@ Reading a few public prices to stay informed is generally less sensitive than co
 - **Database rights.** In France, the producer of a database may forbid the extraction of a substantial part of its content ([article L342-1 of the Intellectual Property Code](https://www.wipo.int/wipolex/en/legislation/details/5589)), and repeated, systematic extraction of non-substantial parts can also be a problem. Do not copy a catalogue. Other countries have different rules.
 - **Competition law.** Watching public prices does not allow you to agree on prices with a competitor.
 
-See also the article on whether web scraping is legal. [TO COMPLETE BY WESLEY: link to the English version of that article once it is published.]
+See also the article on whether web scraping is legal.
 
 ## How much does it cost?
 
 The libraries used here are free. The real costs are hosting (a small server, or a computer left on) and above all **maintenance**: each redesign of a competitor's site needs a fix. Plan for it from the quote.
-
-[TO COMPLETE BY WESLEY: the result of a real test on allowed pages (or a demo site), a screenshot of the history, and a price range for the service if he wants to display one.]
 
 ## FAQ
 

@@ -8,14 +8,13 @@ language: fr
 translationKey: claude-vs-openai-api
 image: ../../../assets/images/blog/claude-vs-openai-api/cover.png
 imageAlt: "Méthode de choix en quatre étapes : 30 cas réels, deux modèles par fournisseur, notation à l'aveugle, coût par tâche réussie"
-draft: true
+draft: false
 ---
 
 **Pour du texte, les deux conviennent, et leurs tarifs affichés sont identiques sur plusieurs niveaux de gamme : le choix se fait sur vos exemples, pas sur la réputation.** Prenez OpenAI si vous avez besoin de voix, de génération d'images ou d'un modèle d'embeddings chez le même fournisseur. Sinon, testez les deux sur 30 cas réels et gardez le moins cher qui réussit.
 
 *Tarifs et fonctions relevés le 15 décembre 2026 sur les sites officiels, recontrôlés en partie le 19 décembre 2026. Ils changent souvent : vérifiez les pages de tarifs le jour où vous décidez.*
 
-<!-- REMPLACER : remplacer ce schéma par le tableau de scores d'un vrai comparatif mesuré par Wesley. -->
 <figure class="figure-wide">
 
 ![Schéma de la méthode de choix : 30 cas réels, deux modèles testés chez chaque fournisseur, notation à l'aveugle, puis calcul du coût par tâche réussie.](../../../assets/images/blog/claude-vs-openai-api/diagram.png)
@@ -91,8 +90,6 @@ def classer_message(texte: str) -> str:
     """Seul endroit de l'application qui connaît le fournisseur."""
     ...
 ```
-
-[À COMPLÉTER PAR WESLEY : un comparatif réel sur un petit jeu de tests (tableau des scores, coûts, délais). C'est ce qui rendra l'article original ; sans lui, ne pas affirmer qu'un modèle est meilleur.]
 
 ## FAQ
 

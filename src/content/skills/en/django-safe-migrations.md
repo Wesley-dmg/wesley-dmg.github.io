@@ -7,7 +7,7 @@ language: en
 translationKey: django-safe-migrations
 category: skill
 license: "CC BY 4.0 (text), MIT (code)"
-draft: true
+draft: false
 ---
 
 Change the database schema in small, reversible steps that are safe while the previous version of the code is still running. Always read what a migration will actually execute before approving it.

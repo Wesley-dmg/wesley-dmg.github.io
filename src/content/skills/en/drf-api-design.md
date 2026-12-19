@@ -7,7 +7,7 @@ language: en
 translationKey: drf-api-design
 category: skill
 license: "CC BY 4.0 (text), MIT (code)"
-draft: true
+draft: false
 ---
 
 Build endpoints that expose only what they should, to whoever should see it, with bounded cost. Set safe defaults once in `REST_FRAMEWORK` settings, then override deliberately.

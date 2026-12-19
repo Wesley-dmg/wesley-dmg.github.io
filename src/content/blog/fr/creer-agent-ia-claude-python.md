@@ -8,10 +8,8 @@ language: fr
 translationKey: creer-agent-ia-claude-python
 image: ../../../assets/images/blog/creer-agent-ia-claude-python/cover.webp
 imageAlt: "Illustration abstraite : un réseau de points reliés dont un, plus grand et ambré, représente l'outil appelé par l'agent"
-draft: true
+draft: false
 ---
-
-<!-- REMPLACER : image de couverture (cover.webp, illustration originale générée) par une capture de Wesley (le terminal pendant un échange réel avec l'agent). Mettre à jour imageAlt. -->
 
 **Un agent IA est une boucle : vous envoyez une demande et une liste d'outils au modèle, il demande à en utiliser un, votre code l'exécute et lui renvoie le résultat, jusqu'à ce qu'il réponde.** Le modèle ne touche à rien directement. C'est donc dans votre code que se placent la sécurité, la validation et les limites.
 
@@ -26,8 +24,6 @@ Nous construisons un petit agent de boutique : il consulte le stock et peut pré
 <figcaption>La boucle : tant que le modèle demande un outil, votre code exécute (ou refuse) et renvoie le résultat.</figcaption>
 
 </figure>
-
-<!-- REMPLACER : schéma original généré (agent-loop-fr.svg). -->
 
 Selon la documentation officielle, la boucle tourne tant que la raison d'arrêt (`stop_reason`) est `tool_use` et se termine avec une autre valeur, en général `end_turn`. Chaque tour ajoute la réponse du modèle puis un message de résultats d'outils (`tool_result`), et rappelle l'API avec tout l'historique. Ce tutoriel ajoute deux choses que l'exemple officiel ne montre pas : une **limite d'étapes** et une **validation humaine**.
 
@@ -69,12 +65,10 @@ SYSTEM = (
 STOCK = {"riz 25 kg": {"quantite": 4, "prix_fcfa": 17500}, "huile 5 L": {"quantite": 30, "prix_fcfa": 6000}}
 COMMANDES: list[dict] = []
 
-
 def consulter_stock(produit: str) -> dict:
     if produit not in STOCK:
         raise KeyError(f"Produit inconnu. Produits : {', '.join(STOCK)}")
     return STOCK[produit]
-
 
 def commander(produit: str, quantite: int) -> dict:
     consulter_stock(produit)
@@ -82,7 +76,6 @@ def commander(produit: str, quantite: int) -> dict:
         raise ValueError("La quantité doit être positive.")
     COMMANDES.append({"produit": produit, "quantite": quantite})
     return {"enregistree": True}
-
 
 TOOLS = [
     {
@@ -111,11 +104,9 @@ TOOLS = [
 FONCTIONS = {"consulter_stock": consulter_stock, "commander": commander}
 A_VALIDER = {"commander"}
 
-
 def demander_accord(nom: str, arguments: dict) -> bool:
     reponse = input(f"Autoriser {nom} {arguments} ? [o/N] ")
     return reponse.strip().lower() == "o"
-
 
 def executer(bloc, accord) -> dict:
     resultat = {"type": "tool_result", "tool_use_id": bloc.id}
@@ -126,7 +117,6 @@ def executer(bloc, accord) -> dict:
     except Exception as erreur:  # l'erreur retourne au modèle, qui peut corriger
         return {**resultat, "content": str(erreur), "is_error": True}
     return {**resultat, "content": json.dumps(valeur, ensure_ascii=False)}
-
 
 def agent(client: anthropic.Anthropic, demande: str, accord=demander_accord) -> str:
     messages = [{"role": "user", "content": demande}]
@@ -149,7 +139,6 @@ def agent(client: anthropic.Anthropic, demande: str, accord=demander_accord) -> 
         # tous les résultats dans un seul message
         messages.append({"role": "user", "content": [executer(b, accord) for b in appels]})
     return "Arrêt : trop d'étapes."
-
 
 if __name__ == "__main__":
     print(agent(anthropic.Anthropic(), "Combien de sacs de riz reste-t-il ? Commandes-en 10."))
@@ -176,12 +165,10 @@ import httpx2
 
 import agent
 
-
 def reply(content, stop):
     return {"id": "msg_1", "type": "message", "role": "assistant", "model": agent.MODEL,
             "content": content, "stop_reason": stop, "stop_sequence": None,
             "usage": {"input_tokens": 1, "output_tokens": 1}}
-
 
 def fake_client(replies, seen):
     def handler(request):
@@ -189,7 +176,6 @@ def fake_client(replies, seen):
         return httpx2.Response(200, json=replies.pop(0))
     return anthropic.Anthropic(api_key="test", http_client=anthropic.DefaultHttpxClient(
         transport=httpx2.MockTransport(handler)))
-
 
 def test_refus_du_gerant():
     agent.COMMANDES.clear()
@@ -202,7 +188,6 @@ def test_refus_du_gerant():
     assert agent.agent(client, "Commande 10 sacs", accord=lambda *_: False) == "Commande non passée."
     assert agent.COMMANDES == []
     assert seen[1]["messages"][-1]["content"][0]["is_error"] is True
-
 
 def test_accord_du_gerant():
     agent.COMMANDES.clear()
@@ -221,16 +206,12 @@ Ce test vérifie votre boucle, pas le comportement du modèle. Pour celui-ci, pr
 ### Comment ce code a-t-il été vérifié ?
 Le code et les deux tests ci-dessus ont été exécutés le 19 décembre 2026 avec une fausse API (aucun appel réel) : Python 3.12.10, anthropic 2.23.0, httpx2 2.18.1, pytest 9.2.0. Résultat : **2 tests réussis** (refus du gérant : aucune commande enregistrée et erreur renvoyée au modèle ; accord du gérant : commande enregistrée). Le SDK dans cette version s'appuie sur `httpx2` ; avec une version plus ancienne, le module peut s'appeler `httpx` : vérifiez avec `pip show anthropic`. **Aucun appel réel à l'API** n'a été fait : le comportement du modèle n'est pas testé.
 
-[À COMPLÉTER PAR WESLEY : lancer l'agent avec votre clé et coller un échange réel.]
-
 ## Que faire avant de le mettre entre les mains d'un client ?
 
 - Journaliser chaque appel d'outil, avec ses arguments et la personne qui a validé.
 - Donner à chaque outil le minimum de droits.
 - Traiter tout texte venant d'un client, d'un e-mail ou du web comme des **données**, jamais comme des ordres.
 - Plafonner la dépense et suivre `usage` dans les réponses.
-
-[À COMPLÉTER PAR WESLEY : lancer l'agent avec votre clé, coller un échange réel (et une surprise rencontrée), publier le code sur GitHub. Vos certifications Claude Academy (« Building with the Claude API », novembre 2026) peuvent être mentionnées dans la présentation d'auteur.]
 
 ## FAQ
 

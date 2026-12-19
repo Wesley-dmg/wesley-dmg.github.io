@@ -8,10 +8,8 @@ language: fr
 translationKey: logiciel-gestion-scolaire
 image: ../../../assets/images/blog/logiciel-gestion-scolaire/cover.webp
 imageAlt: "Illustration abstraite : trois blocs d'écoles reliés par un trait à un grand socle commun contenant trois cylindres de données ambrés"
-draft: true
+draft: false
 ---
-
-<!-- REMPLACER : image de couverture (cover.webp, illustration originale générée) par une capture de Wesley (par exemple un bulletin ou un tableau de scolarité avec des données factices). Mettre à jour imageAlt. -->
 
 **Pour une école dont les besoins sont classiques (inscriptions, frais de scolarité, notes, bulletins), commencez par essayer un logiciel prêt à l'emploi.** Le sur mesure se justifie quand vos règles de calcul, de paiement ou d'organisation ne rentrent dans aucun outil, ou quand un groupe de plusieurs écoles veut tout piloter au même endroit.
 
@@ -44,8 +42,6 @@ Il existe aussi une voie intermédiaire : un abonnement, complété par un petit
 
 Au Bénin, EducMaster est la plateforme du ministère des Enseignements maternel et primaire, lancée en 2023 pour organiser l'examen du CEP et suivre les données scolaires, d'après l'[UNICEF](https://www.unicef.org/benin/recits/au-b%C3%A9nin-educmaster-simpose-comme-un-outil-cl%C3%A9-pour-piloter-l%C3%A9ducation). Ce n'est pas un logiciel de comptabilité ou de suivi des paiements pour votre établissement. Avant d'acheter, demandez à votre direction de tutelle ce que votre école doit y saisir, et au fournisseur comment il évite la double saisie.
 
-[À COMPLÉTER PAR WESLEY : obligations EducMaster des écoles privées (source officielle) et expérience éventuelle d'export ou de ressaisie.]
-
 ## Comment tester un logiciel avec le bulletin ?
 
 Avant de signer, donnez au fournisseur un bulletin réel (noms effacés) et ses règles : coefficients, moyennes par période, rangs, mentions, cas des absents. S'il ne le reproduit pas à l'identique sur des données d'essai, vous ferez le calcul à la main.
@@ -67,11 +63,7 @@ Pour un groupe scolaire, ou un éditeur qui sert plusieurs établissements, les 
 
 </figure>
 
-<!-- REMPLACER : schéma original générique (databases-fr.svg) ; peut être remplacé par le schéma réel du SaaS multi-écoles de Wesley s'il est montrable. -->
-
 Demandez au fournisseur quelle méthode il utilise et comment il teste l'isolement.
-
-[À COMPLÉTER PAR WESLEY : retour d'expérience sur le SaaS multi-écoles (une base par école, créée à l'inscription, d'après votre profil LinkedIn) et sur SGU : problème, choix, résultat. Vérifier d'abord ce que vous avez le droit de montrer.]
 
 ## Quelles précautions pour les données des élèves ?
 

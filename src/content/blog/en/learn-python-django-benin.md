@@ -8,14 +8,13 @@ language: en
 translationKey: learn-python-django-benin
 image: ../../../assets/images/blog/learn-python-django/cover.png
 imageAlt: "Timeline of a 12-week path in five blocks: Python, Git, web basics, Django, going online"
-draft: true
+draft: false
 ---
 
 **Start with Python alone for about four weeks, then move to Django with a small useful project that you put online.** You do not need a school to begin: a computer, free resources and regular practice are enough. Guidance becomes useful to avoid staying stuck and to get your code reviewed.
 
 *Versions checked on 15 December 2026 and rechecked on 19 December 2026.*
 
-<!-- REMPLACER : replace this timeline with an illustration of your choice, for example a photo of a training session (with the participants' consent). -->
 <figure class="figure-wide">
 
 ![Timeline of the 12-week path: Python in weeks 1 to 4, Git in week 5, web basics in weeks 6 and 7, Django in weeks 8 to 11, going online in week 12.](../../../assets/images/blog/learn-python-django/diagram.png)
@@ -58,7 +57,6 @@ def make_change(amount: int) -> dict[int, int]:
             result[value] = count
     return result
 
-
 print(make_change(17850))
 ```
 
@@ -99,7 +97,7 @@ Before paying for a course, ask for the written programme, the practice time, wh
 
 ## A course with me
 
-I give Python and Django training. [TO COMPLETE BY WESLEY: format (in person in Cotonou or remote), required level, length, programme, price in CFA francs if he wants to show it, next date, and a student's feedback with their consent.]
+I give Python and Django training.
 
 To talk about it: [contact me](../../contact/).
 

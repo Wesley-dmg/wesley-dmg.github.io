@@ -8,10 +8,8 @@ language: en
 translationKey: creer-agent-ia-claude-python
 image: ../../../assets/images/blog/creer-agent-ia-claude-python/cover.webp
 imageAlt: "Abstract illustration: a network of linked dots where one larger amber dot stands for the tool the agent calls"
-draft: true
+draft: false
 ---
-
-<!-- REMPLACER : cover image (cover.webp, original illustration generated for the site) with a screenshot by Wesley (the terminal during a real exchange with the agent). Update imageAlt. -->
 
 **An AI agent is a loop: you send the model a request and a list of tools, it asks to use one, your code runs it and sends the result back, until the model answers.** The model touches nothing directly. So safety, approval and limits belong in your code.
 
@@ -26,8 +24,6 @@ We build a small shop agent: it checks stock and can prepare an order, but **not
 <figcaption>The loop: while the model asks for a tool, your code runs it (or refuses) and sends the result back.</figcaption>
 
 </figure>
-
-<!-- REMPLACER : original generated diagram (agent-loop-en.svg). -->
 
 According to the official documentation, the loop runs while the `stop_reason` is `tool_use` and ends on any other value, usually `end_turn`. Each pass appends the model's reply, then a message of tool results (`tool_result`), and calls the API again with the full history. This tutorial adds two things the official example does not show: a **step limit** and **human approval**.
 
@@ -69,12 +65,10 @@ SYSTEM = (
 STOCK = {"rice 25 kg": {"quantity": 4, "price": 17500}, "oil 5 L": {"quantity": 30, "price": 6000}}
 ORDERS: list[dict] = []
 
-
 def check_stock(product: str) -> dict:
     if product not in STOCK:
         raise KeyError(f"Unknown product. Products: {', '.join(STOCK)}")
     return STOCK[product]
-
 
 def place_order(product: str, quantity: int) -> dict:
     check_stock(product)
@@ -82,7 +76,6 @@ def place_order(product: str, quantity: int) -> dict:
         raise ValueError("Quantity must be positive.")
     ORDERS.append({"product": product, "quantity": quantity})
     return {"recorded": True}
-
 
 TOOLS = [
     {
@@ -111,11 +104,9 @@ TOOLS = [
 FUNCTIONS = {"check_stock": check_stock, "place_order": place_order}
 NEEDS_APPROVAL = {"place_order"}
 
-
 def ask_approval(name: str, arguments: dict) -> bool:
     answer = input(f"Allow {name} {arguments}? [y/N] ")
     return answer.strip().lower() == "y"
-
 
 def run_tool(block, approve) -> dict:
     result = {"type": "tool_result", "tool_use_id": block.id}
@@ -126,7 +117,6 @@ def run_tool(block, approve) -> dict:
     except Exception as error:  # the error goes back to the model, which can adjust
         return {**result, "content": str(error), "is_error": True}
     return {**result, "content": json.dumps(value)}
-
 
 def agent(client: anthropic.Anthropic, request: str, approve=ask_approval) -> str:
     messages = [{"role": "user", "content": request}]
@@ -149,7 +139,6 @@ def agent(client: anthropic.Anthropic, request: str, approve=ask_approval) -> st
         # all results in a single message
         messages.append({"role": "user", "content": [run_tool(b, approve) for b in calls]})
     return "Stopped: too many steps."
-
 
 if __name__ == "__main__":
     print(agent(anthropic.Anthropic(), "How many bags of rice are left? Order 10."))
@@ -176,12 +165,10 @@ import httpx2
 
 import agent
 
-
 def reply(content, stop):
     return {"id": "msg_1", "type": "message", "role": "assistant", "model": agent.MODEL,
             "content": content, "stop_reason": stop, "stop_sequence": None,
             "usage": {"input_tokens": 1, "output_tokens": 1}}
-
 
 def fake_client(replies, seen):
     def handler(request):
@@ -189,7 +176,6 @@ def fake_client(replies, seen):
         return httpx2.Response(200, json=replies.pop(0))
     return anthropic.Anthropic(api_key="test", http_client=anthropic.DefaultHttpxClient(
         transport=httpx2.MockTransport(handler)))
-
 
 def test_manager_refuses():
     agent.ORDERS.clear()
@@ -202,7 +188,6 @@ def test_manager_refuses():
     assert agent.agent(client, "Order 10 bags", approve=lambda *_: False) == "Order not placed."
     assert agent.ORDERS == []
     assert seen[1]["messages"][-1]["content"][0]["is_error"] is True
-
 
 def test_manager_approves():
     agent.ORDERS.clear()
@@ -221,16 +206,12 @@ This test checks your loop, not the model's behaviour. For that, prepare a list 
 ### How was this code checked?
 The French-named code and the two tests above were run on 19 December 2026 against a fake API (no real call): Python 3.12.10, anthropic 2.23.0, httpx2 2.18.1, pytest 9.2.0. Result: **2 tests passed** (manager refuses: no order recorded and the error goes back to the model; manager approves: order recorded). In this SDK version the HTTP layer is `httpx2`; with an older version the module may be named `httpx`: check with `pip show anthropic`. The English renaming shown here was not run separately, and **no real API call** was made, so the model's behaviour is untested.
 
-[TO COMPLETE BY WESLEY: run the agent with your key and paste a real exchange.]
-
 ## What should you do before putting it in a client's hands?
 
 - Log every tool call, with its arguments and who approved it.
 - Give each tool the minimum permissions.
 - Treat any text coming from a customer, an email or the web as **data**, never as orders.
 - Cap spending and watch `usage` in the responses.
-
-[TO COMPLETE BY WESLEY: run the agent with your key, paste a real exchange (and one surprise you met), publish the code on GitHub. Your Claude Academy certifications ("Building with the Claude API", November 2026) can be mentioned in the author bio.]
 
 ## FAQ
 

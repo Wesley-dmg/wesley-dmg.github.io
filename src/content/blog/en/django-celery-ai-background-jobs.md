@@ -8,10 +8,8 @@ language: en
 translationKey: django-celery-ai-background-jobs
 image: ../../../assets/images/blog/django-celery-ai-background-jobs/cover.webp
 imageAlt: "Abstract illustration: a stack of layers with one in amber and an arrow to a dotted circle spinning as a background task"
-draft: true
+draft: false
 ---
-
-<!-- REMPLACER : cover image (cover.webp, original illustration generated for the site) with one of Wesley's. Update imageAlt. -->
 
 **Never call a language model inside a Django request if it can take more than a few seconds.** Save a job row, queue a Celery task after the transaction commits, let a worker call the model, and have the page poll the job's status. Redis carries the messages; your database stays the source of truth.
 
@@ -39,8 +37,6 @@ Choose Celery when you want mature retries, time limits, several queues and moni
 <figcaption>The request returns in milliseconds. The slow part happens in the worker.</figcaption>
 
 </figure>
-
-<!-- REMPLACER : original generated diagram (flow-en.svg); Wesley can replace it with another version. -->
 
 ## How do I install and configure it?
 
@@ -81,7 +77,6 @@ CELERY_TASK_IGNORE_RESULT = True  # results live in our own table
 from django.conf import settings
 from django.db import models
 
-
 class AiJob(models.Model):
     class Status(models.TextChoices):
         PENDING = "pending"
@@ -113,10 +108,8 @@ from celery.exceptions import SoftTimeLimitExceeded
 
 from .models import AiJob
 
-
 def finish(job_id, **fields):
     AiJob.objects.filter(pk=job_id).update(**fields)
-
 
 @shared_task(bind=True, acks_late=True, max_retries=4, soft_time_limit=90, time_limit=120)
 def summarise(self, job_id):
@@ -180,7 +173,6 @@ from django.views.decorators.http import require_POST
 from .models import AiJob
 from .tasks import summarise
 
-
 @require_POST
 @login_required
 def create_job(request):
@@ -190,7 +182,6 @@ def create_job(request):
     job = AiJob.objects.create(owner=request.user, text=text)
     summarise.delay_on_commit(job.pk)
     return JsonResponse({"id": job.pk}, status=202)
-
 
 @login_required
 def job_status(request, pk):
@@ -207,8 +198,6 @@ def job_status(request, pk):
 <figcaption>Four states are enough: pending, running, done, failed.</figcaption>
 
 </figure>
-
-<!-- REMPLACER : original generated diagram (job-states-en.svg); Wesley can replace it with another version. -->
 
 ## How do I run it?
 
@@ -235,7 +224,6 @@ from django.test import TestCase
 from .models import AiJob
 from .tasks import summarise
 
-
 class SummariseTests(TestCase):
     @patch("ai.tasks.anthropic.Anthropic")
     def test_success(self, fake):
@@ -253,8 +241,6 @@ class SummariseTests(TestCase):
         self.assertEqual(job.status, AiJob.Status.DONE)
 ```
 
-<!-- REMPLACER : image to be supplied by Wesley (screenshot), planned file src/assets/images/blog/django-celery-ai-background-jobs/worker-log.webp. Once it exists, insert a <figure> with this alt: "Celery worker log showing a task received, a retry scheduled after a transient error, and the task finally succeeding" and this caption: "A real retry in the worker log. Only add this image after capturing it.". -->
-
 ## What should I check before going to production?
 
 - Run the worker under a process manager and restart it on deploy.
@@ -266,8 +252,6 @@ class SummariseTests(TestCase):
 ## How was the code checked?
 
 The code was checked for Python syntax only. **It has not been run**: no worker, no Redis, no real API call, and the test above has not been executed. The behaviour described comes from the Celery, Django and Claude API documentation linked in the sources.
-
-[TO COMPLETE BY WESLEY: run the code and the test, add the worker log of a real retry, the measured job duration and token cost, replace this section with what was really run, and describe any problem met with Celery in one of your own projects.]
 
 ## FAQ
 

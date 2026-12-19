@@ -7,7 +7,7 @@ language: en
 translationKey: django-production-deploy
 category: skill
 license: "CC BY 4.0 (text), MIT (code)"
-draft: true
+draft: false
 ---
 
 Walk a Django project through a repeatable release: configuration from the environment, a real application server, static files served properly, one controlled migration step, and logs you can read.

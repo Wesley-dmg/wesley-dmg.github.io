@@ -63,10 +63,6 @@ body::before {
 .bracket-tl { top: 1.25rem; left: 1.25rem; border-right: 0; border-bottom: 0; }
 .bracket-tr { top: 1.25rem; right: 1.25rem; border-left: 0; border-bottom: 0; border-color: var(--color-violet); }
 
-.hud-mark { width: min(100%, 20rem); height: auto; }
-.hud-ring { transform-origin: 50% 50%; animation: hud-spin 40s linear infinite; }
-.hud-ring-back { animation-direction: reverse; animation-duration: 70s; }
-@keyframes hud-spin { to { transform: rotate(360deg); } }
 
 .hud-status {
   display: flex;
@@ -103,8 +99,15 @@ body::before {
 .marquee:hover .marquee-track { animation-play-state: paused; }
 @keyframes hud-marquee { to { transform: translateX(-50%); } }
 
-html[data-motion="reduced"] .marquee-track,
-html[data-motion="reduced"] .hud-ring { animation: none !important; }
+html[data-motion="reduced"] .marquee-track { animation: none !important; }
 html[data-motion="reduced"] .marquee-track { width: auto; flex-wrap: wrap; }
 html[data-motion="reduced"] .marquee-track > [aria-hidden="true"] { display: none; }
 html[data-motion="reduced"] .marquee-track > ul { flex-wrap: wrap; }
+
+/* Emplacement de l'image de fond de l'accueil (à fournir plus tard) : ajouter background-image ici.
+   Le léger décalage au défilement ne s'active que sur les navigateurs qui le gèrent, sans JavaScript. */
+.hero-backdrop { position: absolute; inset: 0; z-index: -2; background-position: center; background-size: cover; opacity: 0.35; }
+@supports (animation-timeline: scroll()) {
+  html:not([data-motion="reduced"]) .hero-backdrop { animation: hero-drift linear both; animation-timeline: scroll(); }
+}
+@keyframes hero-drift { to { transform: translateY(6rem); } }

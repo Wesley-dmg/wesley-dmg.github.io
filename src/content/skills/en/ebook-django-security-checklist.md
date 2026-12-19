@@ -8,7 +8,7 @@ translationKey: ebook-django-security-checklist
 category: ebook
 license: "CC BY 4.0"
 downloadUrl: "/downloads/ebooks/django-production-security-checklist-en.md"
-draft: true
+draft: false
 ---
 
 A short, free guide that turns Django's security and deployment documentation into a checklist you can run before each release. It is a starting point, not a security audit.

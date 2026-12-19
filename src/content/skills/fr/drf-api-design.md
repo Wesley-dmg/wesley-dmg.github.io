@@ -7,7 +7,7 @@ language: fr
 translationKey: drf-api-design
 category: skill
 license: "CC BY 4.0 (texte), MIT (code)"
-draft: true
+draft: false
 ---
 
 Construire des points d'accès qui n'exposent que ce qu'ils doivent, à qui doit le voir, avec un coût borné. Définir une fois des valeurs par défaut sûres dans `REST_FRAMEWORK`, puis les surcharger volontairement.

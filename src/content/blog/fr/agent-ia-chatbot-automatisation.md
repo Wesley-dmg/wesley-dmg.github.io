@@ -8,12 +8,11 @@ language: fr
 translationKey: ai-agent-vs-chatbot-vs-automation
 image: ../../../assets/images/blog/agent-chatbot-automation/cover.png
 imageAlt: "Schéma en quatre niveaux d'autonomie : automatisation à étapes fixes, automatisation avec une étape LLM, chatbot, agent IA"
-draft: true
+draft: false
 ---
 
 **Une automatisation suit des étapes que vous avez écrites. Un chatbot converse avec une personne. Un agent IA reçoit un objectif et choisit lui-même les étapes et les outils pour l'atteindre.** Pour la plupart des PME, la bonne réponse commence par une automatisation simple, et n'ajoute de l'IA qu'aux endroits où il faut comprendre du texte libre.
 
-<!-- REMPLACER : remplacer ce schéma par un visuel à vous, par exemple un exemple réel de processus en trois versions. -->
 <figure class="figure-wide">
 
 ![Schéma de l'autonomie croissante : automatisation à étapes fixes, automatisation avec une étape de modèle de langage, chatbot qui converse, agent IA qui choisit ses étapes et ses outils.](../../../assets/images/blog/agent-chatbot-automation/diagram.png)
@@ -82,8 +81,6 @@ Comptez quatre postes : développement, abonnement ou hébergement, appels au mo
 2. Automatisez les étapes fixes.
 3. Ajoutez le LLM là où il faut lire ou rédiger.
 4. N'envisagez un agent que si des cas continuent d'échapper aux règles.
-
-[À COMPLÉTER PAR WESLEY : un exemple vécu où une solution simple a suffi, ou le cas de Wassa présenté clairement comme un MVP, avec sa validation humaine.]
 
 ## FAQ
 
