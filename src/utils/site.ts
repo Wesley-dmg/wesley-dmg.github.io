@@ -10,8 +10,8 @@ export const profiles = {
 export const contact = {
   // WhatsApp validé par Wesley (15/12/2026). À tester sur un téléphone avant la mise en ligne.
   whatsapp: '+229 01 97 06 44 33',
-  // Adresse e-mail publique, affichage validé par Wesley (15/12/2026) ; adresse confirmée le 19/12/2026. Vide = bouton masqué.
-  email: 'wesley.dmg@yahoo.com',
+  // Adresse e-mail publique, affichage validé par Wesley (15/12/2026) ; adresse sans point, celle du CV, confirmée le 19/12/2026. Vide = bouton masqué.
+  email: 'wesleydmg@yahoo.com',
 } as const;
 
 /** Point d'envoi du formulaire (Formspree ou Web3Forms) : variable PUBLIC_, jamais de valeur dans le dépôt. */
