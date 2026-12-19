@@ -1,19 +1,21 @@
 ---
 title: "API Claude avec Python : clé, prix et premier appel"
-description: "Obtenir une clé d'API, faire sa première requête Claude en Python, estimer le coût mensuel et gérer erreurs, réponses tronquées et sorties structurées que les tutoriels de base ignorent."
+description: "Obtenir une clé API Claude, faire un premier appel en Python, estimer le coût mensuel et gérer erreurs et réponses tronquées que les tutoriels ignorent."
 date: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-19
 tags: ["api-claude", "python", "anthropic", "llm", "prix-api"]
 language: fr
 translationKey: claude-api-python
-# image: ../../../assets/images/blog/claude-api-python/cover.webp
-# imageAlt: "Code Python appelant l'API Claude à côté d'un petit tableau de prix montrant le coût d'une requête"
+image: ../../../assets/images/blog/claude-api-python/cover.webp
+imageAlt: "Illustration abstraite : une grande clé ambrée et une rangée de petits blocs qui évoquent des jetons facturés"
 draft: true
 ---
 
+<!-- REMPLACER : image de couverture (cover.webp, illustration originale générée pour le site) par une image de Wesley. Mettre à jour imageAlt. -->
+
 **Pour utiliser l'API Claude depuis Python : créez une clé sur [platform.claude.com](https://platform.claude.com), achetez des crédits (minimum 5 $, il n'y a pas d'offre gratuite), lancez `pip install anthropic`, puis appelez `client.messages.create()`.** Avec Claude Sonnet 5.5, une requête de 1 000 jetons en entrée et 500 en sortie coûte 0,007 $.
 
-*Tarifs et noms de modèles vérifiés le 15 décembre 2026. Revérifiez la [page officielle des tarifs](https://platform.claude.com/docs/en/about-claude/pricing) avant de vous y fier. Les prix sont en dollars américains.*
+*Tarifs et noms de modèles vérifiés le 19 décembre 2026. Revérifiez la [page officielle des tarifs](https://platform.claude.com/docs/en/about-claude/pricing) avant de vous y fier. Les prix sont en dollars américains.*
 
 ## Combien coûte l'API Claude ?
 
@@ -35,7 +37,15 @@ Deux façons de payer moins :
 
 **Commencez par le modèle le moins cher qui réussit vos tests**, pas par le plus gros.
 
-<!-- IMAGE: format=large | file=src/assets/images/blog/claude-api-python/price-table.webp | type=graphique | alt="Graphique en barres comparant le coût d'une requête de 1 000 jetons en entrée et 500 en sortie sur Haiku 5.5, Sonnet 5.5, Opus 5.5 et Fable 5.2, de 0,00035 $ à 0,028 $" | caption="La même requête sur quatre modèles : l'écart est presque de 1 à 80." -->
+<figure class="figure-wide">
+
+![Graphique en barres comparant le coût d'une requête de 1 000 jetons en entrée et 500 en sortie sur Haiku 5.5, Sonnet 5.5, Opus 5.5 et Fable 5.2, de 0,00035 $ à 0,028 $](../../../assets/images/blog/claude-api-python/price-chart-fr.svg)
+
+<figcaption>La même requête sur quatre modèles : l'écart est presque de 1 à 80.</figcaption>
+
+</figure>
+
+<!-- REMPLACER : schéma original généré (price-chart-fr.svg) ; Wesley peut le remplacer par sa propre version. -->
 
 ## Comment obtenir une clé d'API ?
 
@@ -55,7 +65,7 @@ Anthropic publie une [liste des pays pris en charge](https://www.anthropic.com/s
 
 Le paiement se fait en dollars : vérifiez auprès de votre banque ou de votre service de paiement que votre carte accepte les paiements en ligne en devise étrangère avant d'acheter des crédits.
 
-<!-- IMAGE: format=normal | file=src/assets/images/blog/claude-api-python/billing-and-keys.webp | type=capture | alt="Page des clés d'API de la plateforme Claude avec une clé tout juste créée, sa valeur masquée, et la page de facturation montrant le solde de crédits" | caption="Clés et crédits sont sur deux pages séparées. Masquez la valeur de la clé avant la capture." -->
+<!-- REMPLACER : image à fournir par Wesley (capture), fichier prévu src/assets/images/blog/claude-api-python/billing-and-keys.webp. Quand le fichier existe, insérer une <figure> avec cette alt : "Page des clés d'API de la plateforme Claude avec une clé tout juste créée, sa valeur masquée, et la page de facturation montrant le solde de crédits" et cette légende : "Clés et crédits sont sur deux pages séparées. Masquez la valeur de la clé avant la capture.". -->
 
 ## Comment faire son premier appel ?
 
@@ -84,7 +94,7 @@ for block in message.content:
 print(message.stop_reason, message.usage.input_tokens, message.usage.output_tokens)
 ```
 
-<!-- IMAGE: format=normal | file=src/assets/images/blog/claude-api-python/first-call-output.webp | type=capture | alt="Terminal affichant la réponse en deux phrases à « Qu'est-ce qu'une API ? », puis la ligne « end_turn » et le nombre de jetons en entrée et en sortie" | caption="Sortie réelle du premier appel, avec les jetons qui sont facturés." -->
+<!-- REMPLACER : image à fournir par Wesley (capture), fichier prévu src/assets/images/blog/claude-api-python/first-call-output.webp. Quand le fichier existe, insérer une <figure> avec cette alt : "Terminal affichant la réponse en deux phrases à « Qu'est-ce qu'une API ? », puis la ligne « end_turn » et le nombre de jetons en entrée et en sortie" et cette légende : "Sortie réelle du premier appel, avec les jetons qui sont facturés.". -->
 
 ## Comment lire correctement la réponse ?
 
@@ -178,7 +188,15 @@ except anthropic.APIStatusError as error:
 
 Le délai par défaut est de 10 minutes, bien trop long pour une requête web. Pour les traitements lents, utilisez une [file de tâches de fond](../django-celery-ai-background-jobs/). C'est aussi utile avec une connexion instable : la tâche peut reprendre sans que l'utilisateur attende.
 
-<!-- IMAGE: format=normal | file=src/assets/images/blog/claude-api-python/error-handling.webp | type=schéma | alt="Arbre de décision pour une erreur d'API : 401 et 402 s'arrêtent et demandent une personne, 429 et 529 sont réessayés avec un délai, une erreur de connexion garde les données et réessaie" | caption="Réessayez ce qui est temporaire. Arrêtez et alertez pour ce qui échouera toujours de la même façon." -->
+<figure>
+
+![Arbre de décision pour une erreur d'API : 401 et 402 s'arrêtent et demandent une personne, 429 et 529 sont réessayés avec un délai, une erreur de connexion garde les données et réessaie](../../../assets/images/blog/claude-api-python/error-handling-fr.svg)
+
+<figcaption>Réessayez ce qui est temporaire. Arrêtez et alertez pour ce qui échouera toujours de la même façon.</figcaption>
+
+</figure>
+
+<!-- REMPLACER : schéma original généré (error-handling-fr.svg) ; Wesley peut le remplacer par sa propre version. -->
 
 ## Que vérifier avant la mise en production ?
 
@@ -216,8 +234,9 @@ Je propose d'ajouter des fonctions Claude à des applications Python et Django e
 
 ## Sources
 
-- [Prise en main](https://platform.claude.com/docs/en/get-started) (en anglais)
-- [Modèles](https://platform.claude.com/docs/en/about-claude/models/overview) et [tarifs](https://platform.claude.com/docs/en/about-claude/pricing) (en anglais)
-- [Erreurs](https://platform.claude.com/docs/en/api/errors) et [limites de débit](https://platform.claude.com/docs/en/api/rate-limits) (en anglais)
-- [SDK Python](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python) (en anglais)
-- [Sorties structurées](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) (en anglais)
+- Anthropic, [Get started](https://platform.claude.com/docs/en/get-started) (en anglais), consulté le 15 décembre 2026.
+- Anthropic, [Models overview](https://platform.claude.com/docs/en/about-claude/models/overview) (en anglais), consulté le 15 décembre 2026.
+- Anthropic, [Pricing](https://platform.claude.com/docs/en/about-claude/pricing) (en anglais), consultée le 19 décembre 2026.
+- Anthropic, [Errors](https://platform.claude.com/docs/en/api/errors) et [Rate limits](https://platform.claude.com/docs/en/api/rate-limits) (en anglais), consulté le 15 décembre 2026.
+- Anthropic, [Python SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python) (en anglais), consulté le 15 décembre 2026.
+- Anthropic, [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) (en anglais), consulté le 15 décembre 2026.
