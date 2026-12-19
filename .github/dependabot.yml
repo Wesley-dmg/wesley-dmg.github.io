@@ -4,6 +4,11 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # @astrojs/check n'accepte que TypeScript 6 : on refuse la montée majeure (7)
+      # tant que @astrojs/check ne l'accepte pas. Les mises à jour 6.x restent proposées.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:

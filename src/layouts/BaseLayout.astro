@@ -6,6 +6,7 @@ import SEO, { type ArticleMeta, type OgImage } from '../components/seo/SEO.astro
 import { useTranslations, localizedPath, type Lang } from '../i18n/utils';
 import { absoluteUrl, breadcrumbNode, personNode, websiteNode, type Crumb } from '../utils/seo';
 import { SITE_NAME } from '../utils/site';
+import { createHash } from 'node:crypto';
 
 interface Props {
   title: string;
@@ -37,6 +38,20 @@ const defaultOgImage: OgImage = {
   url: absoluteUrl(`${import.meta.env.BASE_URL}og/default.png`),
   alt: `${SITE_NAME} — ${t('site.role')}`,
 };
+// Script en ligne lu avant l'affichage (évite un flash) : choix enregistré, sinon préférence du système.
+// Son hash est calculé ici et déclaré à la CSP, donc le texte ne peut pas diverger du hash.
+// `data-js` sur <html> : le menu mobile est replié dès le premier affichage (voir le <style> en bas) ;
+// sinon il s'affichait déplié puis se repliait quand le script de Header.astro arrivait, ce qui décalait
+// toute la page (CLS ~0,38 sur mobile). Sans JavaScript, l'attribut n'existe pas et le menu reste déplié.
+const motionScript = `(function () {
+  document.documentElement.setAttribute('data-js', '');
+  var stored = null;
+  try { stored = localStorage.getItem('motion'); } catch (e) {}
+  var system = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.dataset.motion =
+    stored === 'reduced' || stored === 'full' ? stored : system ? 'reduced' : 'full';
+})();`;
+Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(motionScript).digest('base64')}`);
 const crumbs: Crumb[] = [{ name: t('nav.home'), path: '' }, ...breadcrumbs];
 const graph = noindex || draft
   ? []
@@ -70,16 +85,7 @@ const graph = noindex || draft
     <meta name="theme-color" content="#0b0c0e" />
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
 
-    <!-- Lu avant l'affichage pour éviter un flash : choix enregistré, sinon préférence du système. -->
-    <script is:inline>
-      (function () {
-        var stored = null;
-        try { stored = localStorage.getItem('motion'); } catch (e) {}
-        var system = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        document.documentElement.dataset.motion =
-          stored === 'reduced' || stored === 'full' ? stored : system ? 'reduced' : 'full';
-      })();
-    </script>
+    <script is:inline set:html={motionScript} />
   </head>
   <body>
     <a href="#main" class="skip-link">{t('a11y.skip')}</a>
@@ -90,3 +96,12 @@ const graph = noindex || draft
     <Footer lang={lang} />
   </body>
 </html>
+
+<style is:global>
+  /* Même comportement que les règles `[data-js]` de Header.astro (qui n'agissent qu'après le script du
+     composant), mais posé dès le <head> via <html data-js> : évite le décalage de mise en page. */
+  @media (max-width: 767.98px) {
+    html[data-js] .menu-button { display: inline-flex; }
+    html[data-js] .menu-panel:not([data-open]) { display: none; }
+  }
+</style>

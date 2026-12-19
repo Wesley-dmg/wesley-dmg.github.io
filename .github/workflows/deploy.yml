@@ -26,6 +26,11 @@ jobs:
         uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6
         with:
           node-version: 24
+        env:
+          # URL publique du formulaire de contact (Formspree ou Web3Forms), lue au build.
+          # Variable de dépôt (Settings > Secrets and variables > Actions > Variables), pas un secret.
+          # Absente ou vide : le formulaire reste masqué.
+          PUBLIC_FORM_ENDPOINT: ${{ vars.PUBLIC_FORM_ENDPOINT }}
 
   deploy:
     needs: build

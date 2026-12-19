@@ -53,3 +53,10 @@ Référence : le cahier des charges complet est dans `../cahier-des-charges/` (h
 - `llms.txt` est généré au build par `src/pages/llms.txt.ts` (pages prêtes + contenus publiés, EN et FR, aucune description `[EXEMPLE]`). Ne pas recréer `public/llms.txt`.
 - Le site est servi à la racine de l'hôte : `robots.txt` et `llms.txt` sont lisibles par les robots à `https://wesley-dmg.github.io/robots.txt`. Déposer le sitemap (`sitemap-index.xml`) dans la Search Console.
 - Vérifications du build : skills `hreflang-check`, `robots-sitemap-check`, `llms-txt`, `schema-markup` (script `validate_jsonld.py`), `technical-seo-audit`, `on-page-seo-review` sur `dist/`. Les brouillons n'entrent ni dans le sitemap, ni dans `llms.txt`, ni dans le JSON-LD publié (ils ne sont pas construits).
+
+## Technique et sécurité (session 4)
+- CSP : `security.csp` dans `astro.config.mjs`, balise `<meta>` écrite par Astro (GitHub Pages n'envoie pas d'en-têtes). Pas de `unsafe-inline` : Astro hashe ses scripts et styles. `frame-ancestors`, `report-uri` et `sandbox` sont ignorés en `<meta>` : ne pas les ajouter. Seule origine externe autorisée : celle de `PUBLIC_FORM_ENDPOINT`, dans `form-action` et `connect-src`.
+- Tout nouveau script en ligne écrit à la main doit avoir son hash déclaré : dans un layout, calculer le hash et appeler `Astro.csp?.insertScriptHash` (voir `BaseLayout.astro`) ; dans une page, l'ajouter à `scriptDirective.hashes` de `astro.config.mjs`. Préférer un `<script>` normal d'Astro (hashé automatiquement). Pas de `style=` en ligne, pas de CDN : les polices viennent de `@fontsource`. `assetsInlineLimit: 0` empêche Vite de glisser un fichier en `data:` dans le CSS (la CSP l'interdirait : erreur en console, Lighthouse « bonnes pratiques » à 92).
+- Formulaire : `deploy.yml` passe la variable de dépôt GitHub `PUBLIC_FORM_ENDPOINT` au build (variable, pas un secret). Détails dans `README.md` et `.env.example`.
+- Dependabot ignore la montée majeure de `typescript` (7) tant que `@astrojs/check` ne l'accepte pas. Jamais `npm audit fix --force`.
+- Mesures et décisions : `../rapports/technique-securite.md` (hors dépôt).

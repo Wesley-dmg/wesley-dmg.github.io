@@ -64,6 +64,13 @@ npm run preview    # serve the production build
 npm run check      # type and template checks
 ```
 
+### Contact form and security
+
+- **Contact form**: it reads `PUBLIC_FORM_ENDPOINT` (the public URL of a Formspree or Web3Forms form, not a secret) at build time. Empty or absent: the form stays hidden and the site shows my other contact options. Locally, copy `.env.example` to `.env` and fill it in (`.env` is never committed). On GitHub: Settings > Secrets and variables > Actions > **Variables** > New repository variable `PUBLIC_FORM_ENDPOINT` (a variable, not a secret), then re-run the *Deploy to GitHub Pages* workflow.
+- **Content Security Policy**: set in `astro.config.mjs` (`security.csp`) and written by Astro as a `<meta>` tag, because GitHub Pages sends no custom HTTP headers. Scripts and styles are allowed by hash (no `unsafe-inline`); fonts, images and scripts come from the site itself; the form endpoint is the only external origin, allowed in `form-action` and `connect-src` only. Limit of a `<meta>` CSP: `frame-ancestors` is ignored, so clickjacking protection is not possible on GitHub Pages.
+- **Inline scripts**: `BaseLayout` computes the hash of its own script. The redirect scripts of `src/pages/index.astro` and `src/pages/404.astro` have their hash written in `astro.config.mjs`; if you edit one of them, build, then recompute its hash (`sha256` in base64 of the script text found in `dist/`) and replace it.
+- **Dependencies**: Dependabot is active. The TypeScript 7 major update is ignored until `@astrojs/check` accepts it. Never run `npm audit fix --force`.
+
 ### Project structure
 
 ```text
@@ -137,6 +144,13 @@ npm run build      # build de production dans dist/
 npm run preview    # servir le build de production
 npm run check      # vérification des types et des gabarits
 ```
+
+### Formulaire de contact et sécurité
+
+- **Formulaire de contact** : il lit `PUBLIC_FORM_ENDPOINT` (l'URL publique d'un formulaire Formspree ou Web3Forms, pas un secret) au moment du build. Vide ou absente : le formulaire reste masqué et le site montre mes autres moyens de contact. En local, copier `.env.example` en `.env` et le remplir (`.env` n'est jamais commité). Sur GitHub : Settings > Secrets and variables > Actions > **Variables** > New repository variable `PUBLIC_FORM_ENDPOINT` (une variable, pas un secret), puis relancer le workflow *Deploy to GitHub Pages*.
+- **Content Security Policy** : définie dans `astro.config.mjs` (`security.csp`) et écrite par Astro dans une balise `<meta>`, car GitHub Pages n'envoie pas d'en-têtes HTTP personnalisés. Scripts et styles sont autorisés par hash (pas de `unsafe-inline`) ; polices, images et scripts viennent du site lui-même ; le point d'envoi du formulaire est la seule origine externe, autorisée dans `form-action` et `connect-src` seulement. Limite d'une CSP en `<meta>` : `frame-ancestors` est ignoré, donc la protection contre le clickjacking n'est pas possible sur GitHub Pages.
+- **Scripts en ligne** : `BaseLayout` calcule le hash de son propre script. Les scripts de redirection de `src/pages/index.astro` et `src/pages/404.astro` ont leur hash écrit dans `astro.config.mjs` ; si l'un d'eux est modifié, construire le site puis recalculer son hash (`sha256` en base64 du texte du script dans `dist/`) et le remplacer.
+- **Dépendances** : Dependabot est actif. La montée majeure de TypeScript 7 est ignorée tant que `@astrojs/check` ne l'accepte pas. Ne jamais lancer `npm audit fix --force`.
 
 ### Règles suivies sur ce projet
 

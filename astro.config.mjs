@@ -2,11 +2,27 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import { loadEnv } from 'vite';
 
 // Dépôt `wesley-dmg.github.io` = site « utilisateur » GitHub Pages, servi à la racine :
 // https://wesley-dmg.github.io/ (pas de préfixe). Si le site passe un jour sous un préfixe,
 // mettre BASE à '/nom' : tous les liens passent par ces valeurs.
 const BASE = '';
+
+// Point d'envoi du formulaire de contact (URL publique, jamais un secret) : seule origine externe
+// autorisée par la CSP, et seulement pour `form-action` et `connect-src`. Vide = aucune origine ajoutée.
+const formEndpoint = process.env.PUBLIC_FORM_ENDPOINT ?? loadEnv('production', process.cwd(), 'PUBLIC_').PUBLIC_FORM_ENDPOINT ?? '';
+let formOrigin = '';
+if (formEndpoint) {
+  try {
+    const url = new URL(formEndpoint);
+    if (url.protocol === 'https:') formOrigin = url.origin;
+    else console.warn('[csp] PUBLIC_FORM_ENDPOINT doit être en https : origine ignorée.');
+  } catch {
+    console.warn("[csp] PUBLIC_FORM_ENDPOINT n'est pas une URL valide : origine ignorée.");
+  }
+}
+const formSources = formOrigin ? ` ${formOrigin}` : '';
 
 export default defineConfig({
   site: 'https://wesley-dmg.github.io',
@@ -20,6 +36,35 @@ export default defineConfig({
     // (src/pages/index.astro) qui choisit la langue du visiteur.
     routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false },
   },
+  // Content Security Policy en balise <meta> (GitHub Pages n'envoie pas d'en-têtes HTTP).
+  // Astro ajoute lui-même les hashes des scripts et styles qu'il génère (script-src / style-src) ;
+  // pas de 'unsafe-inline'. Limites d'une CSP en <meta> : `frame-ancestors`, `report-uri` et `sandbox`
+  // sont ignorés par les navigateurs (donc non écrits ici), et la protection contre l'intégration du site
+  // dans un cadre (clickjacking) n'est pas possible sur GitHub Pages sans en-tête HTTP.
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self'",
+        "font-src 'self'", // polices auto-hébergées (@fontsource), aucun CDN
+        `connect-src 'self'${formSources}`,
+        `form-action 'self'${formSources}`,
+        "base-uri 'self'",
+        "object-src 'none'",
+        "manifest-src 'self'",
+        'upgrade-insecure-requests',
+      ],
+      // Scripts en ligne écrits à la main dans des pages (hors BaseLayout, qui déclare le sien) :
+      // /index.astro (redirection de langue) et /404.astro (anciens liens /wesley-dmg/).
+      // À recalculer si leur texte change (voir README, section « Sécurité »).
+      scriptDirective: {
+        hashes: [
+          'sha256-+qOjS62Z5RyyUnj8UKqDBowSi1XVBUw66DwLojxwiJI=', // src/pages/index.astro
+          'sha256-mf+mqEpe86rraZNlxHMsIqX0OSaKSxsrorSMiqiAmnc=', // src/pages/404.astro
+        ],
+      },
+    },
+  },
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'en', locales: { en: 'en', fr: 'fr' } },
@@ -27,5 +72,10 @@ export default defineConfig({
       filter: (page) => new URL(page).pathname !== `${BASE}/` && !page.endsWith('/404/'),
     }),
   ],
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    // Aucun fichier (police, image) n'est intégré en `data:` dans le CSS : la CSP reste stricte
+    // (`font-src 'self'`, `img-src 'self'`) et chaque ressource est une requête vers le site lui-même.
+    build: { assetsInlineLimit: 0 },
+  },
 });
