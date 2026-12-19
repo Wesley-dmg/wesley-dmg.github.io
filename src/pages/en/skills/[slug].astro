@@ -1,5 +1,5 @@
 ---
-import SkillPage from '../../../components/pages/SkillPage.astro';
+import SkillDetail from '../../../components/skills/SkillDetail.astro';
 import { getPublished, entrySlug } from '../../../utils/content';
 
 export async function getStaticPaths() {
@@ -10,4 +10,4 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 ---
 
-<SkillPage entry={entry} lang="en" />
+<SkillDetail entry={entry} lang="en" />
