@@ -1,19 +1,21 @@
 ---
 title: "Claude API with Python: key, cost and first call"
-description: "Get an API key, make your first Claude request in Python, estimate what it costs per month, and handle errors, truncation and structured output that basic tutorials skip."
+description: "Get a Claude API key, make your first request in Python, estimate the monthly cost and handle errors and truncated replies that basic tutorials skip."
 date: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-19
 tags: ["claude-api", "python", "anthropic", "llm", "api-pricing"]
 language: en
 translationKey: claude-api-python
-# image: ../../../assets/images/blog/claude-api-python/cover.webp
-# imageAlt: "Python code calling the Claude API next to a small price table showing the cost of one request"
+image: ../../../assets/images/blog/claude-api-python/cover.webp
+imageAlt: "Abstract illustration: a large amber key and a row of small blocks suggesting billed tokens"
 draft: true
 ---
 
+<!-- REMPLACER : cover image (cover.webp, original illustration generated for the site) with one of Wesley's. Update imageAlt. -->
+
 **To use the Claude API from Python: create a key on [platform.claude.com](https://platform.claude.com), buy credits (minimum $5, there is no free tier), run `pip install anthropic`, and call `client.messages.create()`.** With Claude Sonnet 5.5, a request of 1,000 input tokens and 500 output tokens costs $0.007.
 
-*Prices and model names checked on 15 December 2026. Recheck the [official pricing page](https://platform.claude.com/docs/en/about-claude/pricing) before relying on them.*
+*Prices and model names checked on 19 December 2026. Recheck the [official pricing page](https://platform.claude.com/docs/en/about-claude/pricing) before relying on them.*
 
 ## How much does the Claude API cost?
 
@@ -35,7 +37,15 @@ Two ways to pay less:
 
 **Start with the cheapest model that passes your tests**, not the largest.
 
-<!-- IMAGE: format=large | file=src/assets/images/blog/claude-api-python/price-table.webp | type=graphic | alt="Bar chart comparing the cost of one request of 1,000 input and 500 output tokens on Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2, from $0.00035 to $0.028" | caption="Same request, four models: the gap is almost a factor of 80." -->
+<figure class="figure-wide">
+
+![Bar chart comparing the cost of one request of 1,000 input and 500 output tokens on Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2, from $0.00035 to $0.028](../../../assets/images/blog/claude-api-python/price-chart-en.svg)
+
+<figcaption>Same request, four models: the gap is almost a factor of 80.</figcaption>
+
+</figure>
+
+<!-- REMPLACER : original generated diagram (price-chart-en.svg); Wesley can replace it with another version. -->
 
 ## How do I get an API key?
 
@@ -53,7 +63,7 @@ export ANTHROPIC_API_KEY="your-key"
 
 Anthropic publishes a [list of supported countries](https://www.anthropic.com/supported-countries); Benin is on it. [TO COMPLETE BY WESLEY: recheck the list on the day of publication.]
 
-<!-- IMAGE: format=normal | file=src/assets/images/blog/claude-api-python/billing-and-keys.webp | type=screenshot | alt="The API keys page of the Claude platform with a newly created key, its value hidden, and the Billing page showing the credit balance" | caption="Keys and credits live on two separate pages. Hide the key value before capturing." -->
+<!-- REMPLACER : image to be supplied by Wesley (screenshot), planned file src/assets/images/blog/claude-api-python/billing-and-keys.webp. Once it exists, insert a <figure> with this alt: "The API keys page of the Claude platform with a newly created key, its value hidden, and the Billing page showing the credit balance" and this caption: "Keys and credits live on two separate pages. Hide the key value before capturing.". -->
 
 ## How do I make my first call?
 
@@ -82,7 +92,7 @@ for block in message.content:
 print(message.stop_reason, message.usage.input_tokens, message.usage.output_tokens)
 ```
 
-<!-- IMAGE: format=normal | file=src/assets/images/blog/claude-api-python/first-call-output.webp | type=screenshot | alt="Terminal showing the two-sentence answer to 'What is an API?' followed by the line 'end_turn' and the input and output token counts" | caption="Real output of the first call, with the token counts you are billed for." -->
+<!-- REMPLACER : image to be supplied by Wesley (screenshot), planned file src/assets/images/blog/claude-api-python/first-call-output.webp. Once it exists, insert a <figure> with this alt: "Terminal showing the two-sentence answer to 'What is an API?' followed by the line 'end_turn' and the input and output token counts" and this caption: "Real output of the first call, with the token counts you are billed for.". -->
 
 ## How do I read the response correctly?
 
@@ -176,7 +186,15 @@ except anthropic.APIStatusError as error:
 
 The default timeout is 10 minutes, which is far too long for a web request. For slow work, use a [background queue](../django-celery-ai-background-jobs/).
 
-<!-- IMAGE: format=normal | file=src/assets/images/blog/claude-api-python/error-handling.webp | type=diagram | alt="Decision flow for an API error: 401 and 402 stop and need a human, 429 and 529 are retried with a delay, a connection error keeps the input and retries" | caption="Retry what is temporary. Stop and alert on what will fail the same way again." -->
+<figure>
+
+![Decision flow for an API error: 401 and 402 stop and need a human, 429 and 529 are retried with a delay, a connection error keeps the input and retries](../../../assets/images/blog/claude-api-python/error-handling-en.svg)
+
+<figcaption>Retry what is temporary. Stop and alert on what will fail the same way again.</figcaption>
+
+</figure>
+
+<!-- REMPLACER : original generated diagram (error-handling-en.svg); Wesley can replace it with another version. -->
 
 ## What should I check before shipping?
 
@@ -214,8 +232,9 @@ I offer to add Claude features to existing Python and Django applications. [Get 
 
 ## Sources
 
-- [Get started](https://platform.claude.com/docs/en/get-started)
-- [Models](https://platform.claude.com/docs/en/about-claude/models/overview) and [pricing](https://platform.claude.com/docs/en/about-claude/pricing)
-- [Errors](https://platform.claude.com/docs/en/api/errors) and [rate limits](https://platform.claude.com/docs/en/api/rate-limits)
-- [Python SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python)
-- [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
+- Anthropic, [Get started](https://platform.claude.com/docs/en/get-started), accessed 15 December 2026.
+- Anthropic, [Models overview](https://platform.claude.com/docs/en/about-claude/models/overview), accessed 15 December 2026.
+- Anthropic, [Pricing](https://platform.claude.com/docs/en/about-claude/pricing), accessed 19 December 2026.
+- Anthropic, [Errors](https://platform.claude.com/docs/en/api/errors) and [Rate limits](https://platform.claude.com/docs/en/api/rate-limits), accessed 15 December 2026.
+- Anthropic, [Python SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python), accessed 15 December 2026.
+- Anthropic, [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), accessed 15 December 2026.

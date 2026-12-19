@@ -1,15 +1,17 @@
 ---
 title: "Comment ajouter l'IA à une application Django existante sans la réécrire"
-description: "Ajouter une fonction d'IA à un projet Django en production : une nouvelle application, une réponse typée, une tâche de fond, une validation humaine, des tests sans appel d'API et le suivi du coût."
+description: "Ajouter une fonction IA à un projet Django en production : une app dédiée, une sortie typée, une tâche de fond, une validation humaine et des tests sans API."
 date: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-19
 tags: ["django", "integration-ia", "llm", "api-claude", "python"]
 language: fr
 translationKey: add-ai-to-existing-django-app
-# image: ../../../assets/images/blog/add-ai-to-existing-django-app/cover.webp
-# imageAlt: "Schéma d'un projet Django avec une application « assistant » séparée qui envoie un ticket à un modèle d'IA et enregistre une suggestion en attente, validée ensuite par une personne"
+image: ../../../assets/images/blog/add-ai-to-existing-django-app/cover.webp
+imageAlt: "Illustration abstraite : quatre couches empilées dont la deuxième, ambrée, est la couche IA ajoutée, et une flèche vers un cercle pointillé"
 draft: true
 ---
+
+<!-- REMPLACER : image de couverture (cover.webp, illustration originale générée pour le site) par une image de Wesley. Mettre à jour imageAlt. -->
 
 Pour intégrer l'IA dans une application Django, il n'y a besoin ni de réécriture, ni de nouveau framework, ni de base vectorielle. Ajoutez **une nouvelle application Django** avec sa propre fonction de service et sa propre table, appelez le modèle **hors de la requête web**, enregistrez le résultat comme une **suggestion** et laissez une personne la valider. Vos modèles et vos vues existants ne changent pas.
 
@@ -39,7 +41,15 @@ votre application ──> Ticket enregistré
 
 Si vous supprimez l'application `assistant`, votre produit continue de fonctionner. C'est le test d'une intégration sans risque.
 
-<!-- IMAGE: format=large | file=src/assets/images/blog/add-ai-to-existing-django-app/architecture.webp | type=schéma | alt="Schéma de flux : une application Django existante enregistre un Ticket ; après le commit, une tâche de fond appelle l'API du modèle ; le résultat est stocké comme Suggestion en attente dans une application « assistant » séparée, jusqu'à validation par une personne" | caption="L'IA vit dans sa propre application. Votre code existant se contente de lancer une tâche." -->
+<figure class="figure-wide">
+
+![Schéma de flux : une application Django existante enregistre un Ticket ; après le commit, une tâche de fond appelle l'API du modèle ; le résultat est stocké comme Suggestion en attente dans une application « assistant » séparée, jusqu'à validation par une personne](../../../assets/images/blog/add-ai-to-existing-django-app/architecture-fr.svg)
+
+<figcaption>L'IA vit dans sa propre application. Votre code existant se contente de lancer une tâche.</figcaption>
+
+</figure>
+
+<!-- REMPLACER : schéma original généré (architecture-fr.svg) ; Wesley peut le remplacer par sa propre version. -->
 
 ## Étape 1 : comment créer une application et sa table ?
 
@@ -108,9 +118,6 @@ def suggest_reply(ticket_id: int) -> Suggestion | None:
         system=SYSTEM,
         messages=[{"role": "user", "content": f"<ticket>\n{ticket.body}\n</ticket>"}],
         output_format=Triage,
-        output_config={"effort": "low"},
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",
     )
     triage = response.parsed_output
     if response.stop_reason != "end_turn" or triage is None:
@@ -131,11 +138,10 @@ Le prompt système est en anglais : si vos tickets sont en français, vous pouve
 À retenir :
 
 - La clé d'API vient de la variable d'environnement `ANTHROPIC_API_KEY`, jamais du code.
-- `fallbacks="default"` permet à l'API de réessayer avec un autre modèle si un classifieur de sécurité refuse la requête.
-- `effort: "low"` convient à une courte tâche de classification. Le modèle indiqué ici est un exemple : commencez par le moins cher qui réussit vos propres tests, comme l'explique [API Claude avec Python : clé, coût et premier appel](../claude-api-python/).
+- Le modèle indiqué ici est un exemple : commencez par le moins cher qui réussit vos propres tests, comme expliqué dans l'[article sur l'API Claude](../claude-api-python/).
 - La même forme fonctionne avec d'autres fournisseurs. Garder l'appel dans une seule fonction rend le changement peu coûteux.
 
-<!-- IMAGE: format=normal | file=src/assets/images/blog/add-ai-to-existing-django-app/typed-output.webp | type=schéma | alt="Trois blocs en ligne : le texte brut d'un ticket va au modèle, le modèle répond en JSON vérifié par un schéma Pydantic « Triage », et les champs validés remplissent une ligne de la table Suggestion" | caption="Le schéma est le contrat : catégorie, résumé et brouillon de réponse, ou rien." -->
+<!-- REMPLACER : image à fournir par Wesley (schéma), fichier prévu src/assets/images/blog/add-ai-to-existing-django-app/typed-output.webp. Quand le fichier existe, insérer une <figure> avec cette alt : "Trois blocs en ligne : le texte brut d'un ticket va au modèle, le modèle répond en JSON vérifié par un schéma Pydantic « Triage », et les champs validés remplissent une ligne de la table Suggestion" et cette légende : "Le schéma est le contrat : catégorie, résumé et brouillon de réponse, ou rien.". -->
 
 ## Étape 3 : comment lancer l'appel au modèle en tâche de fond ?
 
@@ -187,7 +193,7 @@ def approve(request, pk):
 
 Si votre application est multi-clients, filtrez aussi ici par organisation de l'utilisateur.
 
-<!-- IMAGE: format=large | file=src/assets/images/blog/add-ai-to-existing-django-app/approval-screen.webp | type=capture ou maquette | alt="Page de détail d'un ticket : le message du client à gauche et, à droite, la catégorie suggérée, un court résumé et un brouillon de réponse au-dessus de deux boutons, Valider et Rejeter" | caption="Le brouillon est affiché à côté du ticket. Rien n'est envoyé tant que personne ne clique sur Valider." -->
+<!-- REMPLACER : image à fournir par Wesley (capture ou maquette), fichier prévu src/assets/images/blog/add-ai-to-existing-django-app/approval-screen.webp. Quand le fichier existe, insérer une <figure> avec cette alt : "Page de détail d'un ticket : le message du client à gauche et, à droite, la catégorie suggérée, un court résumé et un brouillon de réponse au-dessus de deux boutons, Valider et Rejeter" et cette légende : "Le brouillon est affiché à côté du ticket. Rien n'est envoyé tant que personne ne clique sur Valider.". -->
 
 ## Étape 5 : comment tester sans appeler l'API ?
 
@@ -227,9 +233,9 @@ class SuggestReplyTests(TestCase):
         self.assertEqual(suggestion.category, "billing")
 ```
 
-Ce test utilise `httpx2`, sur lequel les versions récentes du SDK Python s'appuient. Les tests unitaires vérifient votre code, pas la qualité des réponses : pour cela, gardez 30 à 50 vrais tickets anonymisés avec la catégorie attendue, et relancez-les à chaque changement de prompt ou de modèle.
+Ce test utilise `httpx2`, utilisé dans l'environnement de test de l'auteur (anthropic 2.21.0) ; [À COMPLÉTER PAR WESLEY : vérifier avec `pip show anthropic` si votre version utilise `httpx` ou `httpx2`, et reprendre le nom correspondant]. Les tests unitaires vérifient votre code, pas la qualité des réponses : pour cela, gardez 30 à 50 vrais tickets anonymisés avec la catégorie attendue, et relancez-les à chaque changement de prompt ou de modèle.
 
-<!-- IMAGE: format=normal | file=src/assets/images/blog/add-ai-to-existing-django-app/test-output.webp | type=capture | alt="Sortie du terminal de « python manage.py test assistant » montrant un test réussi" | caption="Sortie réelle du test ci-dessus. À ajouter seulement après l'avoir exécuté." -->
+<!-- REMPLACER : image à fournir par Wesley (capture), fichier prévu src/assets/images/blog/add-ai-to-existing-django-app/test-output.webp. Quand le fichier existe, insérer une <figure> avec cette alt : "Sortie du terminal de « python manage.py test assistant » montrant un test réussi" et cette légende : "Sortie réelle du test ci-dessus. À ajouter seulement après l'avoir exécuté.". -->
 
 ## Comment ce code a-t-il été vérifié ?
 
@@ -246,8 +252,8 @@ Ce test utilise `httpx2`, sur lequel les versions récentes du SDK Python s'appu
 
 ## Quand faut-il aller plus loin ?
 
-- **Réponses tirées de vos documents :** il faut de la recherche documentaire (RAG). [À COMPLÉTER PAR WESLEY : lien vers l'article sur le RAG une fois publié.]
-- **Le modèle doit chercher une information ou agir :** donnez-lui des outils avec une étape de validation. [À COMPLÉTER PAR WESLEY : lien vers l'article sur les agents une fois publié.]
+- **Réponses tirées de vos documents :** il faut de la recherche documentaire (RAG). Voir [le RAG pour l'entreprise](../rag-donnees-entreprise/).
+- **Le modèle doit chercher une information ou agir :** donnez-lui des outils avec une étape de validation. Voir [créer un agent IA avec Claude en Python](../creer-agent-ia-claude-python/).
 
 ## Quelle est mon expérience sur ce sujet ?
 
@@ -275,8 +281,9 @@ Je propose d'ajouter des fonctions d'IA à des applications Python et Django exi
 
 ## Sources
 
-- [Documentation de l'API Claude](https://platform.claude.com/docs/) et [tarifs](https://platform.claude.com/docs/en/about-claude/pricing) (en anglais)
-- [Framework de tâches de Django](https://docs.djangoproject.com/en/6.0/topics/tasks/) (en anglais)
-- [Celery : premiers pas avec Django](https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html) (en anglais)
-- [Anthropic : entraînement sur les données commerciales](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training) (en anglais)
-- [OpenAI : vos données](https://developers.openai.com/api/docs/guides/your-data) (en anglais)
+- Anthropic, [Documentation de l'API Claude](https://platform.claude.com/docs/) (en anglais), consulté le 15 décembre 2026.
+- Anthropic, [Pricing](https://platform.claude.com/docs/en/about-claude/pricing) (en anglais), consultée le 19 décembre 2026.
+- Django Software Foundation, [Framework de tâches de Django](https://docs.djangoproject.com/en/6.0/topics/tasks/) (en anglais), consulté le 15 décembre 2026.
+- Projet Celery, [Premiers pas avec Django](https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html) (en anglais), consulté le 15 décembre 2026.
+- Anthropic, [Is my data used for model training?](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training) (en anglais), consulté le 15 décembre 2026.
+- OpenAI, [Your data (API)](https://developers.openai.com/api/docs/guides/your-data) (en anglais), consulté le 15 décembre 2026.

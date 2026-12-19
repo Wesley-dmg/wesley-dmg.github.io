@@ -2,14 +2,16 @@
 title: "How to add AI to an existing Django app without rewriting it"
 description: "Add an LLM feature to a running Django project: one new app, typed output, a background task, human approval, tests without API calls and cost tracking."
 date: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-19
 tags: ["django", "ai-integration", "llm", "claude-api", "python"]
 language: en
 translationKey: add-ai-to-existing-django-app
-# image: ../../../assets/images/blog/add-ai-to-existing-django-app/cover.webp
-# imageAlt: "Diagram of a Django project with a separate 'assistant' app that sends a ticket to an AI model and stores a pending suggestion for a person to approve"
+image: ../../../assets/images/blog/add-ai-to-existing-django-app/cover.webp
+imageAlt: "Abstract illustration: four stacked layers, the second in amber being the added AI layer, and an arrow to a dotted circle"
 draft: true
 ---
+
+<!-- REMPLACER : cover image (cover.webp, original illustration generated for the site) with one of Wesley's. Update imageAlt. -->
 
 You don't need a rewrite, a new framework or a vector database to add AI to a Django app. Add **one new Django app** with its own service function and table, call the model **outside the request cycle**, store the result as a **suggestion**, and let a person approve it. Your existing models and views stay as they are.
 
@@ -39,7 +41,15 @@ your existing app ──> Ticket saved
 
 Removing the `assistant` app leaves your product working. That is the test of a safe integration.
 
-<!-- IMAGE: format=large | file=src/assets/images/blog/add-ai-to-existing-django-app/architecture.webp | type=diagram | alt="Flow diagram: an existing Django app saves a Ticket; after commit a background task calls the LLM API; the result is stored as a pending Suggestion in a separate 'assistant' app until a person approves it" | caption="The AI lives in its own app. Your existing code only queues a task." -->
+<figure class="figure-wide">
+
+![Flow diagram: an existing Django app saves a Ticket; after commit a background task calls the LLM API; the result is stored as a pending Suggestion in a separate 'assistant' app until a person approves it](../../../assets/images/blog/add-ai-to-existing-django-app/architecture-en.svg)
+
+<figcaption>The AI lives in its own app. Your existing code only queues a task.</figcaption>
+
+</figure>
+
+<!-- REMPLACER : original generated diagram (architecture-en.svg); Wesley can replace it with another version. -->
 
 ## Step 1: How do I add a new app and its table?
 
@@ -108,9 +118,6 @@ def suggest_reply(ticket_id: int) -> Suggestion | None:
         system=SYSTEM,
         messages=[{"role": "user", "content": f"<ticket>\n{ticket.body}\n</ticket>"}],
         output_format=Triage,
-        output_config={"effort": "low"},
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",
     )
     triage = response.parsed_output
     if response.stop_reason != "end_turn" or triage is None:
@@ -129,11 +136,10 @@ def suggest_reply(ticket_id: int) -> Suggestion | None:
 Notes:
 
 - The API key comes from the `ANTHROPIC_API_KEY` environment variable, never from the code.
-- `fallbacks="default"` lets the API retry on another model if a safety classifier declines the request.
-- `effort: "low"` suits a short classification task. The model here is a placeholder: start with the cheapest model that passes your own tests, as explained in [Claude API with Python: key, cost and first call](../claude-api-python/).
+- The model here is a placeholder: start with the cheapest model that passes your own tests, as explained in the [Claude API article](../claude-api-python/).
 - The same shape works with other providers. Keeping the call inside one function is what makes switching cheap.
 
-<!-- IMAGE: format=normal | file=src/assets/images/blog/add-ai-to-existing-django-app/typed-output.webp | type=diagram | alt="Three boxes in a row: a raw ticket text goes to the model, the model answers with JSON checked by a Pydantic 'Triage' schema, and the validated fields fill one row of the Suggestion table" | caption="The schema is the contract: category, summary and draft reply, or nothing." -->
+<!-- REMPLACER : image to be supplied by Wesley (diagram), planned file src/assets/images/blog/add-ai-to-existing-django-app/typed-output.webp. Once it exists, insert a <figure> with this alt: "Three boxes in a row: a raw ticket text goes to the model, the model answers with JSON checked by a Pydantic 'Triage' schema, and the validated fields fill one row of the Suggestion table" and this caption: "The schema is the contract: category, summary and draft reply, or nothing.". -->
 
 ## Step 3: How do I run the model call in the background?
 
@@ -185,7 +191,7 @@ def approve(request, pk):
 
 If your app is multi-tenant, also filter by the user's organization here.
 
-<!-- IMAGE: format=large | file=src/assets/images/blog/add-ai-to-existing-django-app/approval-screen.webp | type=screenshot or mockup | alt="Ticket detail page with the customer message on the left and, on the right, the suggested category, a short summary and a draft reply above two buttons, Approve and Reject" | caption="The draft sits next to the ticket. Nothing is sent until someone clicks Approve." -->
+<!-- REMPLACER : image to be supplied by Wesley (screenshot or mockup), planned file src/assets/images/blog/add-ai-to-existing-django-app/approval-screen.webp. Once it exists, insert a <figure> with this alt: "Ticket detail page with the customer message on the left and, on the right, the suggested category, a short summary and a draft reply above two buttons, Approve and Reject" and this caption: "The draft sits next to the ticket. Nothing is sent until someone clicks Approve.". -->
 
 ## Step 5: How do I test without calling the API?
 
@@ -225,9 +231,9 @@ class SuggestReplyTests(TestCase):
         self.assertEqual(suggestion.category, "billing")
 ```
 
-This uses `httpx2`, which recent versions of the Python SDK are built on. Unit tests check your code, not the quality of the answers: for that, keep 30 to 50 real, anonymized tickets with the expected category and rerun them whenever you change the prompt or model.
+This uses `httpx2`, which the author's test environment (anthropic 2.21.0) relied on; [TO COMPLETE BY WESLEY: check with `pip show anthropic` whether your version uses `httpx` or `httpx2`, and use the matching name]. Unit tests check your code, not the quality of the answers: for that, keep 30 to 50 real, anonymized tickets with the expected category and rerun them whenever you change the prompt or model.
 
-<!-- IMAGE: format=normal | file=src/assets/images/blog/add-ai-to-existing-django-app/test-output.webp | type=screenshot | alt="Terminal output of 'python manage.py test assistant' showing one test passing" | caption="Real output of the test above. Only add this image after running it." -->
+<!-- REMPLACER : image to be supplied by Wesley (screenshot), planned file src/assets/images/blog/add-ai-to-existing-django-app/test-output.webp. Once it exists, insert a <figure> with this alt: "Terminal output of 'python manage.py test assistant' showing one test passing" and this caption: "Real output of the test above. Only add this image after running it.". -->
 
 ## How was the code checked?
 
@@ -244,8 +250,8 @@ This uses `httpx2`, which recent versions of the Python SDK are built on. Unit t
 
 ## When do you need more than this?
 
-- **Answers from your documents:** you need retrieval (RAG). [TO COMPLETE BY WESLEY: link to the RAG article once it is published.]
-- **The model must look things up or act:** give it tools with an approval gate. [TO COMPLETE BY WESLEY: link to the agent article once it is published.]
+- **Answers from your documents:** you need retrieval (RAG). See [RAG for business](../rag-donnees-entreprise/).
+- **The model must look things up or act:** give it tools with an approval gate. See [build an AI agent with Claude in Python](../creer-agent-ia-claude-python/).
 
 ## What is my experience with this?
 
@@ -273,8 +279,9 @@ I offer to add AI features to existing Python and Django applications. [Get in t
 
 ## Sources
 
-- [Claude API documentation](https://platform.claude.com/docs/) and [pricing](https://platform.claude.com/docs/en/about-claude/pricing)
-- [Django Tasks framework](https://docs.djangoproject.com/en/6.0/topics/tasks/)
-- [Celery: first steps with Django](https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html)
-- [Anthropic: training on commercial data](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training)
-- [OpenAI: your data](https://developers.openai.com/api/docs/guides/your-data)
+- Anthropic, [Claude API documentation](https://platform.claude.com/docs/), accessed 15 December 2026.
+- Anthropic, [Pricing](https://platform.claude.com/docs/en/about-claude/pricing), accessed 19 December 2026.
+- Django Software Foundation, [Django Tasks framework](https://docs.djangoproject.com/en/6.0/topics/tasks/), accessed 15 December 2026.
+- Celery project, [First steps with Django](https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html), accessed 15 December 2026.
+- Anthropic, [Is my data used for model training?](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training), accessed 15 December 2026.
+- OpenAI, [Your data (API)](https://developers.openai.com/api/docs/guides/your-data), accessed 15 December 2026.

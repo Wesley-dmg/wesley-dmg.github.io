@@ -1,15 +1,17 @@
 ---
 title: "Background AI jobs with Django, Celery and Redis"
-description: "Move slow LLM calls out of the request: a job model, a Celery task with sensible retries and time limits, safe polling, tests, and when Django's Tasks framework is enough."
+description: "Move slow LLM calls out of the Django request: a job model, a Celery task with retries, safe status tracking, tests, and when Django Tasks is enough."
 date: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-19
 tags: ["django", "celery", "redis", "background-tasks", "llm"]
 language: en
 translationKey: django-celery-ai-background-jobs
-# image: ../../../assets/images/blog/django-celery-ai-background-jobs/cover.webp
-# imageAlt: "Diagram of a Django request creating a job row, a Celery worker calling an AI model through Redis, and the page polling the job status"
+image: ../../../assets/images/blog/django-celery-ai-background-jobs/cover.webp
+imageAlt: "Abstract illustration: a stack of layers with one in amber and an arrow to a dotted circle spinning as a background task"
 draft: true
 ---
+
+<!-- REMPLACER : cover image (cover.webp, original illustration generated for the site) with one of Wesley's. Update imageAlt. -->
 
 **Never call a language model inside a Django request if it can take more than a few seconds.** Save a job row, queue a Celery task after the transaction commits, let a worker call the model, and have the page poll the job's status. Redis carries the messages; your database stays the source of truth.
 
@@ -30,7 +32,15 @@ Choose Celery when you want mature retries, time limits, several queues and moni
 
 ## What does the whole flow look like?
 
-<!-- IMAGE: format=large | file=src/assets/images/blog/django-celery-ai-background-jobs/flow.webp | type=diagram | alt="Sequence diagram: the browser posts text; Django saves an AiJob as pending and returns 202 with its id; after commit a Celery task goes through Redis to a worker; the worker calls the model and writes the result; the browser polls the job status until it is done" | caption="The request returns in milliseconds. The slow part happens in the worker." -->
+<figure class="figure-wide">
+
+![Sequence diagram: the browser posts text; Django saves an AiJob as pending and returns 202 with its id; after commit a Celery task goes through Redis to a worker; the worker calls the model and writes the result; the browser polls the job status until it is done](../../../assets/images/blog/django-celery-ai-background-jobs/flow-en.svg)
+
+<figcaption>The request returns in milliseconds. The slow part happens in the worker.</figcaption>
+
+</figure>
+
+<!-- REMPLACER : original generated diagram (flow-en.svg); Wesley can replace it with another version. -->
 
 ## How do I install and configure it?
 
@@ -190,7 +200,15 @@ def job_status(request, pk):
 
 `delay_on_commit` (Celery 5.4+) sends the task only once the row is committed, so the worker cannot look for a job that does not exist yet. Note the `owner=` filter: without it, anyone could read other people's results by changing the ID. Add a per-user rate limit too, since every job costs money.
 
-<!-- IMAGE: format=normal | file=src/assets/images/blog/django-celery-ai-background-jobs/job-states.webp | type=diagram | alt="State diagram of an AiJob: pending moves to running, running moves to done or failed, and a transient API error sends running back to a delayed retry" | caption="Four states are enough: pending, running, done, failed." -->
+<figure>
+
+![State diagram of an AiJob: pending moves to running, running moves to done or failed, and a transient API error sends running back to a delayed retry](../../../assets/images/blog/django-celery-ai-background-jobs/job-states-en.svg)
+
+<figcaption>Four states are enough: pending, running, done, failed.</figcaption>
+
+</figure>
+
+<!-- REMPLACER : original generated diagram (job-states-en.svg); Wesley can replace it with another version. -->
 
 ## How do I run it?
 
@@ -235,7 +253,7 @@ class SummariseTests(TestCase):
         self.assertEqual(job.status, AiJob.Status.DONE)
 ```
 
-<!-- IMAGE: format=normal | file=src/assets/images/blog/django-celery-ai-background-jobs/worker-log.webp | type=screenshot | alt="Celery worker log showing a task received, a retry scheduled after a transient error, and the task finally succeeding" | caption="A real retry in the worker log. Only add this image after capturing it." -->
+<!-- REMPLACER : image to be supplied by Wesley (screenshot), planned file src/assets/images/blog/django-celery-ai-background-jobs/worker-log.webp. Once it exists, insert a <figure> with this alt: "Celery worker log showing a task received, a retry scheduled after a transient error, and the task finally succeeding" and this caption: "A real retry in the worker log. Only add this image after capturing it.". -->
 
 ## What should I check before going to production?
 
@@ -271,6 +289,8 @@ I offer this kind of integration on Python and Django back ends. [Get in touch](
 
 ## Sources
 
-- [Celery: first steps with Django](https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html), [tasks](https://docs.celeryq.dev/en/stable/userguide/tasks.html), [Redis](https://docs.celeryq.dev/en/stable/getting-started/backends-and-brokers/redis.html), [FAQ](https://docs.celeryq.dev/en/stable/faq.html)
-- [Django Tasks framework](https://docs.djangoproject.com/en/stable/topics/tasks/)
-- [Claude API errors](https://platform.claude.com/docs/en/api/errors) and [Python SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python)
+- Celery project, [First steps with Django](https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html), accessed 15 December 2026.
+- Celery project, [Tasks](https://docs.celeryq.dev/en/stable/userguide/tasks.html), accessed 15 December 2026.
+- Celery project, [Using Redis](https://docs.celeryq.dev/en/stable/getting-started/backends-and-brokers/redis.html) and [FAQ](https://docs.celeryq.dev/en/stable/faq.html), accessed 15 December 2026.
+- Django Software Foundation, [Django Tasks framework](https://docs.djangoproject.com/en/stable/topics/tasks/), accessed 15 December 2026.
+- Anthropic, [API errors](https://platform.claude.com/docs/en/api/errors) and [Python SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python), accessed 15 December 2026.

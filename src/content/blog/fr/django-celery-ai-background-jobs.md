@@ -1,15 +1,17 @@
 ---
 title: "Tâches de fond IA avec Django, Celery et Redis"
-description: "Sortir les appels lents à un LLM de la requête web : un modèle de tâche, une tâche Celery avec reprises et limites de temps raisonnables, un suivi d'état sûr, des tests, et quand le framework de tâches de Django suffit."
+description: "Sortir les appels lents à un LLM de la requête Django : modèle de tâche, tâche Celery avec reprises, suivi d'état, tests, et quand Django Tasks suffit."
 date: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-19
 tags: ["django", "celery", "redis", "taches-de-fond", "llm"]
 language: fr
 translationKey: django-celery-ai-background-jobs
-# image: ../../../assets/images/blog/django-celery-ai-background-jobs/cover.webp
-# imageAlt: "Schéma d'une requête Django qui crée une ligne de tâche, d'un worker Celery qui appelle un modèle d'IA via Redis, et d'une page qui interroge l'état de la tâche"
+image: ../../../assets/images/blog/django-celery-ai-background-jobs/cover.webp
+imageAlt: "Illustration abstraite : une pile de couches, dont une ambrée, et une flèche vers un cercle pointillé qui tourne en tâche de fond"
 draft: true
 ---
+
+<!-- REMPLACER : image de couverture (cover.webp, illustration originale générée pour le site) par une image de Wesley. Mettre à jour imageAlt. -->
 
 **N'appelez jamais un modèle de langage dans une requête Django si l'appel peut durer plus de quelques secondes.** Enregistrez une ligne de tâche, lancez une tâche Celery une fois la transaction validée, laissez un worker appeler le modèle, et faites interroger l'état de la tâche par la page. Redis transporte les messages ; votre base de données reste la source de vérité.
 
@@ -30,7 +32,15 @@ Choisissez Celery si vous voulez des reprises matures, des limites de temps, plu
 
 ## À quoi ressemble le flux complet ?
 
-<!-- IMAGE: format=large | file=src/assets/images/blog/django-celery-ai-background-jobs/flow.webp | type=schéma | alt="Diagramme de séquence : le navigateur envoie un texte ; Django enregistre une AiJob en attente et renvoie 202 avec son identifiant ; après le commit, une tâche Celery passe par Redis jusqu'à un worker ; le worker appelle le modèle et écrit le résultat ; le navigateur interroge l'état jusqu'à ce que la tâche soit terminée" | caption="La requête répond en quelques millisecondes. La partie lente se passe dans le worker." -->
+<figure class="figure-wide">
+
+![Diagramme de séquence : le navigateur envoie un texte ; Django enregistre une AiJob en attente et renvoie 202 avec son identifiant ; après le commit, une tâche Celery passe par Redis jusqu'à un worker ; le worker appelle le modèle et écrit le résultat ; le navigateur interroge l'état jusqu'à ce que la tâche soit terminée](../../../assets/images/blog/django-celery-ai-background-jobs/flow-fr.svg)
+
+<figcaption>La requête répond en quelques millisecondes. La partie lente se passe dans le worker.</figcaption>
+
+</figure>
+
+<!-- REMPLACER : schéma original généré (flow-fr.svg) ; Wesley peut le remplacer par sa propre version. -->
 
 ## Comment installer et configurer ?
 
@@ -192,7 +202,15 @@ def job_status(request, pk):
 
 `delay_on_commit` (Celery 5.4+) n'envoie la tâche qu'une fois la ligne validée : le worker ne peut donc pas chercher une tâche qui n'existe pas encore. Notez le filtre `owner=` : sans lui, n'importe qui pourrait lire les résultats des autres en changeant l'identifiant. Ajoutez aussi une limite de requêtes par utilisateur, car chaque tâche coûte de l'argent.
 
-<!-- IMAGE: format=normal | file=src/assets/images/blog/django-celery-ai-background-jobs/job-states.webp | type=schéma | alt="Diagramme d'états d'une AiJob : pending passe à running, running passe à done ou failed, et une erreur d'API temporaire renvoie running vers une reprise différée" | caption="Quatre états suffisent : pending, running, done, failed." -->
+<figure>
+
+![Diagramme d'états d'une AiJob : pending passe à running, running passe à done ou failed, et une erreur d'API temporaire renvoie running vers une reprise différée](../../../assets/images/blog/django-celery-ai-background-jobs/job-states-fr.svg)
+
+<figcaption>Quatre états suffisent : pending, running, done, failed.</figcaption>
+
+</figure>
+
+<!-- REMPLACER : schéma original généré (job-states-fr.svg) ; Wesley peut le remplacer par sa propre version. -->
 
 ## Comment le lancer ?
 
@@ -237,7 +255,7 @@ class SummariseTests(TestCase):
         self.assertEqual(job.status, AiJob.Status.DONE)
 ```
 
-<!-- IMAGE: format=normal | file=src/assets/images/blog/django-celery-ai-background-jobs/worker-log.webp | type=capture | alt="Journal d'un worker Celery montrant une tâche reçue, une reprise programmée après une erreur temporaire, puis la tâche qui réussit" | caption="Une vraie reprise dans le journal du worker. À ajouter seulement après capture." -->
+<!-- REMPLACER : image à fournir par Wesley (capture), fichier prévu src/assets/images/blog/django-celery-ai-background-jobs/worker-log.webp. Quand le fichier existe, insérer une <figure> avec cette alt : "Journal d'un worker Celery montrant une tâche reçue, une reprise programmée après une erreur temporaire, puis la tâche qui réussit" et cette légende : "Une vraie reprise dans le journal du worker. À ajouter seulement après capture.". -->
 
 ## Que vérifier avant la production ?
 
@@ -273,6 +291,8 @@ Je propose ce type d'intégration sur des back-ends Python et Django. [Contactez
 
 ## Sources
 
-- [Celery : premiers pas avec Django](https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html), [tâches](https://docs.celeryq.dev/en/stable/userguide/tasks.html), [Redis](https://docs.celeryq.dev/en/stable/getting-started/backends-and-brokers/redis.html), [FAQ](https://docs.celeryq.dev/en/stable/faq.html) (en anglais)
-- [Framework de tâches de Django](https://docs.djangoproject.com/en/stable/topics/tasks/) (en anglais)
-- [Erreurs de l'API Claude](https://platform.claude.com/docs/en/api/errors) et [SDK Python](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python) (en anglais)
+- Projet Celery, [Premiers pas avec Django](https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html) (en anglais), consulté le 15 décembre 2026.
+- Projet Celery, [Tasks](https://docs.celeryq.dev/en/stable/userguide/tasks.html) (en anglais), consulté le 15 décembre 2026.
+- Projet Celery, [Utiliser Redis](https://docs.celeryq.dev/en/stable/getting-started/backends-and-brokers/redis.html) et [FAQ](https://docs.celeryq.dev/en/stable/faq.html) (en anglais), consulté le 15 décembre 2026.
+- Django Software Foundation, [Framework de tâches de Django](https://docs.djangoproject.com/en/stable/topics/tasks/) (en anglais), consulté le 15 décembre 2026.
+- Anthropic, [Erreurs de l'API](https://platform.claude.com/docs/en/api/errors) et [SDK Python](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python) (en anglais), consulté le 15 décembre 2026.
