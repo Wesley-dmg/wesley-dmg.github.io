@@ -1,0 +1,43 @@
+import type { Lang } from '../../i18n/utils';
+
+/** Textes propres à la bibliothèque de skills (les clés partagées restent dans src/i18n). */
+export const strings = {
+  en: {
+    skillsHeading: 'Skills',
+    ebooksHeading: 'Free e-books',
+    noEbooks: 'No e-book published yet.',
+    noSkills: 'No skill published yet.',
+    downloadSkill: 'Download SKILL.md',
+    downloadEbook: 'Download the e-book (Markdown)',
+    howToTitle: 'How to use this skill',
+    howTo: 'Copy the text or download the file, then save it as .claude/skills/{name}/SKILL.md in your project (or in ~/.claude/skills/ for all your projects). Read it first: a skill is an instruction Claude will follow.',
+    licenseTitle: 'License',
+    licenseSkill: 'Text: CC BY 4.0. Code snippets: MIT. Author: Wesley Domingo.',
+    licenseEbook: 'Text: CC BY 4.0. Code snippets: MIT. Author: Wesley Domingo.',
+    ccLabel: 'CC BY 4.0',
+    mitLabel: 'MIT',
+    ccUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    mitUrl: 'https://opensource.org/license/mit',
+    fileLicense: 'License: text CC BY 4.0, code MIT. Author: Wesley Domingo.',
+    ebookNote: 'Free to share and adapt with credit to the author.',
+  },
+  fr: {
+    skillsHeading: 'Skills',
+    ebooksHeading: 'E-books gratuits',
+    noEbooks: 'Aucun e-book publié pour le moment.',
+    noSkills: 'Aucun skill publié pour le moment.',
+    downloadSkill: 'Télécharger SKILL.md',
+    downloadEbook: "Télécharger l'e-book (Markdown)",
+    howToTitle: 'Comment utiliser ce skill',
+    howTo: "Copiez le texte ou téléchargez le fichier, puis enregistrez-le sous .claude/skills/{name}/SKILL.md dans votre projet (ou dans ~/.claude/skills/ pour tous vos projets). Lisez-le d'abord : un skill est une consigne que Claude suivra.",
+    licenseTitle: 'Licence',
+    licenseSkill: 'Texte : CC BY 4.0. Extraits de code : MIT. Auteur : Wesley Domingo.',
+    licenseEbook: 'Texte : CC BY 4.0. Extraits de code : MIT. Auteur : Wesley Domingo.',
+    ccLabel: 'CC BY 4.0',
+    mitLabel: 'MIT',
+    ccUrl: 'https://creativecommons.org/licenses/by/4.0/deed.fr',
+    mitUrl: 'https://opensource.org/license/mit',
+    fileLicense: 'Licence : texte CC BY 4.0, code MIT. Auteur : Wesley Domingo.',
+    ebookNote: "Libre de partage et d'adaptation, en citant l'auteur.",
+  },
+} as const satisfies Record<Lang, Record<string, string>>;

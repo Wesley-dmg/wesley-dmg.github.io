@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SkillCard from './SkillCard.astro';
+import LicenseNotice from './LicenseNotice.astro';
+import { strings } from './strings';
+import { useTranslations, type Lang } from '../../i18n/utils';
+import { getPublished } from '../../utils/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const s = strings[lang];
+const entries = await getPublished('skills', lang);
+const skills = entries.filter((entry) => entry.data.category !== 'ebook');
+const ebooks = entries.filter((entry) => entry.data.category === 'ebook');
+---
+
+<BaseLayout title={t('skills.title')} description={t('skills.description')} lang={lang} path="skills/" breadcrumbs={[{ name: t('nav.skills'), path: 'skills/' }]}>
+  <section class="mx-auto max-w-5xl px-6 pt-16" aria-labelledby="list-title">
+    <h1 id="list-title" class="text-4xl font-semibold md:text-5xl">{t('skills.heading')}</h1>
+    <p class="mt-4 max-w-2xl text-lg text-muted">{t('skills.intro')}</p>
+
+    {entries.length === 0 ? (
+      <p class="glass mt-10 p-8 text-muted">{t('skills.empty')}</p>
+    ) : (
+      <>
+        <h2 class="mt-12 text-2xl font-semibold">{s.skillsHeading}</h2>
+        {skills.length > 0 ? (
+          <ul class="mt-6 grid gap-6 md:grid-cols-2" role="list">
+            {skills.map((entry) => <li><SkillCard entry={entry} lang={lang} /></li>)}
+          </ul>
+        ) : (
+          <p class="mt-4 text-muted">{s.noSkills}</p>
+        )}
+
+        <h2 class="mt-14 text-2xl font-semibold">{s.ebooksHeading}</h2>
+        {ebooks.length > 0 ? (
+          <ul class="mt-6 grid gap-6 md:grid-cols-2" role="list">
+            {ebooks.map((entry) => <li><SkillCard entry={entry} lang={lang} /></li>)}
+          </ul>
+        ) : (
+          <p class="mt-4 text-muted">{s.noEbooks}</p>
+        )}
+      </>
+    )}
+
+    <LicenseNotice lang={lang} />
+  </section>
+</BaseLayout>
