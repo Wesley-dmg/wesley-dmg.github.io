@@ -11,10 +11,13 @@ interface Props {
 
 const { entry, lang } = Astro.props;
 const t = useTranslations(lang);
-const { title, description, status, pillar, stack, draft } = entry.data;
+const { title, description, status, pillar, stack, draft, image, imageAlt } = entry.data;
 ---
 
-<article class="glass relative p-6 transition hover:bg-white/10">
+<article class="glass hud-card relative p-6">
+  {image && (
+    <img src={image.src} width={image.width} height={image.height} alt={imageAlt ?? ''} loading="lazy" class="mb-4 h-auto w-full rounded-lg" />
+  )}
   <p class="font-mono text-xs text-muted">
     {t(`project.pillar.${pillar}` as TranslationKey)} · {t(`project.status.${status}` as TranslationKey)}
     {draft && <span> · {t('draft.badge')}</span>}
