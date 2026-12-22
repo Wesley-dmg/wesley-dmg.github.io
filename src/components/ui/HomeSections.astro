@@ -16,6 +16,10 @@ const services = [1, 2, 3].map((n) => ({
   title: t(`services.offer${n}.title` as 'services.offer1.title'),
   text: t(`services.offer${n}.text` as 'services.offer1.text'),
 }));
+const facts = (['langs', 'remote', 'stack', 'contact'] as const).map((key) => ({
+  title: t(`home.facts.${key}.title`),
+  text: t(`home.facts.${key}.text`),
+}));
 const projects = (await getPublished('projects', lang)).slice(0, 3);
 const posts = (await getPublished('blog', lang)).slice(0, 3);
 // Roulette « Quelle IA voulez-vous brancher ? » masquée temporairement (demande de Jorys).
@@ -58,6 +62,21 @@ const tech = ['Python', 'Django', 'FastAPI', 'PostgreSQL', 'Celery', 'Redis', 'D
         </li>
       ))}
     </ol>
+  </section>
+
+  <section class="reveal border-t border-glass-border py-16" aria-labelledby="home-facts">
+    <div class="text-veil">
+      <p class="hud-tag">// {t('home.facts.tag')}</p>
+      <h2 id="home-facts" class="mt-3 text-3xl font-semibold md:text-4xl">{t('home.facts.title')}</h2>
+    </div>
+    <dl class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {facts.map((fact) => (
+        <div class="glass hud-card p-5">
+          <dt class="font-semibold">{fact.title}</dt>
+          <dd class="mt-2 text-sm text-muted">{fact.text}</dd>
+        </div>
+      ))}
+    </dl>
   </section>
 
   {projects.length > 0 && (
