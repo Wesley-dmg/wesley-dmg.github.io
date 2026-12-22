@@ -4,6 +4,7 @@ import { getPublished, getServices, entrySlug } from '../../utils/content';
 import CallToAction from './CallToAction.astro';
 import ModelSlot from './ModelSlot.astro';
 import ProcessSteps from './ProcessSteps.astro';
+import HomeFaq from './HomeFaq.astro';
 import { techIcons } from '../../data/tech-icons';
 
 interface Props {
@@ -13,10 +14,6 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const services = [1, 2, 3].map((n) => ({
-  title: t(`services.offer${n}.title` as 'services.offer1.title'),
-  text: t(`services.offer${n}.text` as 'services.offer1.text'),
-}));
 const allServices = await getServices(lang);
 const projects = (await getPublished('projects', lang)).slice(0, 3);
 const posts = (await getPublished('blog', lang)).slice(0, 3);
@@ -58,17 +55,14 @@ const tech = [
         <a href={localizedPath(lang, 'services/')} class="font-mono text-sm text-cyan underline-offset-4 hover:underline">{t('home.services.all')}</a>
       </div>
     </div>
-    <ul class="mt-8 grid gap-4 md:grid-cols-3">
-      {services.map((service) => (
-        <li class="glass hud-card p-6">
-          <h3 class="text-lg font-semibold">{service.title}</h3>
-          <p class="mt-3 text-sm text-muted">{service.text}</p>
-        </li>
-      ))}
-    </ul>
-    <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label={t('services.all.heading')}>
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {allServices.map((service) => (
-        <li><a href={localizedPath(lang, `services/${entrySlug(service.id)}/`)} class="text-cyan underline-offset-4 hover:underline">{service.data.heading}</a></li>
+        <li class="glass hud-card p-6">
+          <h3 class="text-lg font-semibold">
+            <a href={localizedPath(lang, `services/${entrySlug(service.id)}/`)} class="after:absolute after:inset-0">{service.data.heading}</a>
+          </h3>
+          <p class="mt-3 text-sm text-muted">{service.data.description}</p>
+        </li>
       ))}
     </ul>
   </section>
@@ -153,6 +147,10 @@ const tech = [
       </ul>
     ))}
   </div>
+</div>
+
+<div class="mx-auto max-w-4xl px-6">
+  <HomeFaq lang={lang} />
 </div>
 
 <div class="mx-auto max-w-4xl px-6 pb-20">

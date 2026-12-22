@@ -51,6 +51,18 @@ export function websiteNode(lang: Lang): JsonLdNode {
   };
 }
 
+/** FAQPage : questions et réponses visibles sur la page, reprises à l'identique (texte brut). */
+export function faqNode(items: { question: string; answer: string }[]): JsonLdNode {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  };
+}
+
 export function breadcrumbNode(lang: Lang, crumbs: Crumb[]): JsonLdNode {
   return {
     '@type': 'BreadcrumbList',

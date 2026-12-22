@@ -20,12 +20,13 @@ const pillars = [t('project.pillar.ai'), t('project.pillar.automation'), t('proj
   <div class="mx-auto grid max-w-6xl items-center gap-10 max-md:contents">
     <div class="text-veil max-md:order-1">
       <p class="hud-tag">// {t('site.role')}</p>
-      <p class="font-display mt-4 text-5xl leading-none font-bold tracking-wide uppercase sm:text-6xl md:text-8xl">
+      <p class="font-display mt-4 text-5xl leading-none font-bold tracking-wide uppercase sm:text-6xl md:text-7xl">
         <span class="text-gradient block">Wesley</span>
         <span class="text-gradient block">Domingo</span>
       </p>
       <p class="mt-5 font-mono text-xs tracking-[0.3em] text-muted uppercase">{t('home.hero.motto')}</p>
-      <ul class="max-md:hidden mt-6 flex flex-wrap gap-2">
+      <ul class="hidden">
+        <!-- Les trois piliers répètent la devise juste au-dessus : masqués pour que la promesse et le bouton tiennent dans la première vue. -->
         {pillars.map((pillar) => (
           <li class="rounded-lg border border-glass-border bg-glass px-4 py-2 font-mono text-xs tracking-widest uppercase">{pillar}</li>
         ))}
@@ -35,12 +36,13 @@ const pillars = [t('project.pillar.ai'), t('project.pillar.automation'), t('proj
          Jorys (trop grande sur mobile). Le composant reste dans ui/PlugScene.astro pour un autre emplacement. -->
   </div>
 
-  <div class="hud-status mx-auto mt-24 max-w-6xl max-md:order-4 max-md:mt-12 max-md:w-full">
+  <div class="hud-status mx-auto mt-10 max-w-6xl max-md:order-4 max-md:mt-12 max-md:w-full">
     <span><span class="hud-dot" aria-hidden="true"></span>{t('home.status.available')}</span>
     <span>{t('home.status.place')}</span>
+    <span class="max-md:hidden">{t('home.status.languages')}</span>
   </div>
 
-  <div class="text-veil mx-auto mt-16 grid max-w-6xl gap-8 max-md:order-2 max-md:mt-3 max-md:w-full max-md:gap-3 md:grid-cols-2 md:items-end md:p-8">
+  <div class="text-veil mx-auto mt-8 grid max-w-6xl gap-8 max-md:order-2 max-md:mt-3 max-md:w-full max-md:gap-3 md:grid-cols-2 md:items-end md:p-8">
     <h1 id="hero-title" class="text-3xl font-semibold text-balance md:text-5xl">
       <span class="text-gradient">{t('home.hero.title')}</span>
     </h1>
