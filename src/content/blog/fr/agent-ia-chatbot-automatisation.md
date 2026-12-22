@@ -53,6 +53,14 @@ Les deux familles se combinent : un chatbot peut utiliser un LLM, déclencher un
 
 La recommandation d'Anthropic va dans ce sens : chercher la solution la plus simple et n'ajouter de la complexité que si nécessaire, car les systèmes agentiques échangent souvent du temps de réponse et de l'argent contre de meilleurs résultats.
 
+<figure class="figure-wide">
+
+![Quatre questions numérotées avec leur réponse : des étapes qu’on peut écrire sur une feuille mènent à l’automatisation ; des questions posées avec ses propres mots mènent à un chatbot ; des étapes imprévisibles sont le seul cas d’un agent ; une erreur coûteuse ou irréversible impose une validation humaine](../../../assets/images/blog/agent-chatbot-automation/01-four-questions-fr.svg)
+
+<figcaption>Les quatre questions de l’article, sous forme de liste de contrôle.</figcaption>
+
+</figure>
+
 ## Des exemples concrets
 
 | Besoin | Solution | Pourquoi |
@@ -62,6 +70,14 @@ La recommandation d'Anthropic va dans ce sens : chercher la solution la plus sim
 | Répondre sur les produits à partir d'un catalogue | Chatbot avec LLM et recherche documentaire ([RAG](../rag-donnees-entreprise/)) | Formulations infinies, source fiable |
 | Lire des factures de formats différents | Automatisation avec une étape LLM | Chemin fixe, lecture variable |
 | Traiter une réclamation : vérifier commande, paiement, stock, proposer une solution | Agent, avec validation humaine | Le chemin dépend du dossier |
+
+<figure class="figure-wide">
+
+![Cinq besoins associés à une solution : récapitulatif des ventes, automatisation ; question sur les horaires, chatbot à menus ; questions sur un catalogue, chatbot avec un LLM et recherche documentaire ; factures de formats différents, automatisation avec une étape LLM ; une réclamation, un agent avec validation humaine](../../../assets/images/blog/agent-chatbot-automation/02-examples-fr.svg)
+
+<figcaption>Cinq besoins courants et la solution la plus simple pour chacun.</figcaption>
+
+</figure>
 
 ## Et sur WhatsApp ?
 
@@ -82,6 +98,14 @@ Comptez quatre postes : développement, abonnement ou hébergement, appels au mo
 2. Automatisez les étapes fixes.
 3. Ajoutez le LLM là où il faut lire ou rédiger.
 4. N'envisagez un agent que si des cas continuent d'échapper aux règles.
+
+<figure class="figure-wide">
+
+![Quatre étapes numérotées : choisir un processus et mesurer son temps, automatiser les étapes fixes, ajouter un modèle de langage là où il faut lire ou rédiger, n’envisager un agent que si des cas échappent aux règles](../../../assets/images/blog/agent-chatbot-automation/03-start-steps-fr.svg)
+
+<figcaption>Commencer simple et n’ajouter de la complexité que si nécessaire.</figcaption>
+
+</figure>
 
 ## FAQ
 

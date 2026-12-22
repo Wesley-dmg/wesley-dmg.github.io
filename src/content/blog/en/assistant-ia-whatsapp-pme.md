@@ -50,6 +50,14 @@ A language model can be wrong with total confidence. Ask what a mistake costs:
 | Change or cancel an order | High | Human approval |
 | Complaint, health issue, dispute | Very high | Hand straight to a person |
 
+<figure class="figure-wide">
+
+![Three columns: what can be sent automatically (opening hours, address, a catalogue price from your database), what needs human approval (delivery date, discount or refund, changing an order) and what goes straight to a person (complaint, health issue, dispute)](../../../assets/images/blog/assistant-ia-whatsapp-pme/01-three-lanes-en.svg)
+
+<figcaption>The rule of the table above, in three lanes.</figcaption>
+
+</figure>
+
 ## How do you set up human approval?
 
 Approval only works if it is fast. Otherwise the team drops it.
@@ -84,6 +92,14 @@ Wassa is an AI assistant with human approval, at MVP stage (December 2026). It a
 - **No general-purpose assistants**: the platform terms (section 4.7) bar AI providers from using it to distribute a general-purpose assistant when that is the main function. An assistant serving **your** business is a different case, to check against the current text.
 - **Banned or restricted sectors**: weapons, tobacco, alcohol, health, gambling and others are prohibited or restricted.
 
+<figure class="figure-wide">
+
+![Diagram: a customer message or call opens a 24-hour window, renewed by each new message, during which you reply freely; once it closes, only approved message templates are allowed; opt-in is required before any contact](../../../assets/images/blog/assistant-ia-whatsapp-pme/02-window-24h-en.svg)
+
+<figcaption>WhatsApp’s 24-hour rule in one picture. Check Meta’s current text before any project.</figcaption>
+
+</figure>
+
 ## How much do messages cost?
 
 Since 1 July 2025 Meta bills the platform **per delivered message**, by category and recipient country. Messages the customer sends to the business are free. Service messages (replies inside the 24-hour window) were free until 30 September 2026; since 1 October 2026 each business phone number gets 1,000 free service messages a month, and the next one is charged. The allowance does not roll over.
@@ -109,6 +125,14 @@ Conversations contain names, phone numbers, sometimes addresses. At a minimum:
 3. Clean up the documents that answer them.
 4. Launch in draft mode.
 5. Measure: share of drafts sent unchanged, response time, requests handed over.
+
+<figure class="figure-wide">
+
+![Five numbered steps: reread recent conversations, pick the three most frequent and least risky questions, clean up the documents, launch in draft mode, then measure drafts sent unchanged, response time and requests handed over](../../../assets/images/blog/assistant-ia-whatsapp-pme/03-start-steps-en.svg)
+
+<figcaption>A cautious start in five steps.</figcaption>
+
+</figure>
 
 ## FAQ
 

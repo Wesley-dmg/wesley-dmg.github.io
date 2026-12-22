@@ -78,6 +78,14 @@ class Suggestion(models.Model):
 
 `support.Ticket` représente le modèle que vous avez déjà. Ajoutez `"assistant"` à `INSTALLED_APPS` et lancez les migrations.
 
+<figure class="figure-wide">
+
+![Fenêtre de terminal avec quatre commandes : pip install anthropic, python manage.py startapp assistant, puis makemigrations assistant et migrate après avoir ajouté assistant à INSTALLED_APPS](../../../assets/images/blog/add-ai-to-existing-django-app/01-terminal-install-fr.svg)
+
+<figcaption>L'étape 1 en commandes : installer le SDK, créer l'application, l'ajouter à INSTALLED_APPS, migrer.</figcaption>
+
+</figure>
+
 ## Étape 2 : comment obtenir une réponse typée du modèle ?
 
 N'analysez pas du texte libre. Déclarez la forme voulue et laissez le SDK la valider.
@@ -183,6 +191,14 @@ def approve(request, pk):
 
 Si votre application est multi-clients, filtrez aussi ici par organisation de l'utilisateur.
 
+<figure class="figure-wide">
+
+![Schéma : la tâche de fond crée une Suggestion au statut pending ; une personne la valide, et le code existant d’envoi de la réponse s’exécute, ou la refuse, et rien n’est envoyé](../../../assets/images/blog/add-ai-to-existing-django-app/02-suggestion-lifecycle-fr.svg)
+
+<figcaption>Les trois statuts d’une Suggestion. Seul « approved » mène à l’envoi d’une réponse.</figcaption>
+
+</figure>
+
 ## Étape 5 : comment tester sans appeler l'API ?
 
 Donnez au SDK un faux transport. Le test est rapide, gratuit et vérifie ce que vous envoyez vraiment.
@@ -226,6 +242,14 @@ Ce test utilise `httpx2`, utilisé dans l'environnement de test de l'auteur (ant
 
 - **Exécuté, contre une réponse d'API simulée (aucun appel réel) :** le modèle `Suggestion` et la fonction `suggest_reply`, avec une réponse typée et un cas de refus. Environnement : Python 3.12, Django 6.1.4, anthropic 2.21.0, pydantic 2.14.4, avec `Ticket` dans la même application que le montage de test. Les textes d'exemple de cette version française (réponse et ticket du test) n'ont pas été relancés tels quels.
 - **Non exécuté :** la tâche Celery, la vue de validation et le test tel qu'il est imprimé ci-dessus. Aucun appel réel à l'API n'a été fait.
+
+<figure class="figure-wide">
+
+![Deux colonnes : ce qui a été exécuté contre une réponse d’API simulée (le modèle Suggestion, suggest_reply, une réponse typée et un refus, avec les versions des logiciels) et ce qui ne l’a pas été (tâche Celery, vue de validation, test tel qu’imprimé, tout appel réel à l’API)](../../../assets/images/blog/add-ai-to-existing-django-app/03-checks-fr.svg)
+
+<figcaption>Ce qui a été vérifié, et ce qui ne l’a pas été.</figcaption>
+
+</figure>
 
 ## Que faut-il savoir sur le coût et la confidentialité ?
 

@@ -46,6 +46,14 @@ pip install anthropic
 
 Il faut un compte Anthropic et une clé API placée dans la variable d'environnement `ANTHROPIC_API_KEY`. Ne l'écrivez jamais dans le code. L'API est payante à l'usage.
 
+<figure class="figure-wide">
+
+![Fenêtre de terminal : pip install anthropic, la clé d’API placée dans la variable d’environnement ANTHROPIC_API_KEY sous macOS ou Linux et sous Windows PowerShell, puis python agent.py](../../../assets/images/blog/creer-agent-ia-claude-python/01-terminal-setup-fr.svg)
+
+<figcaption>La préparation dans un terminal. La clé reste dans une variable d’environnement, jamais dans le code.</figcaption>
+
+</figure>
+
 ## Quel est le code complet ? (`agent.py`)
 
 ```python
@@ -145,6 +153,14 @@ if __name__ == "__main__":
     print(agent(anthropic.Anthropic(), "Combien de sacs de riz reste-t-il ? Commandes-en 10."))
 ```
 
+<figure class="figure-wide">
+
+![Schéma : quand le modèle demande un outil, consulter_stock s’exécute directement et son résultat repart au modèle ; commander consulte d’abord le gérant, et soit la commande est enregistrée, soit la réponse « Refusé par le gérant » repart au modèle comme une erreur](../../../assets/images/blog/creer-agent-ia-claude-python/02-approval-gate-fr.svg)
+
+<figcaption>Quels outils s’exécutent seuls et lesquels attendent une personne, tels qu’ils sont écrits dans le code de l’article.</figcaption>
+
+</figure>
+
 ## Quels sont les six points qui comptent ?
 
 1. **La description de l'outil** est ce que le modèle lit pour choisir. Écrivez-la comme une consigne à un nouveau collègue.
@@ -206,6 +222,14 @@ Ce test vérifie votre boucle, pas le comportement du modèle. Pour celui-ci, pr
 
 ### Comment ce code a-t-il été vérifié ?
 Le code et les deux tests ci-dessus ont été exécutés le 19 décembre 2026 avec une fausse API (aucun appel réel) : Python 3.12.10, anthropic 2.23.0, httpx2 2.18.1, pytest 9.2.0. Résultat : **2 tests réussis** (refus du gérant : aucune commande enregistrée et erreur renvoyée au modèle ; accord du gérant : commande enregistrée). Le SDK dans cette version s'appuie sur `httpx2` ; avec une version plus ancienne, le module peut s'appeler `httpx` : vérifiez avec `pip show anthropic`. **Aucun appel réel à l'API** n'a été fait : le comportement du modèle n'est pas testé.
+
+<figure class="figure-wide">
+
+![Deux colonnes : les deux tests réussis contre une fausse API le 19 décembre 2026 (refus du gérant, accord du gérant) avec les versions des logiciels, et ce qui n’a pas été exécuté (tout appel réel à l’API, le comportement du modèle)](../../../assets/images/blog/creer-agent-ia-claude-python/03-checks-fr.svg)
+
+<figcaption>Ce qui a été vérifié, et ce qui ne l’a pas été.</figcaption>
+
+</figure>
 
 ## Que faire avant de le mettre entre les mains d'un client ?
 

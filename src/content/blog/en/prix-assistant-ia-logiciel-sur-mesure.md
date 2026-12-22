@@ -14,6 +14,14 @@ draft: false
 
 **There is no single price, but a bill with four lines: development (paid once), usage of services (AI, messaging), hosting and maintenance (paid monthly).** Development depends mostly on the number of features, tools to connect and exceptions to handle. AI usage can be calculated: roughly $1 to $54 a month depending on the model in the example below.
 
+<figure class="figure-wide">
+
+![Four cards: development, paid once; usage of services (AI and messaging), by volume, about $1 to $54 a month in the worked example; hosting, paid monthly; maintenance, paid monthly](../../../assets/images/blog/prix-assistant-ia-logiciel-sur-mesure/01-bill-four-lines-en.svg)
+
+<figcaption>What a quote should contain, line by line.</figcaption>
+
+</figure>
+
 ## Why are prices so different?
 
 Articles on the topic are mostly published by vendors, with ranges far apart and usually no calculation method (see the examples at the end). Those figures are neither "wrong" nor "right": they describe different work.
@@ -79,6 +87,14 @@ On the WhatsApp Business Platform, messages sent by customers are free. Since 1 
 
 Compare over **three years**: development + 36 × (subscriptions + usage + hosting + maintenance).
 
+<figure class="figure-wide">
+
+![The three-year formula, development plus 36 times the sum of subscriptions, usage, hosting and maintenance, above three options: subscription if off-the-shelf software covers most of the need, custom work if the organisation would have to change or a key feature is missing, a spreadsheet if the problem is occasional](../../../assets/images/blog/prix-assistant-ia-logiciel-sur-mesure/02-three-years-en.svg)
+
+<figcaption>How to choose, and how to compare the options on the same basis.</figcaption>
+
+</figure>
+
 ## How do you ask for a comparable quote?
 
 Send the same one-page brief to every provider:
@@ -91,6 +107,14 @@ Send the same one-page brief to every provider:
 - what you expect after delivery.
 
 Ask for back: a written scope, what is excluded, lead time, monthly costs, who owns the code and the data, length of warranty.
+
+<figure class="figure-wide">
+
+![Two lists: what to put in a one-page brief (problem, users, current tools and data, version one, constraints, expectations after delivery) and what to ask back (written scope, exclusions, lead time, monthly costs, ownership of code and data, warranty)](../../../assets/images/blog/prix-assistant-ia-logiciel-sur-mesure/03-quote-brief-en.svg)
+
+<figcaption>The same brief for everyone makes the quotes comparable.</figcaption>
+
+</figure>
 
 ## FAQ
 

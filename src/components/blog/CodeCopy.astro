@@ -1,0 +1,83 @@
+---
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang);
+---
+
+<!-- Ajoute un bouton « Copier » à chaque bloc de code de l'article. Sans JavaScript, le code reste visible et sélectionnable. -->
+<div hidden data-code-copy data-label={t('code.copy')} data-copied={t('code.copied')} data-failed={t('code.copyFailed')}></div>
+
+<script>
+  const config = document.querySelector<HTMLElement>('[data-code-copy]');
+  const label = config?.dataset.label ?? 'Copy';
+  const copiedLabel = config?.dataset.copied ?? 'Copied';
+  const failedLabel = config?.dataset.failed ?? 'Copy failed';
+
+  document.querySelectorAll<HTMLPreElement>('.prose-article pre').forEach((pre) => {
+    const text = pre.textContent?.replace(/\n$/, '') ?? '';
+    if (!text || !pre.parentElement) return;
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'code-block';
+    pre.parentElement.insertBefore(wrapper, pre);
+    wrapper.appendChild(pre);
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'code-copy';
+    button.textContent = label;
+
+    const status = document.createElement('span');
+    status.className = 'sr-only';
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+
+    let timer: number | undefined;
+    const show = (message: string, done: boolean) => {
+      button.textContent = message;
+      button.classList.toggle('is-copied', done);
+      status.textContent = message;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        button.textContent = label;
+        button.classList.remove('is-copied');
+        status.textContent = '';
+      }, 2000);
+    };
+
+    // Méthode de secours quand l'API moderne est refusée (page non sécurisée, permission bloquée).
+    const legacyCopy = (): boolean => {
+      const area = document.createElement('textarea');
+      area.className = 'sr-only';
+      area.value = text;
+      area.readOnly = true;
+      wrapper.appendChild(area);
+      area.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch {
+        ok = false;
+      }
+      area.remove();
+      button.focus();
+      return ok;
+    };
+
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        show(copiedLabel, true);
+      } catch {
+        const copied = legacyCopy();
+        show(copied ? copiedLabel : failedLabel, copied);
+      }
+    });
+
+    wrapper.append(button, status);
+  });
+</script>

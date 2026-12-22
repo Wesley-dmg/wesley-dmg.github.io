@@ -53,6 +53,14 @@ The families combine: a chatbot can use an LLM, trigger an automation, or be the
 
 Anthropic's advice points the same way: look for the simplest solution and add complexity only when needed, because agentic systems often trade response time and money for better results.
 
+<figure class="figure-wide">
+
+![Four numbered questions with their answers: steps you can write on paper lead to automation; questions in a person’s own words lead to a chatbot; unpredictable steps are the only case for an agent; a costly or irreversible mistake means a human approves](../../../assets/images/blog/agent-chatbot-automation/01-four-questions-en.svg)
+
+<figcaption>The four questions of the article, as a checklist.</figcaption>
+
+</figure>
+
 ## Concrete examples
 
 | Need | Solution | Why |
@@ -64,6 +72,14 @@ Anthropic's advice points the same way: look for the simplest solution and add c
 | Handle a complaint: check order, payment, stock, propose a solution | Agent, with human approval | The path depends on the case |
 
 On RAG, see the article on searching your own company data.
+
+<figure class="figure-wide">
+
+![Five needs matched to a solution: sales summary, automation; opening hours question, menu chatbot; catalogue questions, chatbot with an LLM and document search; invoices in different formats, automation with one LLM step; a complaint, an agent with human approval](../../../assets/images/blog/agent-chatbot-automation/02-examples-en.svg)
+
+<figcaption>Five typical needs and the simplest solution that fits each.</figcaption>
+
+</figure>
 
 ## What about WhatsApp?
 
@@ -84,6 +100,14 @@ Count four items: development, subscription or hosting, model calls, and mainten
 2. Automate the fixed steps.
 3. Add the LLM where something must be read or written.
 4. Consider an agent only if some cases keep escaping the rules.
+
+<figure class="figure-wide">
+
+![Four numbered steps: choose one process and time it, automate the fixed steps, add a language model where something must be read or written, consider an agent only if cases keep escaping the rules](../../../assets/images/blog/agent-chatbot-automation/03-start-steps-en.svg)
+
+<figcaption>Start simple and add complexity only when needed.</figcaption>
+
+</figure>
 
 ## FAQ
 
