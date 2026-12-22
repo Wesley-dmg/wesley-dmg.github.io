@@ -1,5 +1,5 @@
 ---
-title: "Mapping 1,000+ Telecom Sites: The WaveGuard Case Study"
+title: "Mapping 1,000+ Telecom Sites: A Case Study"
 description: "How a web app replaces Excel sheets to track compliance and location of over a thousand telecom sites: the need, the solution and a method you can reuse."
 date: 2026-12-15
 updated: 2026-12-19
@@ -12,17 +12,17 @@ imageAlt: "Abstract illustration: a schematic map dotted with many grey points a
 draft: false
 ---
 
-**WaveGuard is a web application that replaces Excel sheets to track the compliance status of more than 1,000 telecom sites, with an interactive map and statistics.** It has been in service since 2024 at a communications regulator. This case study describes the need, the approach, and what this kind of project offers another organisation.
+**This web application replaces Excel sheets to track the compliance status of more than 1,000 telecom sites, with an interactive map and statistics.** Delivered in 2024 to a telecom organisation in Benin, it stays anonymous. This case study describes the need, the approach, and what this kind of project offers another organisation.
 
 ## At a glance
 
 |  |  |
 |---|---|
-| Context | An electronic communications regulator (not named) |
+| Context | A telecom organisation in Benin (not named) |
 | Need | Track compliance and location of sites, previously kept in Excel sheets |
 | Solution | Web app: status per site, interactive map, statistics |
 | Volume | Over 1,000 sites |
-| In service | Since 2024 |
+| Delivery | 2024 |
 | Technologies | Django, PostgreSQL, Leaflet, GeoJSON |
 
 ## What was the problem?
@@ -35,7 +35,7 @@ A list says how many sites exist. A map shows **where** they are: you spot clust
 
 ## What was built?
 
-WaveGuard gives each site a compliance status, shows it on an interactive map and produces statistics.
+The application gives each site a compliance status, shows it on an interactive map and produces statistics.
 
 ## What difficulties come with this kind of project?
 
@@ -44,7 +44,7 @@ In mapping projects the usual difficulties are coordinate quality, displaying ma
 ## What was the result?
 
 - Over 1,000 sites in the application.
-- In use since 2024.
+- Delivered in 2024.
 
 ## What does this kind of project offer another organisation?
 

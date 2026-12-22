@@ -42,7 +42,7 @@ const projects = defineCollection({
   schema: (context) =>
     requireImageAlt(
       baseFields(context).extend({
-        status: z.enum(['in-service', 'mvp', 'in-progress', 'in-preparation']),
+        status: z.enum(['in-service', 'delivered', 'mvp', 'in-progress', 'in-preparation']),
         pillar: z.enum(['ai', 'automation', 'backend']),
         stack: z.array(z.string()).default([]),
         // Résultat chiffré : uniquement ce que Wesley a confirmé.

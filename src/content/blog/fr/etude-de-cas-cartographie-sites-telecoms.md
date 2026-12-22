@@ -1,5 +1,5 @@
 ---
-title: "Cartographier plus de 1 000 sites télécoms : étude de cas WaveGuard"
+title: "Cartographier plus de 1 000 sites télécoms : étude de cas"
 description: "Comment une application web remplace des feuilles Excel pour suivre la conformité de plus de 1 000 sites télécoms : besoin, solution, méthode."
 date: 2026-12-15
 updated: 2026-12-19
@@ -12,17 +12,17 @@ imageAlt: "Illustration abstraite : une carte schématique parsemée de nombreux
 draft: false
 ---
 
-**WaveGuard est une application web qui remplace des feuilles Excel pour suivre le statut de conformité de plus de 1 000 sites télécoms, avec une carte interactive et des statistiques.** Elle est en service depuis 2024 auprès d'un régulateur des communications électroniques. Cette étude de cas décrit le besoin, la démarche et ce que ce type de projet apporte à une autre organisation.
+**Cette application web remplace des feuilles Excel pour suivre le statut de conformité de plus de 1 000 sites télécoms, avec une carte interactive et des statistiques.** Livrée en 2024 à une organisation du secteur télécom au Bénin, elle est restée anonyme. Cette étude de cas décrit le besoin, la démarche et ce que ce type de projet apporte à une autre organisation.
 
 ## En bref
 
 |  |  |
 |---|---|
-| Contexte | Un régulateur des communications électroniques (non nommé) |
+| Contexte | Une organisation du secteur télécom au Bénin (non nommée) |
 | Besoin | Suivre la conformité et l'emplacement des sites, auparavant dans des feuilles Excel |
 | Solution | Application web : statut par site, carte interactive, statistiques |
 | Volume | Plus de 1 000 sites |
-| En service | Depuis 2024 |
+| Livraison | 2024 |
 | Technologies | Django, PostgreSQL, Leaflet, GeoJSON |
 
 ## Quel était le problème ?
@@ -35,7 +35,7 @@ Une liste dit combien de sites existent. Une carte montre **où** ils sont : on 
 
 ## Quelle solution a été construite ?
 
-WaveGuard donne à chaque site un statut de conformité, l'affiche sur une carte interactive et produit des statistiques.
+L'application donne à chaque site un statut de conformité, l'affiche sur une carte interactive et produit des statistiques.
 
 ## Quelles difficultés dans ce type de projet ?
 
@@ -44,7 +44,7 @@ Dans les projets de cartographie, les difficultés courantes sont la qualité de
 ## Quel résultat ?
 
 - Plus de 1 000 sites dans l'application.
-- Utilisation depuis 2024.
+- Livrée en 2024.
 
 ## Ce que ce type de projet apporte à une autre organisation
 

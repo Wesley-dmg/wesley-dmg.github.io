@@ -41,7 +41,7 @@ projects: ["sgu", "telecom-compliance-platform"]
 related: ["service-web-application", "service-ai-integration", "service-maintenance-deployment"]
 ---
 
-Two of my projects show this kind of work. SGU is the back end of a university management system built with Django: enrolments, conflict-free timetables, grades, billing, background jobs and two-factor authentication. The telecom-site compliance platform tracks the status of thousands of sites with an interactive map and statistics (anonymised case, in service since 2024). Both are linked below.
+Two of my projects show this kind of work. SGU is the back end of a university management system built with Django: enrolments, conflict-free timetables, grades, billing, background jobs and two-factor authentication. The radio site management system in Benin tracks the compliance of more than 1,000 sites with an interactive map (anonymised case, delivered in 2024). Both are linked below.
 
 I choose the tool for the project. Django with Django REST Framework when an admin area and a rich data model are also needed. Django Ninja when I want a lighter, well-typed Django API. FastAPI for a fast, asynchronous API with no need for an admin.
 

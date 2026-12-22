@@ -41,7 +41,7 @@ projects: ["sgu", "telecom-compliance-platform"]
 related: ["service-web-application", "service-ai-integration", "service-maintenance-deployment"]
 ---
 
-Deux de mes projets montrent ce type de travail. SGU est le back end d'un système de gestion universitaire en Django : inscriptions, emplois du temps sans conflit, notes, facturation, tâches de fond et double authentification. La plateforme de conformité des sites télécom suit l'état de milliers de sites avec une carte interactive et des statistiques (cas anonymisé, en service depuis 2024). Les deux sont liés plus bas.
+Deux de mes projets montrent ce type de travail. SGU est le back end d'un système de gestion universitaire en Django : inscriptions, emplois du temps sans conflit, notes, facturation, tâches de fond et double authentification. Le système de gestion des sites radioélectriques au Bénin suit la conformité de plus de 1 000 sites avec une carte interactive (cas anonymisé, livré en 2024). Les deux sont liés plus bas.
 
 Je choisis l'outil selon le projet. Django avec Django REST Framework quand il faut aussi un espace d'administration et un modèle de données riche. Django Ninja quand je veux une API Django plus légère et bien typée. FastAPI pour une API rapide et asynchrone, sans besoin d'administration.
 

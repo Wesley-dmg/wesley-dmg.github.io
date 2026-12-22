@@ -1,11 +1,11 @@
 ---
-title: "Plateforme de conformité des sites télécom"
-description: "Plateforme Django de suivi de la conformité des sites télécom, avec carte interactive et statistiques. Cas anonymisé, en service depuis 2024."
+title: "Gestion des sites radioélectriques au Bénin"
+description: "Application Django de suivi de la conformité de plus de 1 000 sites radioélectriques au Bénin : carte interactive, filtres, import Excel, historique."
 date: 2026-12-15
-tags: []
+tags: ["gestion des sites radioélectriques", "conformité télécom", "cartographie", "carte interactive", "Django"]
 language: fr
 translationKey: telecom-compliance-platform
-status: in-service
+status: delivered
 pillar: backend
 stack: ["Django", "PostgreSQL", "Leaflet", "GeoJSON"]
 image: ../../../assets/images/projects/telecom-compliance-platform.svg
@@ -18,11 +18,19 @@ draft: false
 
 ## Le problème
 
-La conformité des sites télécom était suivie dans des feuilles de calcul.
+Le suivi de la conformité des sites radioélectriques se faisait dans des feuilles Excel. Un tableur dit combien de sites existent ; il montre mal où ils sont, ni lesquels sont à jour.
 
-## Ce que Wesley a construit
+## Ce que j'ai construit
 
-Wesley a remplacé les feuilles de calcul par une plateforme web construite avec Django et PostgreSQL : un statut de conformité par site, une carte interactive (Leaflet, GeoJSON) et des statistiques. Plus de 1 000 sites, en service depuis 2024.
+J'ai remplacé les feuilles de calcul par une application web, construite seul avec Django et PostgreSQL pour une organisation du secteur télécom au Bénin :
+
+- **Statut de conformité par site**, visible d'un coup d'œil.
+- **Carte interactive** (Leaflet, GeoJSON) avec des filtres, par exemple par statut.
+- **Import des données** depuis Excel ou CSV, pour reprendre les anciennes feuilles.
+- **Historique des contrôles** de chaque site : qui, quand, quel constat.
+- **Statistiques** sur l'ensemble du parc.
+
+Plus de 1 000 sites sont enregistrés dans l'application.
 
 ## Stack
 
@@ -30,9 +38,8 @@ Django, PostgreSQL, Leaflet, GeoJSON.
 
 ## Statut
 
-En service.
+Livré en 2024. Le client reste anonyme.
 
 ## Lien
 
-Aucun lien : ce cas reste anonymisé.
-
+Aucun lien : ce cas reste anonymisé. [Lire l'étude de cas](/fr/blog/etude-de-cas-cartographie-sites-telecoms/).

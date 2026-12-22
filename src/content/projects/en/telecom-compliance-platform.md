@@ -1,11 +1,11 @@
 ---
-title: "Telecom-site compliance platform"
-description: "A Django platform that tracks the compliance status of telecom sites on an interactive map, with statistics. Anonymised case, in service since 2024."
+title: "Radio site management system for Benin"
+description: "Django web app tracking the compliance of 1,000+ radio sites in Benin: interactive map, filters, Excel import and inspection history."
 date: 2026-12-15
-tags: []
+tags: ["radio site management", "telecom compliance", "mapping", "interactive map", "Django"]
 language: en
 translationKey: telecom-compliance-platform
-status: in-service
+status: delivered
 pillar: backend
 stack: ["Django", "PostgreSQL", "Leaflet", "GeoJSON"]
 image: ../../../assets/images/projects/telecom-compliance-platform.svg
@@ -18,11 +18,19 @@ draft: false
 
 ## The problem
 
-Compliance of telecom sites was tracked in spreadsheets.
+The compliance of radio sites was tracked in Excel sheets. A spreadsheet says how many sites exist; it shows poorly where they are and which ones are up to date.
 
-## What Wesley built
+## What I built
 
-Wesley replaced the spreadsheets with a web platform built with Django and PostgreSQL: a compliance status per site, an interactive map (Leaflet, GeoJSON) and statistics. More than 1,000 sites, in service since 2024.
+I replaced the spreadsheets with a web application, built alone with Django and PostgreSQL for a telecom organisation in Benin:
+
+- **Compliance status per site**, visible at a glance.
+- **Interactive map** (Leaflet, GeoJSON) with filters, for example by status.
+- **Data import** from Excel or CSV, to carry over the old sheets.
+- **Inspection history** for each site: who, when, what was found.
+- **Statistics** across the whole set of sites.
+
+More than 1,000 sites are recorded in the application.
 
 ## Stack
 
@@ -30,9 +38,8 @@ Django, PostgreSQL, Leaflet, GeoJSON.
 
 ## Status
 
-In service.
+Delivered in 2024. The client stays anonymous.
 
 ## Link
 
-No link: this case stays anonymised.
-
+No link: this case stays anonymised. [Read the case study](/en/blog/etude-de-cas-cartographie-sites-telecoms/).
