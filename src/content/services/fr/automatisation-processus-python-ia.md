@@ -1,0 +1,37 @@
+---
+title: "Automatisation de processus avec Python et IA"
+description: "Automatiser les tâches répétitives avec Python, avec ou sans IA : rapports, e-mails, documents, notifications et saisie de données, exécutés de façon fiable."
+date: 2026-12-22
+tags: ["automatisation de processus", "automatisation Python", "automatisation IA", "automatisation PME"]
+language: fr
+translationKey: service-process-automation
+order: 8
+serviceType: "Automatisation de processus métier"
+heading: "Automatisation de processus métier avec Python, avec ou sans IA"
+lead: "L'automatisation de processus supprime le travail manuel répétitif (recopier des données, envoyer des messages, produire des documents) en confiant ces tâches à un programme fiable et planifié."
+audience:
+  - "Petites équipes qui passent des heures sur les mêmes tâches de tableur, d'e-mail ou de document."
+  - "Entreprises qui veulent des notifications et des rapports envoyés sans que personne n'ait à y penser."
+problems:
+  - "Les données sont recopiées à la main entre fichiers et outils, avec des erreurs."
+  - "Les rapports et messages récurrents dépendent d'une seule personne."
+  - "Vous ne savez pas si une tâche demande de l'IA ou un simple script."
+deliverables:
+  - "Des automatisations en Python, lancées à heure fixe ou sur un événement."
+  - "Notifications (e-mail, WhatsApp) et documents générés si besoin."
+  - "Des étapes d'IA (lecture, tri, résumé) seulement là où elles apportent de la valeur, avec contrôle humain si nécessaire."
+  - "Des journaux pour voir ce qui a tourné, et un code documenté."
+steps:
+  - { title: "Observer la tâche", text: "Je liste chaque étape, qui la fait et ce qui se passe mal." }
+  - { title: "Choisir l'outil le plus simple", text: "Un simple script quand il suffit ; de l'IA seulement quand la tâche demande de comprendre du texte." }
+  - { title: "Construire et tester", text: "Essai sur des cas réels, avec des garde-fous pour les erreurs." }
+  - { title: "Exécuter et surveiller", text: "Planification, journaux et alertes en cas d'erreur." }
+stack: ["Python", "Django", "Celery", "Redis", "Claude API", "OpenAI", "Docker", "Sentry"]
+blog: ["office-tasks-python-llm", "ai-agent-vs-chatbot-vs-automation", "django-celery-ai-background-jobs", "price-monitoring-python"]
+projects: ["sgu"]
+related: ["service-web-scraping", "service-ai-integration", "service-business-management-software"]
+---
+
+La plupart des automatisations n'ont pas besoin d'IA. Un script qui lit un fichier, applique une règle et envoie le résultat coûte moins cher et se comporte de façon plus prévisible. Je n'ajoute une étape d'IA que lorsque l'entrée est du texte libre, des documents ou des images qu'une règle ne sait pas traiter.
+
+SGU, listé plus bas, envoie messages et e-mails en tâches de fond. Les articles liés montrent cinq exemples de tâches de bureau et le fonctionnement des tâches de fond avec Django, Celery et Redis.

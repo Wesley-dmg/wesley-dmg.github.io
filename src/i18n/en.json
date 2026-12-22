@@ -183,5 +183,20 @@
   "services.process.step1": "A straight opinion on whether AI is useful for your case, even if it is not.",
   "services.process.step2": "A small version on your real data, within a few days.",
   "services.process.step3": "Trial and improvement, with safeguards, logs and a human in the loop where it makes sense.",
-  "services.process.step4": "Clean code, a README and a proper handover."
+  "services.process.step4": "Clean code, a README and a proper handover.",
+  "service.back": "All services",
+  "service.audience": "Who it is for",
+  "service.problems": "Problems it solves",
+  "service.deliverables": "What you get",
+  "service.steps": "How the work goes",
+  "service.stack": "Technologies",
+  "service.blog": "Articles to read",
+  "service.projects": "Related projects",
+  "service.others": "Other services",
+  "service.cta.title": "Talk about this service",
+  "service.cta.text": "Tell me about your project. I answer honestly, even when the right answer is that you do not need it.",
+  "services.all.heading": "All services",
+  "services.all.intro": "One page per service, with who it is for, what is delivered, the steps and the technologies.",
+  "services.all.more": "Read the details",
+  "services.packs.heading": "Three ready-made offers"
 }

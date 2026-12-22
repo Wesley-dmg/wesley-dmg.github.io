@@ -25,7 +25,7 @@ const requireImageAlt = <T extends z.ZodType<{ image?: unknown; imageAlt?: strin
     path: ['imageAlt'],
   });
 
-const loader = (name: 'blog' | 'projects' | 'skills') =>
+const loader = (name: 'blog' | 'projects' | 'skills' | 'services') =>
   glob({ pattern: '**/*.{md,mdx}', base: `./src/content/${name}` });
 
 const blog = defineCollection({
@@ -63,4 +63,31 @@ const skills = defineCollection({
     ),
 });
 
-export const collections = { blog, projects, skills };
+// Une page de service par entrée (et par langue, même `translationKey`) : contenu structuré en
+// listes ; le corps Markdown (sans titres) est l'explication détaillée. Aucun prix, délai ni chiffre.
+const services = defineCollection({
+  loader: loader('services'),
+  schema: (context) =>
+    requireImageAlt(
+      baseFields(context).extend({
+        /** Titre H1, précis et parlant. */
+        heading: z.string().min(1),
+        /** Réponse courte en tête de page (utile aux moteurs de réponse). */
+        lead: z.string().min(1),
+        /** Type de service pour le JSON-LD. */
+        serviceType: z.string().min(1),
+        order: z.number().int(),
+        audience: z.array(z.string()).min(1),
+        problems: z.array(z.string()).min(1),
+        deliverables: z.array(z.string()).min(1),
+        steps: z.array(z.object({ title: z.string(), text: z.string() })).min(3),
+        stack: z.array(z.string()).default([]),
+        /** `translationKey` d'articles, de projets et d'autres services à lier. */
+        blog: z.array(z.string()).default([]),
+        projects: z.array(z.string()).default([]),
+        related: z.array(z.string()).default([]),
+      }),
+    ),
+});
+
+export const collections = { blog, projects, skills, services };

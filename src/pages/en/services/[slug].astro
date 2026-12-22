@@ -1,0 +1,13 @@
+---
+import ServicePage from '../../../components/pages/ServicePage.astro';
+import { getServices, entrySlug } from '../../../utils/content';
+
+export async function getStaticPaths() {
+  const entries = await getServices('en');
+  return entries.map((entry) => ({ params: { slug: entrySlug(entry.id) }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+
+<ServicePage entry={entry} lang="en" />

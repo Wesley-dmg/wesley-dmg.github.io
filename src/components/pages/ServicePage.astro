@@ -1,0 +1,128 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GlassCard from '../ui/GlassCard.astro';
+import ContactButtons from '../ui/ContactButtons.astro';
+import Tag from '../ui/Tag.astro';
+import { useTranslations, localizedPath, type Lang } from '../../i18n/utils';
+import { entrySlug, getAlternates, getByKeys } from '../../utils/content';
+import { serviceNode } from '../../utils/seo';
+import '../../styles/article.css';
+
+interface Props {
+  entry: CollectionEntry<'services'>;
+  lang: Lang;
+}
+
+const { entry, lang } = Astro.props;
+const t = useTranslations(lang);
+const { Content } = await render(entry);
+const alternates = await getAlternates('services', entry);
+const { title, description, heading, lead, serviceType, audience, problems, deliverables, steps, stack, tags, draft } = entry.data;
+const path = `services/${entrySlug(entry.id)}/`;
+
+const link = (collection: 'blog' | 'projects' | 'services', slugId: string) => localizedPath(lang, `${collection}/${entrySlug(slugId)}/`);
+const posts = await getByKeys('blog', lang, entry.data.blog);
+const projects = await getByKeys('projects', lang, entry.data.projects);
+const others = await getByKeys('services', lang, entry.data.related);
+const schema = [serviceNode({ lang, path, title: heading, description, date: entry.data.date, tags, serviceType })];
+
+const lists = [
+  { id: 'audience', label: t('service.audience'), items: audience },
+  { id: 'problems', label: t('service.problems'), items: problems },
+  { id: 'deliverables', label: t('service.deliverables'), items: deliverables },
+];
+---
+
+<BaseLayout
+  title={`${title} | Wesley Domingo`}
+  description={description}
+  lang={lang}
+  path={path}
+  alternates={alternates}
+  draft={draft}
+  schema={schema}
+  breadcrumbs={[{ name: t('nav.services'), path: 'services/' }, { name: heading, path }]}
+>
+  <div class="mx-auto max-w-4xl px-6 pt-12">
+    <a href={localizedPath(lang, 'services/')} class="font-mono text-sm text-muted transition hover:text-ink">← {t('service.back')}</a>
+    <h1 class="mt-6 text-4xl font-semibold text-balance md:text-5xl">{heading}</h1>
+    <p class="mt-4 max-w-3xl text-lg text-muted">{lead}</p>
+
+    <div class="prose-article mt-8 max-w-3xl"><Content /></div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {lists.map((list) => (
+        <GlassCard>
+          <section aria-labelledby={`svc-${list.id}`}>
+            <h2 id={`svc-${list.id}`} class="text-lg font-semibold">{list.label}</h2>
+            <ul class="mt-3 list-disc space-y-2 pl-5 text-muted marker:text-silver">
+              {list.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </section>
+        </GlassCard>
+      ))}
+    </div>
+
+    <section class="mt-14" aria-labelledby="svc-steps">
+      <h2 id="svc-steps" class="text-2xl font-semibold">{t('service.steps')}</h2>
+      <ol class="mt-4 space-y-4">
+        {steps.map((step, index) => (
+          <li class="flex gap-4">
+            <span class="font-display text-2xl font-bold text-cyan" aria-hidden="true">{index + 1}</span>
+            <div>
+              <h3 class="font-semibold">{step.title}</h3>
+              <p class="mt-1 text-muted">{step.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    {stack.length > 0 && (
+      <section class="mt-14" aria-labelledby="svc-stack">
+        <h2 id="svc-stack" class="text-2xl font-semibold">{t('service.stack')}</h2>
+        <ul class="mt-4 flex flex-wrap gap-2" role="list">
+          {stack.map((tech) => <li><Tag>{tech}</Tag></li>)}
+        </ul>
+      </section>
+    )}
+
+    {(projects.length > 0 || posts.length > 0) && (
+      <div class="mt-14 grid gap-8 md:grid-cols-2">
+        {projects.length > 0 && (
+          <section aria-labelledby="svc-projects">
+            <h2 id="svc-projects" class="text-2xl font-semibold">{t('service.projects')}</h2>
+            <ul class="mt-4 space-y-2">
+              {projects.map((item) => <li><a class="text-cyan underline-offset-4 hover:underline" href={link('projects', item.id)}>{item.data.title}</a></li>)}
+            </ul>
+          </section>
+        )}
+        {posts.length > 0 && (
+          <section aria-labelledby="svc-posts">
+            <h2 id="svc-posts" class="text-2xl font-semibold">{t('service.blog')}</h2>
+            <ul class="mt-4 space-y-2">
+              {posts.map((item) => <li><a class="text-cyan underline-offset-4 hover:underline" href={link('blog', item.id)}>{item.data.title}</a></li>)}
+            </ul>
+          </section>
+        )}
+      </div>
+    )}
+
+    {others.length > 0 && (
+      <section class="mt-14" aria-labelledby="svc-others">
+        <h2 id="svc-others" class="text-2xl font-semibold">{t('service.others')}</h2>
+        <ul class="mt-4 space-y-2">
+          {others.map((item) => <li><a class="text-cyan underline-offset-4 hover:underline" href={link('services', item.id)}>{item.data.heading}</a></li>)}
+        </ul>
+      </section>
+    )}
+
+    <GlassCard class="mt-16">
+      <h2 class="text-2xl font-semibold">{t('service.cta.title')}</h2>
+      <p class="mt-3 max-w-xl text-muted">{t('service.cta.text')}</p>
+      <div class="mt-6"><ContactButtons lang={lang} /></div>
+    </GlassCard>
+  </div>
+</BaseLayout>
