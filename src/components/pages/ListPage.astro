@@ -23,6 +23,8 @@ const key = (suffix: string) => `${section}.${suffix}` as TranslationKey;
       <p class="mt-4 max-w-2xl text-lg text-muted">{t(key('intro'))}</p>
     </div>
 
+    <slot name="filters" />
+
     {count > 0 ? (
       <div class="mt-10 grid gap-6 md:grid-cols-2"><slot /></div>
     ) : (
