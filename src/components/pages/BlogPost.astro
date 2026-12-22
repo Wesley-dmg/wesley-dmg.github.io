@@ -5,6 +5,7 @@ import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import { useTranslations, localizedPath, type Lang, type TranslationKey } from '../../i18n/utils';
 import { entrySlug, getAlternates } from '../../utils/content';
 import { categoryPath } from '../../utils/categories';
+import { isBlogIndexable } from '../../utils/blog-waves';
 import { readingTime } from '../../utils/reading-time';
 
 interface Props {
@@ -34,6 +35,7 @@ const { title, description, date, updated, tags, image, imageAlt, draft } = entr
   imageAlt={imageAlt}
   draft={draft}
   category={{ href: localizedPath(lang, categoryPath('blog', lang, entry.data.category)), label: t(`category.${entry.data.category}.label` as TranslationKey) }}
+  noindex={!isBlogIndexable(lang, entrySlug(entry.id))}
   backPath="blog/"
   backLabel={t('blog.back')}
 >

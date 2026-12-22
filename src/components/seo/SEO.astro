@@ -40,7 +40,7 @@ const otherLocales = languages
 ---
 
 <meta name="description" content={description} />
-{noindex && <meta name="robots" content="noindex" />}
+{noindex && <meta name="robots" content="noindex, follow" />}
 {!noindex && canonical && <link rel="canonical" href={canonical} />}
 {!noindex && alternates && <Hreflang alternates={alternates} />}
 

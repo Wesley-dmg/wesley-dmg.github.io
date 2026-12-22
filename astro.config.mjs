@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { loadEnv } from 'vite';
+import { isIndexablePathname } from './src/utils/blog-waves.ts';
 
 // Dépôt `wesley-dmg.github.io` = site « utilisateur » GitHub Pages, servi à la racine :
 // https://wesley-dmg.github.io/ (pas de préfixe). Si le site passe un jour sous un préfixe,
@@ -71,7 +72,8 @@ export default defineConfig({
     sitemap({
       i18n: { defaultLocale: 'en', locales: { en: 'en', fr: 'fr' } },
       // La page 404 et la redirection racine (noindex) n'ont pas leur place dans le sitemap.
-      filter: (page) => new URL(page).pathname !== `${BASE}/` && !page.endsWith('/404/'),
+      // Les articles hors des vagues indexées (src/utils/blog-waves.ts) sont noindex : absents aussi.
+      filter: (page) => new URL(page).pathname !== `${BASE}/` && !page.endsWith('/404/') && isIndexablePathname(new URL(page).pathname),
     }),
   ],
   vite: {
