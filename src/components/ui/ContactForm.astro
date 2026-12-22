@@ -1,6 +1,6 @@
 ---
 import { useTranslations, localizedPath, type Lang } from '../../i18n/utils';
-import { formEndpoint } from '../../utils/site';
+import { formEndpoint, web3formsKey } from '../../utils/site';
 
 interface Props {
   lang: Lang;
@@ -8,6 +8,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const isWeb3Forms = formEndpoint.startsWith('https://api.web3forms.com/');
 const field = 'mt-1 w-full rounded-xl border border-glass-border bg-glass px-4 py-3 text-ink';
 ---
 
@@ -16,6 +17,12 @@ const field = 'mt-1 w-full rounded-xl border border-glass-border bg-glass px-4 p
 
   {formEndpoint ? (
     <form method="POST" action={formEndpoint} class="mt-6 grid gap-5">
+      {isWeb3Forms && web3formsKey && (
+        <>
+          <input type="hidden" name="access_key" value={web3formsKey} />
+          <input type="hidden" name="subject" value={t('contact.form.subject')} />
+        </>
+      )}
       <label class="block">
         <span class="text-sm text-muted">{t('contact.form.name')}</span>
         <input type="text" name="name" required autocomplete="name" class={field} />
@@ -30,8 +37,11 @@ const field = 'mt-1 w-full rounded-xl border border-glass-border bg-glass px-4 p
       </label>
       <!-- Champ piège anti-spam : invisible pour les personnes, rempli par les robots. -->
       <div class="sr-only" aria-hidden="true">
-        <!-- Nom `_gotcha` = Formspree ; Web3Forms utilise `botcheck` : à adapter au service choisi. -->
-        <label>{t('contact.form.honeypot')} <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+        {isWeb3Forms ? (
+          <label>{t('contact.form.honeypot')} <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label>
+        ) : (
+          <label>{t('contact.form.honeypot')} <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+        )}
       </div>
       <label class="flex items-start gap-3 text-sm text-muted">
         <input type="checkbox" name="consent" required class="mt-1" />

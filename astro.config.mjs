@@ -12,7 +12,10 @@ const BASE = '';
 
 // Point d'envoi du formulaire de contact (URL publique, jamais un secret) : seule origine externe
 // autorisée par la CSP, et seulement pour `form-action` et `connect-src`. Vide = aucune origine ajoutée.
-const formEndpoint = process.env.PUBLIC_FORM_ENDPOINT ?? loadEnv('production', process.cwd(), 'PUBLIC_').PUBLIC_FORM_ENDPOINT ?? '';
+const publicEnv = loadEnv('production', process.cwd(), 'PUBLIC_');
+const web3formsKey = process.env.PUBLIC_WEB3FORMS_KEY || publicEnv.PUBLIC_WEB3FORMS_KEY || '';
+// Une clé Web3Forms suffit : l'adresse d'envoi est alors connue.
+const formEndpoint = process.env.PUBLIC_FORM_ENDPOINT || publicEnv.PUBLIC_FORM_ENDPOINT || (web3formsKey ? 'https://api.web3forms.com/submit' : '');
 let formOrigin = '';
 if (formEndpoint) {
   try {

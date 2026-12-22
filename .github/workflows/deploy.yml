@@ -31,6 +31,8 @@ jobs:
           # Variable de dépôt (Settings > Secrets and variables > Actions > Variables), pas un secret.
           # Absente ou vide : le formulaire reste masqué.
           PUBLIC_FORM_ENDPOINT: ${{ vars.PUBLIC_FORM_ENDPOINT }}
+          # Clé publique Web3Forms (variable de dépôt) : elle suffit à afficher le formulaire.
+          PUBLIC_WEB3FORMS_KEY: ${{ vars.PUBLIC_WEB3FORMS_KEY }}
 
   deploy:
     needs: build

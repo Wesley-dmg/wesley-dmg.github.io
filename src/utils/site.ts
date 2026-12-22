@@ -15,4 +15,6 @@ export const contact = {
 } as const;
 
 /** Point d'envoi du formulaire (Formspree ou Web3Forms) : variable PUBLIC_, jamais de valeur dans le dépôt. */
-export const formEndpoint: string = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+export const web3formsKey: string = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
+/** Une clé Web3Forms suffit : l'adresse d'envoi est alors connue. */
+export const formEndpoint: string = import.meta.env.PUBLIC_FORM_ENDPOINT || (web3formsKey ? 'https://api.web3forms.com/submit' : '');
