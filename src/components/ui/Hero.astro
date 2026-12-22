@@ -2,7 +2,6 @@
 import { useTranslations, localizedPath, type Lang } from '../../i18n/utils';
 import { isReady } from '../../i18n/nav';
 import Button from './Button.astro';
-import PlugScene from './PlugScene.astro';
 
 interface Props {
   lang: Lang;
@@ -13,12 +12,12 @@ const t = useTranslations(lang);
 const pillars = [t('project.pillar.ai'), t('project.pillar.automation'), t('project.pillar.backend')];
 ---
 
-<!-- Sur mobile : nom, titre et boutons d'abord (visibles sans défiler), dessin animé ensuite (ordre CSS). -->
+<!-- Sur mobile : nom, titre et boutons d'abord, visibles sans défiler (ordre CSS). -->
 <section class="hero px-6 pt-20 pb-10 max-md:flex max-md:flex-col max-md:pt-8" aria-labelledby="hero-title">
   <span class="bracket bracket-tl" aria-hidden="true"></span>
   <span class="bracket bracket-tr" aria-hidden="true"></span>
 
-  <div class="mx-auto grid max-w-6xl items-center gap-10 max-md:contents md:grid-cols-[1fr_1.1fr]">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 max-md:contents">
     <div class="text-veil max-md:order-1">
       <p class="hud-tag">// {t('site.role')}</p>
       <p class="font-display mt-4 text-5xl leading-none font-bold tracking-wide uppercase sm:text-6xl md:text-8xl">
@@ -32,9 +31,8 @@ const pillars = [t('project.pillar.ai'), t('project.pillar.automation'), t('proj
         ))}
       </ul>
     </div>
-    <div class="rounded-2xl bg-bg/55 p-3 backdrop-blur-[3px] max-md:order-3 max-md:mt-10">
-      <PlugScene label={t('home.scene.label')} software={[t('home.scene.web'), t('home.scene.app'), t('home.scene.chat')]} person={t('home.scene.person')} />
-    </div>
+    <!-- La scène animée PlugScene (3 IA branchées sur une application) est retirée de la bannière à la demande de
+         Jorys (trop grande sur mobile). Le composant reste dans ui/PlugScene.astro pour un autre emplacement. -->
   </div>
 
   <div class="hud-status mx-auto mt-24 max-w-6xl max-md:order-4 max-md:mt-12 max-md:w-full">

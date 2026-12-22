@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GlassCard from '../ui/GlassCard.astro';
-import Tag from '../ui/Tag.astro';
+import TechGrid from '../ui/TechGrid.astro';
 import CallToAction from '../ui/CallToAction.astro';
 import { useTranslations, type Lang } from '../../i18n/utils';
 import { profiles } from '../../utils/site';
@@ -9,9 +9,6 @@ import { profiles } from '../../utils/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-
-// Technologies validées par Wesley le 15/12/2026 (notes de projets et profil Upwork). Noms propres, non traduits.
-const stack = ['Python', 'Django', 'REST API', 'PostgreSQL', 'RAG', 'Celery', 'Redis', 'Docker', 'FastAPI', 'OpenAI API', 'Claude', 'MCP', 'Web scraping'];
 
 const journey = [
   { year: '2020', text: t('about.journey.pigier') },
@@ -73,9 +70,9 @@ const links = [
 
     <section class="mt-12" aria-labelledby="about-stack">
       <h2 id="about-stack" class="text-2xl font-semibold">{t('about.stack.heading')}</h2>
-      <ul class="mt-4 flex flex-wrap gap-2">
-        {stack.map((name) => <li><Tag>{name}</Tag></li>)}
-      </ul>
+      <div class="mt-6">
+        <TechGrid lang={lang} />
+      </div>
     </section>
 
     <section class="mt-12" aria-labelledby="about-languages">

@@ -1,0 +1,159 @@
+---
+// « Ma façon de travailler » : 4 étapes. Tout le texte est dans le HTML, en liste (affichage par défaut :
+// sans JavaScript, ou si les animations sont réduites). Avec JavaScript et sans réduction des animations, les cartes
+// deviennent des « feuilles » qui se tournent seules, en boucle : une étape toutes les 5 secondes (le temps de lire
+// une phrase courte), avec une barre de progression en haut. Pas de boutons : la boucle se met en pause au survol,
+// au focus clavier, au toucher de la carte, et quand la section n'est pas visible.
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const steps = [1, 2, 3, 4].map((n) => t(`services.process.step${n}` as 'services.process.step1'));
+---
+
+<div class="process" data-process>
+  <div class="process-bar" aria-hidden="true">
+    {steps.map(() => <span class="process-seg" data-seg></span>)}
+  </div>
+  <ol class="process-list">
+    {steps.map((step, index) => (
+      <li class="glass hud-card process-step" data-step tabindex="0">
+        <span class="process-num font-display text-cyan" aria-hidden="true">{index + 1}</span>
+        <p class="process-text">{step}</p>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .process-list { display: grid; gap: 1rem; }
+  @media (min-width: 768px) { .process-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .process-step { padding: 1.25rem; }
+  .process-num { font-size: 1.875rem; font-weight: 700; line-height: 1; }
+  .process-text { margin-top: 0.75rem; font-size: 0.875rem; color: var(--color-muted); }
+  .process-bar { display: none; }
+
+  /* Mode « feuilles » : activé par le script seulement. */
+  .process[data-pages] .process-bar { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+  .process[data-pages] .process-seg {
+    position: relative;
+    flex: 1;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--color-glass-border);
+  }
+  .process[data-pages] .process-seg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    background: var(--color-cyan);
+  }
+  .process[data-pages] .process-seg.is-done::after { transform: scaleX(1); }
+  .process[data-pages] .process-seg.is-current::after { animation: process-fill 5s linear forwards; }
+  .process[data-pages][data-paused] .process-seg.is-current::after { animation-play-state: paused; }
+  @keyframes process-fill { to { transform: scaleX(1); } }
+
+  .process[data-pages] .process-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .process[data-pages] .process-step {
+    grid-area: 1 / 1;
+    padding: 2rem 1.5rem;
+    min-height: 10rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(2rem) rotate(2deg);
+    transform-origin: 0 100%;
+    transition: opacity 0.45s ease, transform 0.45s ease, visibility 0s linear 0.45s;
+  }
+  .process[data-pages] .process-step.is-past { transform: translateX(-2rem) rotate(-2deg); }
+  .process[data-pages] .process-step.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.45s ease, transform 0.45s ease, visibility 0s;
+  }
+  .process[data-pages] .process-num { font-size: 3rem; }
+  .process[data-pages] .process-text { font-size: 1.125rem; max-width: 40rem; }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-process]');
+  if (root) {
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-step]'));
+    const segs = Array.from(root.querySelectorAll<HTMLElement>('[data-seg]'));
+    const html = document.documentElement;
+    const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let visible = false;
+    let hold = false;
+
+    const allowed = () => {
+      const mode = html.getAttribute('data-motion');
+      return mode === 'reduced' ? false : mode === 'full' ? true : !reduceQuery.matches;
+    };
+
+    const show = (index: number) => {
+      current = index;
+      cards.forEach((card, i) => {
+        card.classList.toggle('is-active', i === index);
+        card.classList.toggle('is-past', i < index);
+      });
+      segs.forEach((seg, i) => {
+        seg.classList.remove('is-current', 'is-done');
+        if (i < index) seg.classList.add('is-done');
+      });
+      // Relance l'animation de la barre pour la nouvelle étape.
+      void root.offsetWidth;
+      segs[index].classList.add('is-current');
+    };
+
+    const syncPause = () => root.toggleAttribute('data-paused', hold || !visible);
+
+    // L'étape suivante arrive quand la barre est pleine : la pause de la barre met aussi la boucle en pause.
+    segs.forEach((seg, i) =>
+      seg.addEventListener('animationend', () => {
+        if (i === current) show((current + 1) % cards.length);
+      }),
+    );
+
+    const apply = () => {
+      if (allowed()) {
+        root.setAttribute('data-pages', '');
+        syncPause();
+        show(current);
+      } else {
+        root.removeAttribute('data-pages');
+        root.removeAttribute('data-paused');
+        cards.forEach((card) => card.classList.remove('is-active', 'is-past'));
+        segs.forEach((seg) => seg.classList.remove('is-current', 'is-done'));
+      }
+    };
+
+    const setHold = (value: boolean) => {
+      hold = value;
+      syncPause();
+    };
+    root.addEventListener('mouseenter', () => setHold(true));
+    root.addEventListener('mouseleave', () => setHold(false));
+    root.addEventListener('focusin', () => setHold(true));
+    root.addEventListener('focusout', () => setHold(false));
+    // Toucher la carte (mobile) met en pause ou relance.
+    const touchOnly = window.matchMedia('(hover: none)');
+    root.addEventListener('click', () => {
+      if (touchOnly.matches) setHold(!hold);
+    });
+    new IntersectionObserver((entries) => {
+      visible = entries.some((entry) => entry.isIntersecting);
+      syncPause();
+    }).observe(root);
+    new MutationObserver(apply).observe(html, { attributes: true, attributeFilter: ['data-motion'] });
+    reduceQuery.addEventListener('change', apply);
+    apply();
+  }
+</script>
