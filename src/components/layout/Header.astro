@@ -49,7 +49,11 @@ const links = pageLinks.filter((link) => link.area === 'main' && link.ready);
                 <a
                   href={localizedPath(lang, link.path)}
                   aria-current={current ? 'page' : undefined}
-                  class:list={['block py-2 transition hover:text-ink md:inline md:py-0', current ? 'text-ink' : 'text-muted']}
+                  class:list={
+                    link.path === 'contact/'
+                      ? ['block rounded-lg bg-linear-to-r from-cyan to-violet px-4 py-2 text-center font-semibold text-bg transition hover:brightness-110 md:inline-block']
+                      : ['block py-2 transition hover:text-ink md:inline md:py-0', current ? 'text-ink' : 'text-muted']
+                  }
                 >
                   {t(link.label)}
                 </a>
