@@ -2,8 +2,9 @@
 import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { useTranslations, type Lang } from '../../i18n/utils';
+import { useTranslations, localizedPath, type Lang, type TranslationKey } from '../../i18n/utils';
 import { entrySlug, getAlternates } from '../../utils/content';
+import { categoryPath } from '../../utils/categories';
 import { readingTime } from '../../utils/reading-time';
 
 interface Props {
@@ -32,6 +33,7 @@ const { title, description, date, updated, tags, image, imageAlt, draft } = entr
   image={image}
   imageAlt={imageAlt}
   draft={draft}
+  category={{ href: localizedPath(lang, categoryPath('blog', lang, entry.data.category)), label: t(`category.${entry.data.category}.label` as TranslationKey) }}
   backPath="blog/"
   backLabel={t('blog.back')}
 >

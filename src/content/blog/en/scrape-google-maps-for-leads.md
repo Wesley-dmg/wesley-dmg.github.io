@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["web-scraping", "google-maps", "lead-generation", "gdpr", "benin"]
 language: en
 translationKey: google-maps-prospecting
+category: web-scraping
 image: ../../../assets/images/blog/google-maps-prospecting/cover.png
 imageAlt: "Diagram in four steps: OpenStreetMap, the Overpass API, a CSV file that keeps the source URL, and an opt-out list"
 draft: false

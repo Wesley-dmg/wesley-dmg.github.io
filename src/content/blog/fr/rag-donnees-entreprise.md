@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["rag", "ia-entreprise", "django", "pgvector", "embeddings"]
 language: fr
 translationKey: rag-donnees-entreprise
+category: ia-automatisation
 image: ../../../assets/images/blog/rag-donnees-entreprise/cover.webp
 imageAlt: "Illustration abstraite : un réseau de points reliés dont un seul, plus grand et ambré, représente le passage retrouvé"
 draft: false

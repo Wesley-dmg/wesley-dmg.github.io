@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["pricing", "ai-assistant", "custom-software", "quotes", "llm-cost"]
 language: en
 translationKey: prix-assistant-ia-logiciel-sur-mesure
+category: ia-automatisation
 image: ../../../assets/images/blog/prix-assistant-ia-logiciel-sur-mesure/cover.webp
 imageAlt: "Abstract illustration: four bars of rising height, the third in amber, on a baseline"
 draft: false

@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["case-study", "mapping", "django", "compliance", "telecoms"]
 language: en
 translationKey: etude-de-cas-cartographie-sites-telecoms
+category: python-django
 image: ../../../assets/images/blog/etude-de-cas-cartographie-sites-telecoms/cover.webp
 imageAlt: "Abstract illustration: a schematic map dotted with many grey points and a few amber points to check"
 draft: false

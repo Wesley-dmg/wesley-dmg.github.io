@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["web-scraping", "rgpd", "code-du-numerique", "apdp", "donnees-personnelles"]
 language: fr
 translationKey: web-scraping-legal
+category: web-scraping
 image: ../../../assets/images/blog/web-scraping-legal/cover.webp
 imageAlt: "Illustration abstraite : un tableau de données dont la ligne d'en-tête est cerclée d'ambre"
 draft: false

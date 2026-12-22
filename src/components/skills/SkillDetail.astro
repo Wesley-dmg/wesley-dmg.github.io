@@ -7,7 +7,8 @@ import CallToAction from '../ui/CallToAction.astro';
 import LicenseNotice from './LicenseNotice.astro';
 import { skillMarkdown, TEXT_LICENSE_URL } from './skillFile';
 import { strings } from './strings';
-import { useTranslations, localizedPath, type Lang } from '../../i18n/utils';
+import { useTranslations, localizedPath, type Lang, type TranslationKey } from '../../i18n/utils';
+import { categoryPath } from '../../utils/categories';
 import { entrySlug, getAlternates } from '../../utils/content';
 import { ogImageFor, skillNode } from '../../utils/seo';
 import '../../styles/article.css';
@@ -22,8 +23,8 @@ const t = useTranslations(lang);
 const s = strings[lang];
 const { Content } = await render(entry);
 const alternates = await getAlternates('skills', entry);
-const { title, description, draft, downloadUrl, category, date, updated, tags, image, imageAlt } = entry.data;
-const isEbook = category === 'ebook';
+const { title, description, draft, downloadUrl, kind, date, updated, tags, image, imageAlt } = entry.data;
+const isEbook = kind === 'ebook';
 const slug = entrySlug(entry.id);
 const path = `skills/${slug}/`;
 const ogImage = await ogImageFor(image, imageAlt);
@@ -48,7 +49,9 @@ const actionClass = 'rounded-full border border-glass-border px-4 py-1.5 font-mo
   <div class="mx-auto max-w-3xl px-6 pt-12">
     <a href={localizedPath(lang, 'skills/')} class="font-mono text-sm text-muted transition hover:text-ink">← {t('skills.back')}</a>
     {draft && <p class="mt-6 font-mono text-xs text-amber-200/80">{t('draft.badge')}</p>}
-    <p class="mt-6 font-mono text-xs text-muted">{t(`skills.category.${category}` as Parameters<typeof t>[0])}</p>
+    <p class="mt-6 font-mono text-xs text-muted">
+      {t(`skills.kind.${kind}` as TranslationKey)} · <a href={localizedPath(lang, categoryPath('skills', lang, entry.data.category))} class="underline-offset-4 hover:text-ink hover:underline">{t(`category.${entry.data.category}.label` as TranslationKey)}</a>
+    </p>
     <h1 class="mt-2 text-4xl font-semibold text-balance md:text-5xl">{title}</h1>
     <p class="mt-4 text-lg text-muted">{description}</p>
 

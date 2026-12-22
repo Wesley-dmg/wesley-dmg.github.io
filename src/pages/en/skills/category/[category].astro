@@ -1,0 +1,12 @@
+---
+import CategoryPage from '../../../../components/pages/CategoryPage.astro';
+import { categoryStaticPaths } from '../../../../utils/category-pages';
+
+export async function getStaticPaths() {
+  return categoryStaticPaths('skills', 'en');
+}
+
+const { category } = Astro.props;
+---
+
+<CategoryPage lang="en" section="skills" category={category} />

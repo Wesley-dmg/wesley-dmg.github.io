@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["claude-api", "python", "anthropic", "llm", "api-pricing"]
 language: en
 translationKey: claude-api-python
+category: ia-automatisation
 image: ../../../assets/images/blog/claude-api-python/cover.webp
 imageAlt: "Flat illustration: a desktop computer linked by a cable to a cloud holding a padlock and a key"
 draft: false

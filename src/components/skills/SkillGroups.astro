@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import SkillCard from './SkillCard.astro';
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props {
+  entries: CollectionEntry<'skills'>[];
+  lang: Lang;
+}
+
+const { entries, lang } = Astro.props;
+const t = useTranslations(lang);
+const tips = entries.filter((entry) => entry.data.kind !== 'ebook');
+const ebooks = entries.filter((entry) => entry.data.kind === 'ebook');
+---
+
+<h2 class="mt-12 text-2xl font-semibold">{t('skills.tipsHeading')}</h2>
+{tips.length > 0 ? (
+  <ul class="mt-6 grid gap-6 md:grid-cols-2" role="list">
+    {tips.map((entry) => <li><SkillCard entry={entry} lang={lang} /></li>)}
+  </ul>
+) : (
+  <p class="mt-4 text-muted">{t('skills.noTips')}</p>
+)}
+
+<h2 class="mt-14 text-2xl font-semibold">{t('skills.ebooksHeading')}</h2>
+{ebooks.length > 0 ? (
+  <ul class="mt-6 grid gap-6 md:grid-cols-2" role="list">
+    {ebooks.map((entry) => <li><SkillCard entry={entry} lang={lang} /></li>)}
+  </ul>
+) : (
+  <p class="mt-4 text-muted">{t('skills.noEbooks')}</p>
+)}

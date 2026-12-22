@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["gestion-scolaire", "ecole-privee", "logiciel-sur-mesure", "benin", "multi-ecoles"]
 language: fr
 translationKey: logiciel-gestion-scolaire
+category: python-django
 image: ../../../assets/images/blog/logiciel-gestion-scolaire/cover.webp
 imageAlt: "Illustration abstraite : trois blocs d'écoles reliés par un trait à un grand socle commun contenant trois cylindres de données ambrés"
 draft: false

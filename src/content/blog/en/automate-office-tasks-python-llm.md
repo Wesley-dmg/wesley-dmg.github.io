@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["automation", "python", "llm", "claude-api", "small-business"]
 language: en
 translationKey: office-tasks-python-llm
+category: ia-automatisation
 image: ../../../assets/images/blog/office-tasks-python-llm/cover.png
 imageAlt: "Diagram: a document is read by the language model, checked by Python, then approved by a person"
 draft: false

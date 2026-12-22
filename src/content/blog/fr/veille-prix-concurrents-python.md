@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["web-scraping", "python", "veille-prix", "sqlite", "automatisation"]
 language: fr
 translationKey: price-monitoring-python
+category: web-scraping
 image: ../../../assets/images/blog/price-monitoring-python/cover.png
 imageAlt: "Schéma : une page produit, ses données structurées JSON-LD Offer, un historique SQLite et une alerte"
 draft: false

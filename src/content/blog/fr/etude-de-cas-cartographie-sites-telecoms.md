@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["etude-de-cas", "cartographie", "django", "conformite", "telecoms"]
 language: fr
 translationKey: etude-de-cas-cartographie-sites-telecoms
+category: python-django
 image: ../../../assets/images/blog/etude-de-cas-cartographie-sites-telecoms/cover.webp
 imageAlt: "Illustration abstraite : une carte schématique parsemée de nombreux points gris et de quelques points ambrés à vérifier"
 draft: false

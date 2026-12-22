@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["ai-agent", "claude-api", "python", "tool-use", "human-in-the-loop"]
 language: en
 translationKey: creer-agent-ia-claude-python
+category: ia-automatisation
 image: ../../../assets/images/blog/creer-agent-ia-claude-python/cover.webp
 imageAlt: "Abstract illustration: a network of linked dots where one larger amber dot stands for the tool the agent calls"
 draft: false

@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["web-scraping", "python", "price-monitoring", "sqlite", "automation"]
 language: en
 translationKey: price-monitoring-python
+category: web-scraping
 image: ../../../assets/images/blog/price-monitoring-python/cover.png
 imageAlt: "Diagram: a product page exposes JSON-LD Offer data, a script stores it in a SQLite history and raises an alert"
 draft: false

@@ -5,7 +5,8 @@ date: 2026-12-19
 tags: ["django", "llm", "ebook"]
 language: en
 translationKey: ebook-ai-in-django
-category: ebook
+category: ia-automatisation
+kind: ebook
 license: "CC BY 4.0"
 downloadUrl: "/downloads/ebooks/add-ai-to-django-app-en.md"
 draft: false

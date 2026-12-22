@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["django", "celery", "redis", "taches-de-fond", "llm"]
 language: fr
 translationKey: django-celery-ai-background-jobs
+category: api-backend
 image: ../../../assets/images/blog/django-celery-ai-background-jobs/cover.webp
 imageAlt: "Illustration abstraite : une pile de couches, dont une ambrée, et une flèche vers un cercle pointillé qui tourne en tâche de fond"
 draft: false

@@ -1,6 +1,7 @@
 import { defineCollection, type SchemaContext } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { categories } from './utils/categories';
 
 // Un contenu existe en anglais et en français : `translationKey` relie les deux versions
 // (même clé, langues différentes) pour le hreflang et le sélecteur de langue.
@@ -18,6 +19,9 @@ const baseFields = ({ image }: SchemaContext) =>
     draft: z.boolean().default(false),
   });
 
+// Thème (liste fermée, voir src/utils/categories.ts) : filtre du blog, des astuces et des e-books.
+const categoryField = z.enum(categories);
+
 // Texte alternatif obligatoire dès qu'il y a une image (SEO et accessibilité).
 const requireImageAlt = <T extends z.ZodType<{ image?: unknown; imageAlt?: string }>>(schema: T) =>
   schema.refine((entry) => !entry.image || (entry.imageAlt && entry.imageAlt.length > 0), {
@@ -30,7 +34,7 @@ const loader = (name: 'blog' | 'projects' | 'skills' | 'services') =>
 
 const blog = defineCollection({
   loader: loader('blog'),
-  schema: (context) => requireImageAlt(baseFields(context)),
+  schema: (context) => requireImageAlt(baseFields(context).extend({ category: categoryField })),
 });
 
 const projects = defineCollection({
@@ -55,7 +59,9 @@ const skills = defineCollection({
   schema: (context) =>
     requireImageAlt(
       baseFields(context).extend({
-        category: z.enum(['skill', 'command', 'hook', 'ebook']).default('skill'),
+        category: categoryField,
+        // Nature du contenu : astuce (skill, commande, hook) ou e-book.
+        kind: z.enum(['skill', 'command', 'hook', 'ebook']).default('skill'),
         license: z.string().optional(),
         // Un fichier de public/ (chemin commençant par un seul /) ou une adresse https.
         downloadUrl: z.string().regex(/^(\/(?!\/)|https:\/\/)/).optional(),

@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["point-of-sale", "offline-first", "inventory", "django", "benin"]
 language: en
 translationKey: logiciel-caisse-hors-ligne
+category: python-django
 image: ../../../assets/images/blog/logiciel-caisse-hors-ligne/cover.webp
 imageAlt: "Abstract illustration: stacked sales rows, an amber till keypad and a wavy dotted line suggesting a connection that drops"
 draft: false

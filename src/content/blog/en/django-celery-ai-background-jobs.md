@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["django", "celery", "redis", "background-tasks", "llm"]
 language: en
 translationKey: django-celery-ai-background-jobs
+category: api-backend
 image: ../../../assets/images/blog/django-celery-ai-background-jobs/cover.webp
 imageAlt: "Abstract illustration: a stack of layers with one in amber and an arrow to a dotted circle spinning as a background task"
 draft: false

@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["agent-ia", "claude-api", "python", "tool-use", "validation-humaine"]
 language: fr
 translationKey: creer-agent-ia-claude-python
+category: ia-automatisation
 image: ../../../assets/images/blog/creer-agent-ia-claude-python/cover.webp
 imageAlt: "Illustration abstraite : un réseau de points reliés dont un, plus grand et ambré, représente l'outil appelé par l'agent"
 draft: false
