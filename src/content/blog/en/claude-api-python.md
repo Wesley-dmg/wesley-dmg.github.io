@@ -59,6 +59,14 @@ export ANTHROPIC_API_KEY="your-key"
 
 Anthropic publishes a [list of supported countries](https://www.anthropic.com/supported-countries); Benin is on it.
 
+<figure class="figure-wide">
+
+![Photo of an open laptop showing a code editor on a wooden desk, next to a spiral notebook and a blue pen](../../../assets/images/blog/claude-api-python/01-poste-de-travail.webp)
+
+<figcaption>An ordinary workstation is enough: a laptop, an editor, and the key stored in an environment variable. <em>Photo: Lukas Blazek, Pexels.</em></figcaption>
+
+</figure>
+
 ## How do I make my first call?
 
 Python 3.10 or later is required.
@@ -103,6 +111,14 @@ Multiply before you build. Example assumption: 3,000 requests a month, 1,500 inp
 | Input | 4.5M tokens × $2 | $9 |
 | Output | 1.2M tokens × $10 | $12 |
 | **Total** | before caching or batching | **$21 a month** |
+
+<figure class="figure-wide">
+
+![Top-down photo of a black calculator, some coins and a squared notebook with handwritten calculations](../../../assets/images/blog/claude-api-python/02-cout-mensuel.webp)
+
+<figcaption>Do the maths before you build: a notebook, a calculator, and the monthly request volume multiplied by the price per million tokens. <em>Photo: Pexels.</em></figcaption>
+
+</figure>
 
 ```python
 def cost_usd(usage, price_in=2.0, price_out=10.0):
@@ -176,6 +192,14 @@ except anthropic.APIStatusError as error:
 
 The default timeout is 10 minutes, which is far too long for a web request. For slow work, use a [background queue](../django-celery-ai-background-jobs/).
 
+<figure class="figure-wide">
+
+![Close-up photo of black, green and orange cables plugged into the back of an electronic equipment rack, on a dark blue background](../../../assets/images/blog/claude-api-python/03-cables-baie.webp)
+
+<figcaption>When a connection drops, real cables and real services fail: plan the retry before it happens. <em>Photo: Pexels.</em></figcaption>
+
+</figure>
+
 <figure>
 
 ![Decision flow for an API error: 401 and 402 stop and need a human, 429 and 529 are retried with a delay, a connection error keeps the input and retries](../../../assets/images/blog/claude-api-python/error-handling-en.svg)
@@ -191,6 +215,22 @@ The default timeout is 10 minutes, which is far too long for a web request. For 
 - A per-user rate limit in your application.
 - Send only the data the task needs, and read the [data retention rules](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention).
 - A small set of real test cases to run whenever you change model or prompt.
+
+<figure class="figure-wide">
+
+![Diagram: the browser or mobile app sends a request without a key to your server; the server, which keeps the key in the ANTHROPIC_API_KEY variable, calls the Claude API with the key](../../../assets/images/blog/claude-api-python/05-cle-cote-serveur-en.svg)
+
+<figcaption>The browser and the mobile app talk to your server; only the server talks to the Claude API, with the key.</figcaption>
+
+</figure>
+
+<figure class="figure-wide">
+
+![Photo of an old rusty padlock closing two rust-covered metal door leaves](../../../assets/images/blog/claude-api-python/04-cadenas-production.webp)
+
+<figcaption>Treat an API key like a padlock: keep it shut on the server and never hand it to the browser. <em>Photo: Pexels.</em></figcaption>
+
+</figure>
 
 To see these pieces inside a real project, read [how to add AI to an existing Django app](../add-ai-to-existing-django-app/).
 

@@ -61,6 +61,14 @@ Anthropic publie une [liste des pays pris en charge](https://www.anthropic.com/s
 
 Le paiement se fait en dollars : vérifiez auprès de votre banque ou de votre service de paiement que votre carte accepte les paiements en ligne en devise étrangère avant d'acheter des crédits.
 
+<figure class="figure-wide">
+
+![Photo d'un ordinateur portable ouvert sur un éditeur de code, posé sur un bureau en bois à côté d'un carnet à spirale et d'un stylo bleu](../../../assets/images/blog/claude-api-python/01-poste-de-travail.webp)
+
+<figcaption>Un poste de travail ordinaire suffit : l'ordinateur, un éditeur, et la clé rangée dans une variable d'environnement. <em>Photo : Lukas Blazek, Pexels.</em></figcaption>
+
+</figure>
+
 ## Comment faire son premier appel ?
 
 Python 3.10 ou plus récent est nécessaire.
@@ -105,6 +113,14 @@ Multipliez avant de construire. Hypothèse d'exemple : 3 000 requêtes par mois,
 | Entrée | 4,5 M jetons × 2 $ | 9 $ |
 | Sortie | 1,2 M jetons × 10 $ | 12 $ |
 | **Total** | avant cache ou batch | **21 $ par mois** |
+
+<figure class="figure-wide">
+
+![Photo vue de dessus d'une calculatrice noire, de pièces de monnaie et d'un carnet quadrillé où des calculs sont écrits à la main](../../../assets/images/blog/claude-api-python/02-cout-mensuel.webp)
+
+<figcaption>Calculez avant de construire : un carnet, une calculatrice, et le volume mensuel de requêtes multiplié par le prix par million de jetons. <em>Photo : Pexels.</em></figcaption>
+
+</figure>
 
 ```python
 def cost_usd(usage, price_in=2.0, price_out=10.0):
@@ -178,6 +194,14 @@ except anthropic.APIStatusError as error:
 
 Le délai par défaut est de 10 minutes, bien trop long pour une requête web. Pour les traitements lents, utilisez une [file de tâches de fond](../django-celery-ai-background-jobs/). C'est aussi utile avec une connexion instable : la tâche peut reprendre sans que l'utilisateur attende.
 
+<figure class="figure-wide">
+
+![Photo en gros plan de câbles noirs, verts et orange branchés à l'arrière d'une baie d'équipements électroniques, sur fond bleu sombre](../../../assets/images/blog/claude-api-python/03-cables-baie.webp)
+
+<figcaption>Quand une connexion tombe, ce sont des câbles et des services réels qui lâchent : prévoyez la reprise avant que cela arrive. <em>Photo : Pexels.</em></figcaption>
+
+</figure>
+
 <figure>
 
 ![Arbre de décision pour une erreur d'API : 401 et 402 s'arrêtent et demandent une personne, 429 et 529 sont réessayés avec un délai, une erreur de connexion garde les données et réessaie](../../../assets/images/blog/claude-api-python/error-handling-fr.svg)
@@ -193,6 +217,22 @@ Le délai par défaut est de 10 minutes, bien trop long pour une requête web. P
 - Une limite de requêtes par utilisateur dans votre application.
 - N'envoyer que les données utiles à la tâche, et lire les [règles de conservation des données](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention).
 - Un petit jeu de cas de test réels à relancer à chaque changement de modèle ou de prompt.
+
+<figure class="figure-wide">
+
+![Schéma : le navigateur ou l'application mobile envoie une requête sans clé à votre serveur ; le serveur, qui garde la clé dans la variable ANTHROPIC_API_KEY, appelle l'API Claude avec la clé](../../../assets/images/blog/claude-api-python/05-cle-cote-serveur-fr.svg)
+
+<figcaption>Le navigateur et l'application mobile parlent à votre serveur ; seul le serveur parle à l'API Claude avec la clé.</figcaption>
+
+</figure>
+
+<figure class="figure-wide">
+
+![Photo d'un vieux cadenas rouillé qui ferme deux battants de porte métalliques couverts de rouille](../../../assets/images/blog/claude-api-python/04-cadenas-production.webp)
+
+<figcaption>Une clé d'API se traite comme un cadenas : elle reste fermée côté serveur et n'est jamais confiée au navigateur. <em>Photo : Pexels.</em></figcaption>
+
+</figure>
 
 Pour voir ces éléments dans un vrai projet, lisez [comment ajouter l'IA à une application Django existante](../add-ai-to-existing-django-app/).
 
