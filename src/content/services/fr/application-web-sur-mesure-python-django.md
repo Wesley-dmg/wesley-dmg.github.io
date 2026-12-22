@@ -26,7 +26,8 @@ steps:
   - { title: "Modéliser les données", text: "La base et les rôles, pour que l'application reste cohérente en grandissant." }
   - { title: "Construire par petites étapes", text: "Des versions que vous pouvez essayer, plutôt qu'une grosse livraison à la fin." }
   - { title: "Tester et déployer", text: "Tests automatiques, puis mise en ligne et suivi." }
-stack: ["Python", "Django", "PostgreSQL", "Celery", "Redis", "Tailwind CSS", "Leaflet", "Docker", "GitHub Actions", "Sentry"]
+stack: ["Python", "Django", "Django Channels", "PostgreSQL", "Celery", "Redis", "Tailwind CSS", "Leaflet", "OpenStreetMap", "Docker", "GitHub Actions", "Sentry"]
+priceFactors: ["Les comptes et les rôles d'utilisateurs.", "Les tableaux de bord, formulaires et flux de travail.", "Les liens avec vos autres outils.", "Le délai souhaité."]
 blog: ["django-celery-ai-background-jobs", "prix-assistant-ia-logiciel-sur-mesure"]
 projects: ["quantix", "sgu", "telecom-compliance-platform"]
 related: ["service-backend-rest-api", "service-business-management-software", "service-ai-integration"]

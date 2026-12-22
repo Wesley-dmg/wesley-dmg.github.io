@@ -1,0 +1,27 @@
+---
+import { useTranslations, type Lang } from '../../i18n/utils';
+import { contact } from '../../utils/site';
+import { whatsappUrl } from '../../scripts/whatsapp';
+import Button from './Button.astro';
+
+interface Props {
+  lang: Lang;
+  /** Nom court du service, repris dans le message WhatsApp déjà écrit. */
+  service: string;
+}
+
+const { lang, service } = Astro.props;
+const t = useTranslations(lang);
+const orderMessage = t('service.order.message').replace('{service}', service);
+const priceMessage = t('service.order.priceMessage').replace('{service}', service);
+---
+
+{contact.whatsapp && (
+  <div>
+    <div class="flex flex-wrap gap-4">
+      <Button href={whatsappUrl(contact.whatsapp, orderMessage)} variant="primary">{t('service.order.cta')}</Button>
+      <Button href={whatsappUrl(contact.whatsapp, priceMessage)}>{t('service.order.price')}</Button>
+    </div>
+    <p class="mt-3 text-sm text-muted">{t('service.order.hint')}</p>
+  </div>
+)}

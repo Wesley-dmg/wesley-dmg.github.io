@@ -26,11 +26,12 @@ steps:
   - { title: "Prepare the release", text: "Configuration without secrets in the code, packaging and tests." }
   - { title: "Go live", text: "Deployment, checks on the live site and rollback plan." }
   - { title: "Maintain", text: "Monitoring, updates and fixes as agreed." }
-stack: ["Docker", "GitHub Actions", "Sentry", "Python", "Django", "PostgreSQL", "Celery", "Redis"]
+stack: ["Docker", "Docker Compose", "GitHub Actions", "Linux", "Nginx", "Gunicorn", "Render", "Railway", "Vercel", "AWS", "OVH", "Cloudflare", "Sentry", "Python", "Django", "PostgreSQL"]
+priceFactors: ["The size and condition of the application.", "How often updates and monitoring are needed.", "The hosting you choose.", "The level of responsiveness expected."]
 projects: ["sgu"]
 related: ["service-web-application", "service-backend-rest-api", "service-business-website"]
 ---
 
 A deployed application must be safe to change. I package it so the same version runs everywhere, run automated checks before each release and set up error tracking so failures are visible.
 
-SGU, listed below, runs with Docker and error tracking. I describe the method here without claiming results for other deployments.
+SGU, listed below, runs with Docker and error tracking.

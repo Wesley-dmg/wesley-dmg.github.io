@@ -28,7 +28,8 @@ steps:
   - { title: "Commencer petit", text: "Une première version avec l'essentiel, essayée sur vos données réelles." }
   - { title: "Améliorer", text: "Nous corrigeons et ajoutons des fonctions selon l'usage réel de votre équipe." }
   - { title: "Passer la main", text: "Mise en ligne, guide d'utilisation et code documenté." }
-stack: ["Python", "Django", "PostgreSQL", "Tailwind CSS", "Celery", "Redis", "Docker", "Sentry"]
+stack: ["Python", "Django", "Django REST Framework", "PostgreSQL", "Tailwind CSS", "Celery", "Redis", "Docker", "Sentry"]
+priceFactors: ["Le nombre de fonctions et de rôles d'utilisateurs.", "Les documents à produire : factures, tickets, rapports.", "Les données existantes à reprendre.", "Le besoin, ou non, de travailler sans connexion internet."]
 blog: ["logiciel-caisse-hors-ligne", "logiciel-gestion-scolaire", "prix-assistant-ia-logiciel-sur-mesure"]
 projects: ["quantix", "sgu", "telecom-compliance-platform"]
 related: ["service-web-application", "service-process-automation", "service-maintenance-deployment"]

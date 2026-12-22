@@ -26,7 +26,14 @@ steps:
   - { title: "Plan the pages", text: "One page per main offer, with a simple structure and the words your customers use." }
   - { title: "Build", text: "I build the pages, then show you a working version to correct." }
   - { title: "Put online", text: "Domain, deployment and checks on mobile before going live." }
-stack: ["Python", "Django", "Tailwind CSS", "Docker", "GitHub Actions"]
+stack: ["Python", "Django", "Astro", "Tailwind CSS", "Docker", "GitHub Actions", "Cloudflare", "GitHub Pages"]
+priceFactors: ["The number of pages and languages.", "The texts, photos and logo: provided by you or to be prepared.", "Extra features: contact form, WhatsApp button, map.", "The deadline you need."]
+faq:
+  - { question: "Do I already need a domain name and hosting?", answer: "No. I help you choose and set up the domain name and hosting when the site goes live." }
+  - { question: "Will I be able to edit the texts myself?", answer: "Yes. The handover includes a short explanation of how to change the texts." }
+  - { question: "How many pages will the site have?", answer: "It depends on your business. Usually: a home page, one page per main offer, an about page and a contact page. We agree on the list together at the start." }
+  - { question: "Will my site be visible on Google?", answer: "I prepare the titles, descriptions and page structure for search engines. Nobody can guarantee a precise ranking, but a clear and fast site gives you a good start." }
+  - { question: "How long does it take?", answer: "The time depends on the number of pages and how quickly you send feedback on the texts and photos. We agree on it together before starting." }
 related: ["service-online-store", "service-web-application", "service-maintenance-deployment"]
 ---
 
@@ -34,4 +41,6 @@ A showcase site has one job: let a stranger understand in a few seconds who you 
 
 For search engines, each page gets its own title, description and heading structure, so the site can answer precise searches rather than one vague one. The text is written in plain HTML, not hidden inside animations.
 
-I describe this service and the method here; no past showcase-site results are claimed on this page.
+## Why a website rather than a social media page
+
+A social media page belongs to the platform: its look, its rules and its visibility can change without you having a say. A website is yours: you choose what is said, how people contact you and what shows up when a customer searches for you on Google. It still works alongside your social networks: it gives them one stable place to point to.

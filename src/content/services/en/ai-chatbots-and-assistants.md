@@ -26,7 +26,8 @@ steps:
   - { title: "Prepare your data", text: "Your documents become the only source of answers." }
   - { title: "Test with real questions", text: "Wrong or missing answers are fixed before real use." }
   - { title: "Launch with control", text: "Validation settings, pause switch and logs." }
-stack: ["Python", "Django", "RAG", "Claude API", "OpenAI", "WhatsApp Cloud API", "PostgreSQL", "Celery", "Redis"]
+stack: ["Python", "Django", "RAG", "Claude API", "OpenAI", "WhatsApp Cloud API", "Twilio", "Telegram", "pgvector", "PostgreSQL", "Celery", "Redis"]
+priceFactors: ["The knowledge sources: documents, FAQ, website.", "The channel: website, WhatsApp or other.", "Human approval of answers.", "The languages to support."]
 blog: ["assistant-ia-whatsapp-pme", "ai-agent-vs-chatbot-vs-automation", "rag-donnees-entreprise", "creer-agent-ia-claude-python"]
 projects: ["wassa", "ragkit"]
 related: ["service-ai-integration", "service-process-automation", "service-web-application"]

@@ -26,11 +26,12 @@ steps:
   - { title: "Préparer la mise en production", text: "Configuration sans secret dans le code, empaquetage et tests." }
   - { title: "Ouvrir en ligne", text: "Déploiement, vérifications sur le site en ligne et plan de retour arrière." }
   - { title: "Maintenir", text: "Surveillance, mises à jour et corrections selon ce qui est convenu." }
-stack: ["Docker", "GitHub Actions", "Sentry", "Python", "Django", "PostgreSQL", "Celery", "Redis"]
+stack: ["Docker", "Docker Compose", "GitHub Actions", "Linux", "Nginx", "Gunicorn", "Render", "Railway", "Vercel", "AWS", "OVH", "Cloudflare", "Sentry", "Python", "Django", "PostgreSQL"]
+priceFactors: ["La taille et l'état de l'application.", "La fréquence des mises à jour et du suivi.", "L'hébergement choisi.", "Le niveau de réactivité attendu."]
 projects: ["sgu"]
 related: ["service-web-application", "service-backend-rest-api", "service-business-website"]
 ---
 
 Une application déployée doit pouvoir être modifiée sans danger. Je l'empaquette pour que la même version tourne partout, je lance des vérifications automatiques avant chaque mise en production et je mets en place un suivi des erreurs pour que les pannes soient visibles.
 
-SGU, listé plus bas, tourne avec Docker et un suivi des erreurs. Je décris ici la méthode, sans revendiquer de résultats pour d'autres déploiements.
+SGU, listé plus bas, tourne avec Docker et un suivi des erreurs.

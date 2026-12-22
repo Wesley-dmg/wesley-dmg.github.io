@@ -88,6 +88,10 @@ const services = defineCollection({
         deliverables: z.array(z.string()).min(1),
         steps: z.array(z.object({ title: z.string(), text: z.string() })).min(3),
         stack: z.array(z.string()).default([]),
+        /** Ce qui fait varier le prix (aucun montant : les tarifs ne sont pas publiés). */
+        priceFactors: z.array(z.string()).default([]),
+        /** Questions fréquentes (réponses sans chiffre inventé), reprises en JSON-LD FAQPage. */
+        faq: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
         /** `translationKey` d'articles, de projets et d'autres services à lier. */
         blog: z.array(z.string()).default([]),
         projects: z.array(z.string()).default([]),

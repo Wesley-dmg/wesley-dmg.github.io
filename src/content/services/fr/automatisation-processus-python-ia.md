@@ -1,5 +1,5 @@
 ---
-title: "Automatisation de processus avec Python et IA"
+title: "Automatisation de processus Python et IA"
 description: "Automatiser les tâches répétitives avec Python, avec ou sans IA : rapports, e-mails, documents, notifications et saisie de données, exécutés de façon fiable."
 date: 2026-12-22
 tags: ["automatisation de processus", "automatisation Python", "automatisation IA", "automatisation PME"]
@@ -26,7 +26,8 @@ steps:
   - { title: "Choisir l'outil le plus simple", text: "Un simple script quand il suffit ; de l'IA seulement quand la tâche demande de comprendre du texte." }
   - { title: "Construire et tester", text: "Essai sur des cas réels, avec des garde-fous pour les erreurs." }
   - { title: "Exécuter et surveiller", text: "Planification, journaux et alertes en cas d'erreur." }
-stack: ["Python", "Django", "Celery", "Redis", "Claude API", "OpenAI", "Docker", "Sentry"]
+stack: ["Python", "Django", "Celery", "Django-Q2", "Redis", "n8n", "Zapier", "Claude API", "OpenAI", "Brevo", "Docker", "Sentry"]
+priceFactors: ["Le nombre d'étapes et de systèmes à relier.", "Le volume et la fréquence des traitements.", "La part d'IA nécessaire, ou non.", "Le suivi et les alertes demandés."]
 blog: ["office-tasks-python-llm", "ai-agent-vs-chatbot-vs-automation", "django-celery-ai-background-jobs", "price-monitoring-python"]
 projects: ["sgu"]
 related: ["service-web-scraping", "service-ai-integration", "service-business-management-software"]

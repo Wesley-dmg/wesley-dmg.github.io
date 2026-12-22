@@ -28,7 +28,8 @@ steps:
   - { title: "Start small", text: "A first version with the essential features, tried on your real data." }
   - { title: "Improve", text: "We correct and add features based on how your team actually uses it." }
   - { title: "Hand over", text: "Deployment, user guide and documented code." }
-stack: ["Python", "Django", "PostgreSQL", "Tailwind CSS", "Celery", "Redis", "Docker", "Sentry"]
+stack: ["Python", "Django", "Django REST Framework", "PostgreSQL", "Tailwind CSS", "Celery", "Redis", "Docker", "Sentry"]
+priceFactors: ["The number of features and user roles.", "The documents to produce: invoices, receipts, reports.", "Existing data to carry over.", "Whether the tool must work without an internet connection."]
 blog: ["logiciel-caisse-hors-ligne", "logiciel-gestion-scolaire", "prix-assistant-ia-logiciel-sur-mesure"]
 projects: ["quantix", "sgu", "telecom-compliance-platform"]
 related: ["service-web-application", "service-process-automation", "service-maintenance-deployment"]

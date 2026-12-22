@@ -1,5 +1,5 @@
 ---
-title: "Business Process Automation with Python and AI"
+title: "Process Automation with Python and AI"
 description: "Automate repetitive tasks with Python, with or without AI: reports, e-mails, documents, notifications and data entry, running reliably in the background."
 date: 2026-12-22
 tags: ["process automation", "Python automation", "AI automation", "business automation"]
@@ -26,7 +26,8 @@ steps:
   - { title: "Choose the simplest tool", text: "A plain script when it is enough; AI only when the task needs understanding text." }
   - { title: "Build and test", text: "Tried on real cases, with safeguards for errors." }
   - { title: "Run and watch", text: "Scheduling, logs and error alerts." }
-stack: ["Python", "Django", "Celery", "Redis", "Claude API", "OpenAI", "Docker", "Sentry"]
+stack: ["Python", "Django", "Celery", "Django-Q2", "Redis", "n8n", "Zapier", "Claude API", "OpenAI", "Brevo", "Docker", "Sentry"]
+priceFactors: ["The number of steps and systems to connect.", "The volume and frequency of runs.", "How much AI is needed, if any.", "The monitoring and alerts required."]
 blog: ["office-tasks-python-llm", "ai-agent-vs-chatbot-vs-automation", "django-celery-ai-background-jobs", "price-monitoring-python"]
 projects: ["sgu"]
 related: ["service-web-scraping", "service-ai-integration", "service-business-management-software"]

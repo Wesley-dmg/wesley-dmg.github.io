@@ -1,5 +1,5 @@
 ---
-title: "Custom Web Application with Python and Django"
+title: "Custom Web Application with Django"
 description: "Custom web application with Python and Django: user accounts, dashboards, forms, payments or workflows, built to your specification and ready to deploy."
 date: 2026-12-22
 tags: ["Django developer", "custom web application", "Python web development"]
@@ -26,7 +26,8 @@ steps:
   - { title: "Model the data", text: "The database and the roles, so the application stays consistent as it grows." }
   - { title: "Build in small steps", text: "Working increments you can try, rather than one big delivery at the end." }
   - { title: "Test and deploy", text: "Automated tests, then deployment and monitoring." }
-stack: ["Python", "Django", "PostgreSQL", "Celery", "Redis", "Tailwind CSS", "Leaflet", "Docker", "GitHub Actions", "Sentry"]
+stack: ["Python", "Django", "Django Channels", "PostgreSQL", "Celery", "Redis", "Tailwind CSS", "Leaflet", "OpenStreetMap", "Docker", "GitHub Actions", "Sentry"]
+priceFactors: ["User accounts and roles.", "Dashboards, forms and workflows.", "Connections with your other tools.", "The deadline you need."]
 blog: ["django-celery-ai-background-jobs", "prix-assistant-ia-logiciel-sur-mesure"]
 projects: ["quantix", "sgu", "telecom-compliance-platform"]
 related: ["service-backend-rest-api", "service-business-management-software", "service-ai-integration"]

@@ -26,7 +26,8 @@ steps:
   - { title: "Préparer vos données", text: "Vos documents deviennent la seule source de réponses." }
   - { title: "Tester avec de vraies questions", text: "Les réponses fausses ou manquantes sont corrigées avant l'usage réel." }
   - { title: "Lancer en gardant le contrôle", text: "Réglages de validation, interrupteur de pause et journaux." }
-stack: ["Python", "Django", "RAG", "Claude API", "OpenAI", "WhatsApp Cloud API", "PostgreSQL", "Celery", "Redis"]
+stack: ["Python", "Django", "RAG", "Claude API", "OpenAI", "WhatsApp Cloud API", "Twilio", "Telegram", "pgvector", "PostgreSQL", "Celery", "Redis"]
+priceFactors: ["Les sources de connaissance : documents, FAQ, site web.", "Le canal : site, WhatsApp ou autre.", "La validation des réponses par une personne.", "Les langues à gérer."]
 blog: ["assistant-ia-whatsapp-pme", "ai-agent-vs-chatbot-vs-automation", "rag-donnees-entreprise", "creer-agent-ia-claude-python"]
 projects: ["wassa", "ragkit"]
 related: ["service-ai-integration", "service-process-automation", "service-web-application"]

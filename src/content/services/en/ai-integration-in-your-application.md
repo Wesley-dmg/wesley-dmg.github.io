@@ -26,7 +26,8 @@ steps:
   - { title: "Small version", text: "A first version on your real data, so you judge on facts." }
   - { title: "Safeguards", text: "Fallbacks, logs, limits, and a human in the loop where needed." }
   - { title: "Handover", text: "Clean code, a README and a proper handover." }
-stack: ["Python", "Django", "FastAPI", "Claude API", "OpenAI", "MCP", "RAG", "PostgreSQL", "Celery", "Redis", "Docker"]
+stack: ["Python", "Django", "FastAPI", "Claude API", "OpenAI", "Gemini", "LangChain", "MCP", "RAG", "pgvector", "PostgreSQL", "Celery", "Redis", "Docker"]
+priceFactors: ["The target feature: search, summaries, chat.", "The volume and quality of your documents.", "The chosen model and expected usage, which sets the cost of model calls.", "The fallbacks and tests required."]
 blog: ["add-ai-to-existing-django-app", "claude-api-python", "claude-vs-openai-api", "rag-donnees-entreprise", "mcp-server-python"]
 projects: ["wassa", "ragkit"]
 related: ["service-ai-chatbots", "service-process-automation", "service-backend-rest-api"]

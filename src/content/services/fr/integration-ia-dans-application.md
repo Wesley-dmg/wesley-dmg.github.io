@@ -26,7 +26,8 @@ steps:
   - { title: "Petite version", text: "Une première version sur vos données réelles, pour juger sur des faits." }
   - { title: "Garde-fous", text: "Solutions de repli, journaux, limites, et un humain dans la boucle si nécessaire." }
   - { title: "Passation", text: "Code propre, un README et une vraie passation." }
-stack: ["Python", "Django", "FastAPI", "Claude API", "OpenAI", "MCP", "RAG", "PostgreSQL", "Celery", "Redis", "Docker"]
+stack: ["Python", "Django", "FastAPI", "Claude API", "OpenAI", "Gemini", "LangChain", "MCP", "RAG", "pgvector", "PostgreSQL", "Celery", "Redis", "Docker"]
+priceFactors: ["La fonction visée : recherche, résumés, chat.", "Le volume et la qualité de vos documents.", "Le modèle choisi et l'usage prévu, qui détermine le coût des appels au modèle.", "Les solutions de repli et les tests demandés."]
 blog: ["add-ai-to-existing-django-app", "claude-api-python", "claude-vs-openai-api", "rag-donnees-entreprise", "mcp-server-python"]
 projects: ["wassa", "ragkit"]
 related: ["service-ai-chatbots", "service-process-automation", "service-backend-rest-api"]

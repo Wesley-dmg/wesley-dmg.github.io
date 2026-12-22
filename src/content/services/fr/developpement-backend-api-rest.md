@@ -28,12 +28,23 @@ steps:
   - { title: "Construire la couche de données", text: "Modèles, validation et règles métier." }
   - { title: "Sécuriser et tester", text: "Authentification, limitation de débit si besoin, tests sur les parcours critiques." }
   - { title: "Déployer et surveiller", text: "Docker, vérifications automatiques et suivi des erreurs." }
-stack: ["Python", "Django", "FastAPI", "PostgreSQL", "Celery", "Redis", "Docker", "GitHub Actions", "Sentry"]
+stack: ["Python", "Django", "Django REST Framework", "Django Ninja", "FastAPI", "PostgreSQL", "Celery", "Django-Q2", "Redis", "Docker", "GitHub Actions", "Sentry"]
+priceFactors: ["Le nombre de points d'accès et de règles métier.", "L'authentification et les permissions par rôle.", "Les traitements de fond et les intégrations.", "Le niveau de tests et de documentation attendu."]
+faq:
+  - { question: "Django ou FastAPI : comment choisissez-vous ?", answer: "Django avec Django REST Framework convient quand il faut aussi un espace d'administration et un modèle de données riche. FastAPI convient à une API légère et rapide. Django Ninja est un bon compromis pour une API Django plus légère. Nous choisissons ensemble selon votre projet." }
+  - { question: "L'API sera-t-elle documentée ?", answer: "Oui. Les points d'accès sont documentés pour que votre équipe ou un autre développeur puisse s'en servir sans me demander." }
+  - { question: "Pouvez-vous reprendre un backend existant ?", answer: "Souvent oui. Je commence par lire le code et les données, puis je vous dis franchement ce qui peut être gardé, corrigé ou réécrit avant de m'engager." }
+  - { question: "Comment la sécurité est-elle traitée ?", answer: "Authentification, permissions par rôle et validation des données sont prévues dès le départ, pas ajoutées à la fin. Les secrets restent hors du code." }
+  - { question: "Qu'est-ce qui n'est pas inclus ?", answer: "L'interface (site ou application mobile), l'hébergement et les frais des services externes (paiement, messagerie) ne sont pas inclus par défaut. Nous précisons chaque point avant de commencer." }
 blog: ["django-celery-ai-background-jobs", "etude-de-cas-cartographie-sites-telecoms"]
 projects: ["sgu", "telecom-compliance-platform"]
 related: ["service-web-application", "service-ai-integration", "service-maintenance-deployment"]
 ---
 
-Je choisis entre Django (avec son framework REST) et FastAPI selon le projet : Django quand il faut aussi un espace d'administration et un modèle de données riche, FastAPI pour une API légère et rapide.
+Deux de mes projets montrent ce type de travail. SGU est le back end d'un système de gestion universitaire en Django : inscriptions, emplois du temps sans conflit, notes, facturation, tâches de fond et double authentification. La plateforme de conformité des sites télécom suit l'état de milliers de sites avec une carte interactive et des statistiques (cas anonymisé, en service depuis 2024). Les deux sont liés plus bas.
 
-SGU, listé plus bas, est une API de gestion universitaire avec tâches de fond, Docker et suivi des erreurs. Il illustre le type de backend décrit sur cette page.
+Je choisis l'outil selon le projet. Django avec Django REST Framework quand il faut aussi un espace d'administration et un modèle de données riche. Django Ninja quand je veux une API Django plus légère et bien typée. FastAPI pour une API rapide et asynchrone, sans besoin d'administration.
+
+## Relier votre application à d'autres services
+
+Un backend sert souvent de pont entre votre application et le monde extérieur. Je peux relier votre API à WhatsApp Business, à Telegram ou aux API de Meta pour des messages et des notifications, à Mobile Money par des solutions comme FedaPay ou KKiaPay pour les paiements, et à des services d'e-mails ou de SMS comme Brevo ou Twilio. Chaque intégration est testée avec des cas d'erreur (service indisponible, paiement refusé) avant la mise en ligne.
