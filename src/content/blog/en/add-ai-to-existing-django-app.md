@@ -77,6 +77,14 @@ class Suggestion(models.Model):
 
 `support.Ticket` stands for whatever model you already have. Add `"assistant"` to `INSTALLED_APPS` and run the migrations.
 
+<figure class="figure-wide">
+
+![Terminal window with four commands: pip install anthropic, python manage.py startapp assistant, then makemigrations assistant and migrate after adding assistant to INSTALLED_APPS](../../../assets/images/blog/add-ai-to-existing-django-app/01-terminal-install-en.svg)
+
+<figcaption>Step 1 in commands: install the SDK, create the app, add it to INSTALLED_APPS, migrate.</figcaption>
+
+</figure>
+
 ## Step 2: How do I get a typed answer from the model?
 
 Don't parse free text. Declare the shape you want and let the SDK validate it.
@@ -180,6 +188,14 @@ def approve(request, pk):
 
 If your app is multi-tenant, also filter by the user's organization here.
 
+<figure class="figure-wide">
+
+![Diagram: the background task creates a Suggestion with status pending; a person either approves it, and the existing send-reply code runs, or rejects it, and nothing is sent](../../../assets/images/blog/add-ai-to-existing-django-app/02-suggestion-lifecycle-en.svg)
+
+<figcaption>The three statuses of a Suggestion. Only “approved” leads to a reply being sent.</figcaption>
+
+</figure>
+
 ## Step 5: How do I test without calling the API?
 
 Give the SDK a fake transport. The test is fast, free and checks what you actually send.
@@ -223,6 +239,14 @@ This uses `httpx2`, which the author's test environment (anthropic 2.21.0) relie
 
 - **Run, against a simulated API response (no real call):** the `Suggestion` model and the `suggest_reply` function, including a typed answer and a refusal. Environment: Python 3.12, Django 6.1.4, anthropic 2.21.0, pydantic 2.14.4, with `Ticket` in the same app as the test setup.
 - **Not run:** the Celery task, the approval view, and the test exactly as printed above. No real API call was made.
+
+<figure class="figure-wide">
+
+![Two columns: what was run against a simulated API response (the Suggestion model, suggest_reply, a typed answer and a refusal, with the software versions) and what was not run (Celery task, approval view, the test as printed, any real API call)](../../../assets/images/blog/add-ai-to-existing-django-app/03-checks-en.svg)
+
+<figcaption>What was verified, and what was not.</figcaption>
+
+</figure>
 
 ## What about cost and privacy?
 

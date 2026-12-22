@@ -45,6 +45,14 @@ pip install anthropic
 
 You need an Anthropic account and an API key in the `ANTHROPIC_API_KEY` environment variable. Never write it in the code. The API is pay-as-you-go.
 
+<figure class="figure-wide">
+
+![Terminal window: pip install anthropic, the API key set in the ANTHROPIC_API_KEY environment variable on macOS or Linux and on Windows PowerShell, then python agent.py](../../../assets/images/blog/creer-agent-ia-claude-python/01-terminal-setup-en.svg)
+
+<figcaption>Setup in a terminal. The key lives in an environment variable, never in the code.</figcaption>
+
+</figure>
+
 ## What is the complete code? (`agent.py`)
 
 ```python
@@ -144,6 +152,14 @@ if __name__ == "__main__":
     print(agent(anthropic.Anthropic(), "How many bags of rice are left? Order 10."))
 ```
 
+<figure class="figure-wide">
+
+![Diagram: when the model asks for a tool, check_stock runs directly and its result goes back to the model; place_order first asks the manager, and either the order is recorded or the answer Refused by the manager is sent back to the model as an error](../../../assets/images/blog/creer-agent-ia-claude-python/02-approval-gate-en.svg)
+
+<figcaption>Which tools run on their own and which wait for a person, as written in the code of the article.</figcaption>
+
+</figure>
+
 ## What are the six points that matter?
 
 1. **The tool description** is what the model reads to choose. Write it like an instruction to a new colleague.
@@ -205,6 +221,14 @@ This test checks your loop, not the model's behaviour. For that, prepare a list 
 
 ### How was this code checked?
 The French-named code and the two tests above were run on 19 December 2026 against a fake API (no real call): Python 3.12.10, anthropic 2.23.0, httpx2 2.18.1, pytest 9.2.0. Result: **2 tests passed** (manager refuses: no order recorded and the error goes back to the model; manager approves: order recorded). In this SDK version the HTTP layer is `httpx2`; with an older version the module may be named `httpx`: check with `pip show anthropic`. The English renaming shown here was not run separately, and **no real API call** was made, so the model's behaviour is untested.
+
+<figure class="figure-wide">
+
+![Two columns: the two tests that passed against a fake API on 19 December 2026 (manager refuses, manager approves) with the software versions, and what was not run (the English renaming, any real API call, the model’s behaviour)](../../../assets/images/blog/creer-agent-ia-claude-python/03-checks-en.svg)
+
+<figcaption>What was verified, and what was not.</figcaption>
+
+</figure>
 
 ## What should you do before putting it in a client's hands?
 

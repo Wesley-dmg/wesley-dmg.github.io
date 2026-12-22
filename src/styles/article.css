@@ -74,6 +74,12 @@
 .prose-article img { max-width: 100%; height: auto; border-radius: 0.9rem; }
 .prose-article figcaption { margin-top: 0.5rem; font-size: 0.875rem; color: var(--color-muted); }
 
+/* Schémas SVG denses : sur téléphone, on les affiche plus grands dans un cadre qui défile (sinon le texte est illisible). */
+@media (max-width: 640px) {
+  .prose-article figure:has(img[src$=".svg"]) { overflow-x: auto; }
+  .prose-article figure img[src$=".svg"] { max-width: none; width: 760px; }
+}
+
 /* Formats d'image, utilisables en HTML dans le fichier Markdown. */
 .prose-article .figure-wide {
   width: min(100vw - 2rem, 60rem);

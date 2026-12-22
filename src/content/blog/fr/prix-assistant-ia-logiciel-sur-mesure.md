@@ -13,6 +13,14 @@ draft: false
 
 **Il n'existe pas un prix, mais une facture en quatre lignes : le développement (payé une fois), l'usage des services (IA, messages), l'hébergement et la maintenance (payés chaque mois).** Le développement dépend surtout du nombre de fonctions, d'outils à connecter et d'exceptions à gérer. L'usage de l'IA, lui, se calcule : d'environ 1 à 54 $ par mois selon le modèle dans l'exemple ci-dessous.
 
+<figure class="figure-wide">
+
+![Quatre cartes : développement, payé une fois ; usage des services (IA et messages), selon le volume, d’environ 1 à 54 $ par mois dans l’exemple chiffré ; hébergement, payé chaque mois ; maintenance, payée chaque mois](../../../assets/images/blog/prix-assistant-ia-logiciel-sur-mesure/01-bill-four-lines-fr.svg)
+
+<figcaption>Ce qu’un devis devrait contenir, ligne par ligne.</figcaption>
+
+</figure>
+
 ## Pourquoi trouve-t-on des prix si différents ?
 
 Les articles sur le sujet sont surtout publiés par des prestataires, avec des fourchettes très éloignées les unes des autres, et leur méthode de calcul n'est généralement pas donnée (voir les exemples en fin d'article). Ces chiffres ne sont pas « faux » ou « vrais » : ils ne désignent pas le même travail.
@@ -78,6 +86,14 @@ Sur la plateforme WhatsApp Business, les messages envoyés par les clients sont 
 
 Comparez sur **trois ans** : développement + 36 × (abonnements + usage + hébergement + maintenance).
 
+<figure class="figure-wide">
+
+![La formule sur trois ans, développement plus 36 fois la somme des abonnements, de l’usage, de l’hébergement et de la maintenance, au-dessus de trois options : abonnement si un logiciel du marché couvre l’essentiel, sur mesure si l’organisation devrait changer ou si une fonction clé manque, feuille de calcul si le problème est occasionnel](../../../assets/images/blog/prix-assistant-ia-logiciel-sur-mesure/02-three-years-fr.svg)
+
+<figcaption>Comment choisir, et comment comparer les options sur la même base.</figcaption>
+
+</figure>
+
 ## Comment demander un devis comparable ?
 
 Envoyez la même demande d'une page à chaque prestataire :
@@ -90,6 +106,14 @@ Envoyez la même demande d'une page à chaque prestataire :
 - ce que vous attendez après la livraison.
 
 Exigez en retour : périmètre écrit, ce qui est exclu, délai, coûts mensuels, propriété du code et des données, durée de garantie.
+
+<figure class="figure-wide">
+
+![Deux listes : ce qu’il faut mettre dans une demande d’une page (problème, utilisateurs, outils et données actuels, première version, contraintes, attentes après livraison) et ce qu’il faut exiger en retour (périmètre écrit, exclusions, délai, coûts mensuels, propriété du code et des données, garantie)](../../../assets/images/blog/prix-assistant-ia-logiciel-sur-mesure/03-quote-brief-fr.svg)
+
+<figcaption>La même demande pour tous rend les devis comparables.</figcaption>
+
+</figure>
 
 ## FAQ
 

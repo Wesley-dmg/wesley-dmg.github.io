@@ -49,6 +49,14 @@ Un modèle de langage peut se tromper avec aplomb. Demandez-vous ce que coûte l
 | Modifier ou annuler une commande | Élevé | Validation humaine |
 | Réclamation, santé, litige | Très élevé | Transfert direct à une personne |
 
+<figure class="figure-wide">
+
+![Trois colonnes : ce qui peut partir automatiquement (horaires, adresse, un prix du catalogue issu de votre base), ce qui exige une validation humaine (date de livraison, remise ou remboursement, modification de commande) et ce qui va directement à une personne (réclamation, problème de santé, litige)](../../../assets/images/blog/assistant-ia-whatsapp-pme/01-three-lanes-fr.svg)
+
+<figcaption>La règle du tableau ci-dessus, en trois voies.</figcaption>
+
+</figure>
+
 ## Comment organiser la validation humaine ?
 
 La validation n'est utile que si elle est rapide. Sinon, l'équipe l'abandonne.
@@ -83,6 +91,14 @@ Wassa est un assistant IA avec validation humaine, en version MVP (décembre 202
 - **Pas d'assistant généraliste** : les conditions de la plateforme (section 4.7) interdisent aux fournisseurs d'IA de l'utiliser pour distribuer un assistant généraliste quand c'est la fonction principale. Un assistant au service de **votre** activité est un autre cas, à vérifier avec le texte à jour.
 - **Secteurs interdits ou encadrés** : armes, tabac, alcool, santé, jeux d'argent et d'autres sont interdits ou restreints.
 
+<figure class="figure-wide">
+
+![Schéma : un message ou un appel du client ouvre une fenêtre de 24 heures, renouvelée à chaque nouveau message, pendant laquelle vous répondez librement ; une fois fermée, seuls des modèles de message approuvés sont autorisés ; l’accord préalable est requis avant tout contact](../../../assets/images/blog/assistant-ia-whatsapp-pme/02-window-24h-fr.svg)
+
+<figcaption>La règle des 24 heures de WhatsApp en une image. Relisez le texte actuel de Meta avant tout projet.</figcaption>
+
+</figure>
+
 ## Combien coûtent les messages ?
 
 Depuis le 1er juillet 2025, Meta facture la plateforme **par message délivré**, selon la catégorie et le pays du destinataire. Les messages envoyés par le client à l'entreprise ne sont pas facturés. Les messages de service (réponses dans la fenêtre de 24 heures) étaient gratuits jusqu'au 30 septembre 2026 ; depuis le 1er octobre 2026, chaque numéro dispose de 1 000 messages de service gratuits par mois, et le suivant est facturé. L'allocation ne se reporte pas d'un mois à l'autre.
@@ -108,6 +124,14 @@ Les conversations contiennent des noms, des numéros, parfois des adresses. Au m
 3. Mettez au propre les documents qui y répondent.
 4. Lancez en mode brouillon.
 5. Mesurez : part des brouillons envoyés sans retouche, temps de réponse, demandes transférées.
+
+<figure class="figure-wide">
+
+![Cinq étapes numérotées : relire les conversations récentes, retenir les trois questions les plus fréquentes et les moins risquées, mettre au propre les documents, lancer en mode brouillon, puis mesurer les brouillons envoyés sans retouche, le temps de réponse et les demandes transférées](../../../assets/images/blog/assistant-ia-whatsapp-pme/03-start-steps-fr.svg)
+
+<figcaption>Un démarrage prudent en cinq étapes.</figcaption>
+
+</figure>
 
 ## FAQ
 
