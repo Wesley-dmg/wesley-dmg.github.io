@@ -30,6 +30,12 @@ steps:
   - { title: "Passer la main", text: "Mise en ligne, guide d'utilisation et code documenté." }
 stack: ["Python", "Django", "Django REST Framework", "PostgreSQL", "Tailwind CSS", "Celery", "Redis", "Docker", "Sentry"]
 priceFactors: ["Le nombre de fonctions et de rôles d'utilisateurs.", "Les documents à produire : factures, tickets, rapports.", "Les données existantes à reprendre.", "Le besoin, ou non, de travailler sans connexion internet."]
+faq:
+  - { question: "Pourquoi un logiciel sur mesure plutôt qu'un logiciel du commerce ?", answer: "Quand votre façon de travailler est spécifique, un produit standard oblige à des compromis. Le sur-mesure se justifie quand ces compromis coûtent plus cher que le développement. Je vous dis franchement si un outil existant suffit." }
+  - { question: "L'application peut-elle fonctionner sans internet ?", answer: "Cela dépend de l'usage. Pour une caisse, par exemple, le travail hors connexion est un vrai besoin. Nous en parlons au départ, car cela change la conception." }
+  - { question: "Pourrons-nous reprendre nos données existantes ?", answer: "Souvent oui, depuis des tableurs ou des fichiers. Je regarde d'abord leur qualité, puis je prévois leur reprise." }
+  - { question: "Pourrai-je imprimer factures et tickets ?", answer: "Oui, si nécessaire : des documents imprimables comme les factures et les tickets font partie des livrables possibles." }
+  - { question: "Qu'est-ce qui n'est pas inclus ?", answer: "L'hébergement, la formation de longue durée et les frais d'outils tiers ne sont pas inclus par défaut. Nous précisons chaque point avant de commencer." }
 blog: ["logiciel-caisse-hors-ligne", "logiciel-gestion-scolaire", "prix-assistant-ia-logiciel-sur-mesure"]
 projects: ["quantix", "sgu", "telecom-compliance-platform"]
 related: ["service-web-application", "service-process-automation", "service-maintenance-deployment"]

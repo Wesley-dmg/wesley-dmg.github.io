@@ -28,6 +28,12 @@ steps:
   - { title: "Test and deploy", text: "Automated tests, then deployment and monitoring." }
 stack: ["Python", "Django", "Django Channels", "PostgreSQL", "Celery", "Redis", "Tailwind CSS", "Leaflet", "OpenStreetMap", "Docker", "GitHub Actions", "Sentry"]
 priceFactors: ["User accounts and roles.", "Dashboards, forms and workflows.", "Connections with your other tools.", "The deadline you need."]
+faq:
+  - { question: "Why Python and Django?", answer: "Django already provides accounts, the admin area, database access and the basics of security. Time goes to your real features rather than plumbing." }
+  - { question: "Can you start from a prototype or a spreadsheet?", answer: "Yes. I start by understanding what your prototype or spreadsheet does, then build a first version that keeps the essentials and is reliable enough for real users." }
+  - { question: "Can I try the application before it is finished?", answer: "Yes. I build in small steps and show you versions you can try, so we correct early rather than at the end." }
+  - { question: "What happens after going live?", answer: "I can handle maintenance, updates and error monitoring. The scope is written down before starting." }
+  - { question: "What is not included?", answer: "Hosting, domain name and third-party tool fees are not included by default. We clarify each point before starting." }
 blog: ["django-celery-ai-background-jobs", "prix-assistant-ia-logiciel-sur-mesure"]
 projects: ["quantix", "sgu", "telecom-compliance-platform"]
 related: ["service-backend-rest-api", "service-business-management-software", "service-ai-integration"]

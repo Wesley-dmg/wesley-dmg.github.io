@@ -30,6 +30,12 @@ steps:
   - { title: "Hand over", text: "Deployment, user guide and documented code." }
 stack: ["Python", "Django", "Django REST Framework", "PostgreSQL", "Tailwind CSS", "Celery", "Redis", "Docker", "Sentry"]
 priceFactors: ["The number of features and user roles.", "The documents to produce: invoices, receipts, reports.", "Existing data to carry over.", "Whether the tool must work without an internet connection."]
+faq:
+  - { question: "Why custom software rather than off-the-shelf software?", answer: "When your way of working is specific, a standard product forces compromises. Custom software is justified when those compromises cost more than the development. I tell you honestly if an existing tool is enough." }
+  - { question: "Can the application work without internet?", answer: "It depends on the use. For a point of sale, for example, working offline is a real need. We discuss it at the start, because it changes the design." }
+  - { question: "Can we carry over our existing data?", answer: "Often yes, from spreadsheets or files. I first look at their quality, then plan how to bring them in." }
+  - { question: "Can I print invoices and receipts?", answer: "Yes, if needed: printable documents such as invoices and receipts are among the possible deliverables." }
+  - { question: "What is not included?", answer: "Hosting, long-term training and third-party tool fees are not included by default. We clarify each point before starting." }
 blog: ["logiciel-caisse-hors-ligne", "logiciel-gestion-scolaire", "prix-assistant-ia-logiciel-sur-mesure"]
 projects: ["quantix", "sgu", "telecom-compliance-platform"]
 related: ["service-web-application", "service-process-automation", "service-maintenance-deployment"]

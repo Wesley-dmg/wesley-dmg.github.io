@@ -28,6 +28,12 @@ steps:
   - { title: "Tester et déployer", text: "Tests automatiques, puis mise en ligne et suivi." }
 stack: ["Python", "Django", "Django Channels", "PostgreSQL", "Celery", "Redis", "Tailwind CSS", "Leaflet", "OpenStreetMap", "Docker", "GitHub Actions", "Sentry"]
 priceFactors: ["Les comptes et les rôles d'utilisateurs.", "Les tableaux de bord, formulaires et flux de travail.", "Les liens avec vos autres outils.", "Le délai souhaité."]
+faq:
+  - { question: "Pourquoi Python et Django ?", answer: "Django fournit déjà les comptes, l'espace d'administration, l'accès à la base de données et les bases de la sécurité. Le temps va donc à vos vraies fonctions plutôt qu'à la plomberie." }
+  - { question: "Pouvez-vous partir d'un prototype ou d'un tableur ?", answer: "Oui. Je commence par comprendre ce que fait votre prototype ou votre tableur, puis je construis une première version qui reprend l'essentiel et qui est assez fiable pour de vrais utilisateurs." }
+  - { question: "Pourrai-je essayer l'application avant la fin ?", answer: "Oui. Je construis par petites étapes et vous montre des versions que vous pouvez essayer, pour corriger tôt plutôt qu'à la fin." }
+  - { question: "Que se passe-t-il après la mise en ligne ?", answer: "Je peux assurer la maintenance, les mises à jour et la surveillance des erreurs. Le périmètre est écrit avant de commencer." }
+  - { question: "Qu'est-ce qui n'est pas inclus ?", answer: "L'hébergement, le nom de domaine et les frais d'outils tiers ne sont pas inclus par défaut. Nous précisons chaque point avant de commencer." }
 blog: ["django-celery-ai-background-jobs", "prix-assistant-ia-logiciel-sur-mesure"]
 projects: ["quantix", "sgu", "telecom-compliance-platform"]
 related: ["service-backend-rest-api", "service-business-management-software", "service-ai-integration"]
