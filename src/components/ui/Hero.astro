@@ -13,15 +13,15 @@ const t = useTranslations(lang);
 const pillars = [t('project.pillar.ai'), t('project.pillar.automation'), t('project.pillar.backend')];
 ---
 
-<section class="hero px-6 pt-20 pb-10" aria-labelledby="hero-title">
+<!-- Sur mobile : nom, titre et boutons d'abord (visibles sans défiler), dessin animé ensuite (ordre CSS). -->
+<section class="hero px-6 pt-20 pb-10 max-md:flex max-md:flex-col max-md:pt-14" aria-labelledby="hero-title">
   <span class="bracket bracket-tl" aria-hidden="true"></span>
   <span class="bracket bracket-tr" aria-hidden="true"></span>
 
-  <div class="hero-backdrop" aria-hidden="true"></div>
-  <div class="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[1fr_1.1fr]">
-    <div>
+  <div class="mx-auto grid max-w-6xl items-center gap-10 max-md:contents md:grid-cols-[1fr_1.1fr]">
+    <div class="max-md:order-1">
       <p class="hud-tag">// {t('site.role')}</p>
-      <p class="font-display mt-4 text-6xl leading-none font-bold tracking-wide uppercase md:text-8xl">
+      <p class="font-display mt-4 text-5xl leading-none font-bold tracking-wide uppercase sm:text-6xl md:text-8xl">
         <span class="text-gradient block">Wesley</span>
         <span class="text-gradient block">Domingo</span>
       </p>
@@ -32,21 +32,23 @@ const pillars = [t('project.pillar.ai'), t('project.pillar.automation'), t('proj
         ))}
       </ul>
     </div>
-    <PlugScene label={t('home.scene.label')} software={[t('home.scene.web'), t('home.scene.app'), t('home.scene.chat')]} person={t('home.scene.person')} />
+    <div class="max-md:order-3 max-md:mt-10">
+      <PlugScene label={t('home.scene.label')} software={[t('home.scene.web'), t('home.scene.app'), t('home.scene.chat')]} person={t('home.scene.person')} />
+    </div>
   </div>
 
-  <div class="hud-status mx-auto mt-24 max-w-6xl">
+  <div class="hud-status mx-auto mt-24 max-w-6xl max-md:order-4 max-md:mt-12 max-md:w-full">
     <span><span class="hud-dot" aria-hidden="true"></span>{t('home.status.available')}</span>
     <span>{t('home.status.place')}</span>
   </div>
 
-  <div class="mx-auto mt-16 grid max-w-6xl gap-8 md:grid-cols-2 md:items-end">
+  <div class="mx-auto mt-16 grid max-w-6xl gap-8 max-md:order-2 max-md:mt-5 max-md:w-full max-md:gap-3 md:grid-cols-2 md:items-end">
     <h1 id="hero-title" class="text-3xl font-semibold text-balance md:text-5xl">
       <span class="text-gradient">{t('home.hero.title')}</span>
     </h1>
     <div>
-      <p class="text-lg text-muted">{t('home.hero.subtitle')}</p>
-      <div class="mt-8 flex flex-wrap gap-4">
+      <p class="text-lg text-muted max-md:text-base">{t('home.hero.subtitle')}</p>
+      <div class="mt-8 flex flex-wrap gap-4 max-md:mt-4 max-md:gap-3">
         {isReady('contact/') && (
           <Button href={localizedPath(lang, 'contact/')} variant="primary">{t('home.cta.contact')}</Button>
         )}
