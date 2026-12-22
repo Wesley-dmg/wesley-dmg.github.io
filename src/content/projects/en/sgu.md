@@ -1,8 +1,8 @@
 ---
-title: "SGU: university management API"
-description: "SGU, back end of a university management system in Django: enrolment, conflict-free timetables, grades, invoicing, background jobs, two-factor login."
+title: "SGU: university management and student records API"
+description: "SGU, Django back end API for university management: enrolment, conflict-free timetables, grades, PDF transcripts, tuition fees, absences, two-factor login."
 date: 2026-12-15
-tags: []
+tags: ["university management", "student information system", "REST API", "timetable", "Django"]
 language: en
 translationKey: sgu
 status: in-service
@@ -18,11 +18,27 @@ draft: false
 
 ## The problem
 
-A university has to manage enrolments, timetables, teacher availability, absences, grades and invoicing.
+A higher-education institution has to manage enrolments, timetables, teacher availability, absences, grades and tuition fees, often in separate files.
 
-## What Wesley built
+## What I built
 
-Wesley built the back end API with Django and PostgreSQL: enrolments, conflict-free timetables, grades and invoicing; teacher availability and absences. WhatsApp codes and e-mails are sent as background tasks (Celery, Redis). Security and quality: two-factor authentication, rate limiting, 80% test coverage, Sentry, Docker. Declared in service since late 2023.
+I built the back end API with Django and PostgreSQL. The institution's website relies on it. It covers:
+
+- **Enrolment** of students.
+- **Conflict-free timetables**, taking teacher availability into account.
+- **Grades**, with report cards or transcripts generated as PDF.
+- **Tuition fees**: invoicing, payment tracking and receipts.
+- **Student absences**.
+- **Roles**: student, teacher and administration, each with their own permissions.
+- **Notifications**: WhatsApp codes and e-mails are sent as background tasks (Celery, Redis), so the API stays fast.
+
+## Security and quality
+
+Two-factor authentication, rate limiting, 80% test coverage, error tracking with Sentry, deployment with Docker, and a documented API (OpenAPI).
+
+## Who it is for
+
+Built for a private higher-education institution, which is not named here.
 
 ## Stack
 
@@ -30,9 +46,8 @@ Django, PostgreSQL, Celery, Redis, Docker.
 
 ## Status
 
-In service.
+In service since late 2023.
 
 ## Link
 
 No public demo for now.
-
