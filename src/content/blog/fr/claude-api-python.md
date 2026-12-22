@@ -7,7 +7,7 @@ tags: ["api-claude", "python", "anthropic", "llm", "prix-api"]
 language: fr
 translationKey: claude-api-python
 image: ../../../assets/images/blog/claude-api-python/cover.webp
-imageAlt: "Illustration abstraite : une grande clé ambrée et une rangée de petits blocs qui évoquent des jetons facturés"
+imageAlt: "Illustration plate : un ordinateur de bureau relié par un câble à un nuage qui contient un cadenas et une clé"
 draft: false
 ---
 
