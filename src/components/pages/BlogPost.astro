@@ -4,6 +4,7 @@ import { render } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import { useTranslations, type Lang } from '../../i18n/utils';
 import { entrySlug, getAlternates } from '../../utils/content';
+import { isBlogIndexable } from '../../utils/blog-waves';
 import { readingTime } from '../../utils/reading-time';
 
 interface Props {
@@ -32,6 +33,7 @@ const { title, description, date, updated, tags, image, imageAlt, draft } = entr
   image={image}
   imageAlt={imageAlt}
   draft={draft}
+  noindex={!isBlogIndexable(lang, entrySlug(entry.id))}
   backPath="blog/"
   backLabel={t('blog.back')}
 >

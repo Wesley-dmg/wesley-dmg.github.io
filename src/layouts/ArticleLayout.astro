@@ -27,13 +27,15 @@ interface Props {
   image?: ImageMetadata;
   imageAlt?: string;
   draft?: boolean;
+  /** Hors des vagues indexées (voir utils/blog-waves.ts) : noindex, follow. */
+  noindex?: boolean;
   /** Page de la liste vers laquelle revenir et libellé du retour. */
   backPath: string;
   backLabel: string;
 }
 
 const props = Astro.props;
-const { lang, title, date, updated, tags, headings, image, imageAlt, draft } = props;
+const { lang, title, date, updated, tags, headings, image, imageAlt, draft, noindex } = props;
 const t = useTranslations(lang);
 const showUpdated = updated && isoDate(updated) !== isoDate(date);
 const ogImage = await ogImageFor(image, imageAlt);
@@ -47,6 +49,7 @@ const schema = [blogPostingNode({ lang, path: props.path, title, description: pr
   path={props.path}
   alternates={props.alternates}
   draft={draft}
+  noindex={noindex}
   ogType="article"
   ogImage={ogImage}
   article={{ published: date, modified: updated, tags }}

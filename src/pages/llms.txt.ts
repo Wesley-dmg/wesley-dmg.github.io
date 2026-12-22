@@ -4,6 +4,7 @@ import type { APIRoute } from 'astro';
 import { languages, localizedUrl, useTranslations, type Lang } from '../i18n/utils';
 import { pageLinks } from '../i18n/nav';
 import { getPublished, entrySlug, type CollectionName } from '../utils/content';
+import { isBlogIndexable } from '../utils/blog-waves';
 import { SITE_NAME, profiles } from '../utils/site';
 
 export const prerender = true;
@@ -30,7 +31,9 @@ async function sectionsFor(lang: Lang): Promise<string[]> {
   const blocks = [`## ${languageNames[lang]} — ${names.pages}\n\n${pages.join('\n')}`];
   for (const name of collections) {
     // `!draft` explicite : en dev, les brouillons ne doivent pas entrer dans le fichier.
-    const entries = (await getPublished(name, lang)).filter((entry) => !entry.data.draft);
+    const entries = (await getPublished(name, lang)).filter(
+      (entry) => !entry.data.draft && (name !== 'blog' || isBlogIndexable(lang, entrySlug(entry.id))),
+    );
     if (entries.length === 0) continue;
     const lines = entries.map((entry) =>
       link(entry.data.title, localizedUrl(lang, `${name}/${entrySlug(entry.id)}/`), entry.data.description),
