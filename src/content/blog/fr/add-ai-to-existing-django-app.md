@@ -1,5 +1,5 @@
 ---
-title: "Comment ajouter l'IA à une application Django existante sans la réécrire"
+title: "Ajouter l'IA à une application Django existante"
 description: "Ajouter une fonction IA à un projet Django en production : une app dédiée, une sortie typée, une tâche de fond, une validation humaine et des tests sans API."
 date: 2026-12-15
 updated: 2026-12-19
@@ -115,7 +115,7 @@ class Triage(BaseModel):
 def suggest_reply(ticket_id: int) -> Suggestion | None:
     ticket = Ticket.objects.get(pk=ticket_id)
     response = client.beta.messages.parse(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=16000,
         system=SYSTEM,
         messages=[{"role": "user", "content": f"<ticket>\n{ticket.body}\n</ticket>"}],
@@ -220,7 +220,7 @@ class SuggestReplyTests(TestCase):
 
         def handler(request):
             return httpx2.Response(200, json={
-                "id": "msg_1", "type": "message", "role": "assistant", "model": "claude-opus-5-5",
+                "id": "msg_1", "type": "message", "role": "assistant", "model": "claude-opus-5-6",
                 "content": [{"type": "text", "text": json.dumps(answer)}],
                 "stop_reason": "end_turn", "stop_sequence": None,
                 "usage": {"input_tokens": 11, "output_tokens": 7},
