@@ -104,10 +104,60 @@ html[data-motion="reduced"] .marquee-track { width: auto; flex-wrap: wrap; }
 html[data-motion="reduced"] .marquee-track > [aria-hidden="true"] { display: none; }
 html[data-motion="reduced"] .marquee-track > ul { flex-wrap: wrap; }
 
-/* Emplacement de l'image de fond de l'accueil (à fournir plus tard) : ajouter background-image ici.
-   Le léger décalage au défilement ne s'active que sur les navigateurs qui le gèrent, sans JavaScript. */
-.hero-backdrop { position: absolute; inset: 0; z-index: -2; background-position: center; background-size: cover; opacity: 0.35; }
-@supports (animation-timeline: scroll()) {
-  html:not([data-motion="reduced"]) .hero-backdrop { animation: hero-drift linear both; animation-timeline: scroll(); }
+/* Fond d'une page (PageBackdrop.astro : accueil et blog ; images src/assets/backgrounds/<page>/hero.webp).
+   Fixe, derrière tout. La couleur vient de l'image ; le voile est léger (0.4, même valeur que VEIL dans
+   scripts/prepare-background.mjs, qui contrôle le contraste). Là où le texte est posé directement sur le fond,
+   un voile local (.text-veil) ou un panneau de lecture (.reading-panel) garantit le contraste WCAG AA
+   quelle que soit l'image. Les effets de défilement ne s'activent que sur les navigateurs qui les gèrent,
+   sans JavaScript ; ailleurs, ou avec la réduction des animations, tout reste immobile et visible. */
+/* Le fond opaque de <body> se peint par-dessus un élément en z-index négatif : sur les pages qui ont un fond,
+   <body> devient transparent (<html> porte déjà la même couleur). Sans cette règle, l'image reste invisible. */
+body:has(.page-backdrop) { background-color: transparent; }
+.page-backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--color-bg); }
+.page-backdrop-img { position: absolute; left: 0; top: -6%; width: 100%; height: 112%; object-fit: cover; }
+.page-backdrop::after { content: ""; position: absolute; inset: 0; background: rgb(5 7 13 / 0.4); }
+
+.text-veil {
+  background: rgb(5 7 13 / 0.68);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border-radius: 1rem;
+  padding: 0.75rem 1rem;
 }
-@keyframes hero-drift { to { transform: translateY(6rem); } }
+.reading-panel {
+  background: rgb(5 7 13 / 0.82);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-glass-border);
+  border-radius: 1.25rem;
+  padding: 1.5rem 1.25rem;
+}
+@media (min-width: 768px) { .reading-panel { padding: 2.5rem 3rem; } }
+
+/* PlugScene : légèrement transparent pour laisser voir le fond. */
+.plug-scene { display: block; opacity: 0.9; }
+
+@keyframes backdrop-shift { to { transform: translateY(5%); } }
+@keyframes section-in { from { opacity: 0; transform: translateY(1.25rem); } to { opacity: 1; transform: none; } }
+
+@supports (animation-timeline: scroll()) {
+  /* Propriétés séparées, sans animation-duration : le minificateur ne les fusionne pas dans le raccourci `animation`
+     (fusionné, Chrome ignore la ligne et l'effet ne se lance pas). */
+  html:not([data-motion="reduced"]) .page-backdrop-img {
+    animation-name: backdrop-shift;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root);
+  }
+  html:not([data-motion="reduced"]) .reveal {
+    animation-name: section-in;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) .page-backdrop-img,
+  html:not([data-motion="full"]) .reveal { animation: none; }
+}

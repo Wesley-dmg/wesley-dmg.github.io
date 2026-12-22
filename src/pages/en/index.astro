@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBackdrop from '../../components/ui/PageBackdrop.astro';
 import Hero from '../../components/ui/Hero.astro';
 import HomeSections from '../../components/ui/HomeSections.astro';
 import { useTranslations } from '../../i18n/utils';
@@ -9,6 +10,7 @@ const t = useTranslations(lang);
 ---
 
 <BaseLayout title={t('home.title')} description={t('home.description')} lang={lang} path="">
+  <PageBackdrop name="home" />
   <Hero lang={lang} />
   <HomeSections lang={lang} />
 </BaseLayout>

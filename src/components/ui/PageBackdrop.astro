@@ -1,0 +1,32 @@
+---
+// Fond d'une page (accueil, blog). Un seul fichier à remplacer par fond :
+//   accueil : src/assets/backgrounds/home/hero.webp
+//   blog    : src/assets/backgrounds/blog/hero.webp
+// (même nom, 2400 px de large, ratio 16:10 conseillé). Astro fabrique seul les versions plus petites
+// pour le mobile (srcset), donc rien d'autre à préparer. Le voile et les effets sont dans hud.css.
+import { Image } from 'astro:assets';
+import home from '../../assets/backgrounds/home/hero.webp';
+import blog from '../../assets/backgrounds/blog/hero.webp';
+
+interface Props {
+  name: 'home' | 'blog';
+}
+
+const { name } = Astro.props;
+const backgrounds = { home, blog };
+---
+
+<div class="page-backdrop" aria-hidden="true">
+  <Image
+    src={backgrounds[name]}
+    alt=""
+    widths={[640, 1280, 1920, 2400]}
+    sizes="100vw"
+    quality={65}
+    format="webp"
+    loading="eager"
+    fetchpriority="low"
+    decoding="async"
+    class="page-backdrop-img"
+  />
+</div>

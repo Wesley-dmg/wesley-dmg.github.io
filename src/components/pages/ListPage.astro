@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBackdrop from '../ui/PageBackdrop.astro';
 import { useTranslations, type Lang, type TranslationKey } from '../../i18n/utils';
 
 interface Props {
@@ -15,9 +16,12 @@ const key = (suffix: string) => `${section}.${suffix}` as TranslationKey;
 ---
 
 <BaseLayout title={t(key('title'))} description={t(key('description'))} lang={lang} path={`${section}/`} breadcrumbs={[{ name: t(`nav.${section}`), path: `${section}/` }]}>
+  {section === 'blog' && <PageBackdrop name="blog" />}
   <section class="mx-auto max-w-5xl px-6 pt-16" aria-labelledby="list-title">
-    <h1 id="list-title" class="text-4xl font-semibold md:text-5xl">{t(key('heading'))}</h1>
-    <p class="mt-4 max-w-2xl text-lg text-muted">{t(key('intro'))}</p>
+    <div class:list={[section === 'blog' && 'text-veil max-w-2xl']}>
+      <h1 id="list-title" class="text-4xl font-semibold md:text-5xl">{t(key('heading'))}</h1>
+      <p class="mt-4 max-w-2xl text-lg text-muted">{t(key('intro'))}</p>
+    </div>
 
     {count > 0 ? (
       <div class="mt-10 grid gap-6 md:grid-cols-2"><slot /></div>

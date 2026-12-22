@@ -18,17 +18,22 @@ const services = [1, 2, 3].map((n) => ({
 }));
 const projects = (await getPublished('projects', lang)).slice(0, 3);
 const posts = (await getPublished('blog', lang)).slice(0, 3);
+// Roulette « Quelle IA voulez-vous brancher ? » masquée temporairement (demande de Jorys).
+// Pour la réactiver : passer showSlot à true (ModelSlot.astro, les logos et les clés i18n home.slot.* sont conservés).
+const showSlot = false;
 const tech = ['Python', 'Django', 'FastAPI', 'PostgreSQL', 'Celery', 'Redis', 'Docker', 'GitHub Actions', 'Sentry', 'Claude API', 'OpenAI', 'MCP', 'RAG', 'Tailwind CSS', 'Leaflet'];
 ---
 
 <div class="mx-auto max-w-6xl px-6">
-  <ModelSlot lang={lang} />
+  {showSlot && <ModelSlot lang={lang} />}
 
-  <section class="border-t border-glass-border py-16" aria-labelledby="home-services">
-    <p class="hud-tag">// {t('nav.services')}</p>
-    <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
-      <h2 id="home-services" class="text-3xl font-semibold md:text-4xl">{t('home.services.title')}</h2>
-      <a href={localizedPath(lang, 'services/')} class="font-mono text-sm text-cyan underline-offset-4 hover:underline">{t('home.services.all')}</a>
+  <section class="reveal border-t border-glass-border py-16" aria-labelledby="home-services">
+    <div class="text-veil">
+      <p class="hud-tag">// {t('nav.services')}</p>
+      <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
+        <h2 id="home-services" class="text-3xl font-semibold md:text-4xl">{t('home.services.title')}</h2>
+        <a href={localizedPath(lang, 'services/')} class="font-mono text-sm text-cyan underline-offset-4 hover:underline">{t('home.services.all')}</a>
+      </div>
     </div>
     <ul class="mt-8 grid gap-4 md:grid-cols-3">
       {services.map((service) => (
@@ -40,9 +45,11 @@ const tech = ['Python', 'Django', 'FastAPI', 'PostgreSQL', 'Celery', 'Redis', 'D
     </ul>
   </section>
 
-  <section class="border-t border-glass-border py-16" aria-labelledby="home-process">
-    <p class="hud-tag">// {t('home.process.tag')}</p>
-    <h2 id="home-process" class="mt-3 text-3xl font-semibold md:text-4xl">{t('services.process.heading')}</h2>
+  <section class="reveal border-t border-glass-border py-16" aria-labelledby="home-process">
+    <div class="text-veil">
+      <p class="hud-tag">// {t('home.process.tag')}</p>
+      <h2 id="home-process" class="mt-3 text-3xl font-semibold md:text-4xl">{t('services.process.heading')}</h2>
+    </div>
     <ol class="mt-8 grid gap-4 md:grid-cols-4">
       {steps.map((step, index) => (
         <li class="glass hud-card p-5">
@@ -54,11 +61,13 @@ const tech = ['Python', 'Django', 'FastAPI', 'PostgreSQL', 'Celery', 'Redis', 'D
   </section>
 
   {projects.length > 0 && (
-    <section class="border-t border-glass-border py-16" aria-labelledby="home-projects">
-      <p class="hud-tag">// {t('nav.projects')}</p>
-      <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
-        <h2 id="home-projects" class="text-3xl font-semibold md:text-4xl">{t('home.projects.title')}</h2>
-        <a href={localizedPath(lang, 'projects/')} class="font-mono text-sm text-cyan underline-offset-4 hover:underline">{t('home.cta.projects')}</a>
+    <section class="reveal border-t border-glass-border py-16" aria-labelledby="home-projects">
+      <div class="text-veil">
+        <p class="hud-tag">// {t('nav.projects')}</p>
+        <div class="mt-3 flex flex-wrap items-end justify-between gap-4">
+          <h2 id="home-projects" class="text-3xl font-semibold md:text-4xl">{t('home.projects.title')}</h2>
+          <a href={localizedPath(lang, 'projects/')} class="font-mono text-sm text-cyan underline-offset-4 hover:underline">{t('home.cta.projects')}</a>
+        </div>
       </div>
       <ul class="mt-8 grid gap-4 md:grid-cols-3">
         {projects.map((project) => (
@@ -77,11 +86,13 @@ const tech = ['Python', 'Django', 'FastAPI', 'PostgreSQL', 'Celery', 'Redis', 'D
   )}
 
   {posts.length > 0 && (
-    <section class="border-t border-glass-border py-16" aria-labelledby="home-blog">
-      <p class="hud-tag">// {t('nav.blog')}</p>
-      <h2 id="home-blog" class="mt-3 text-3xl font-semibold md:text-4xl">
-        <a href={localizedPath(lang, 'blog/')} class="hover:underline">{t('blog.heading')}</a>
-      </h2>
+    <section class="reveal border-t border-glass-border py-16" aria-labelledby="home-blog">
+      <div class="text-veil">
+        <p class="hud-tag">// {t('nav.blog')}</p>
+        <h2 id="home-blog" class="mt-3 text-3xl font-semibold md:text-4xl">
+          <a href={localizedPath(lang, 'blog/')} class="hover:underline">{t('blog.heading')}</a>
+        </h2>
+      </div>
       <ul class="mt-8 grid gap-4 md:grid-cols-3">
         {posts.map((post) => (
           <li class="glass hud-card p-6">

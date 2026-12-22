@@ -7,6 +7,7 @@ import TableOfContents from '../components/blog/TableOfContents.astro';
 import ShareLinks from '../components/blog/ShareLinks.astro';
 import CallToAction from '../components/ui/CallToAction.astro';
 import Tag from '../components/ui/Tag.astro';
+import PageBackdrop from '../components/ui/PageBackdrop.astro';
 import { useTranslations, localizedPath, localizedUrl, type Lang } from '../i18n/utils';
 import { formatDate, isoDate } from '../utils/dates';
 import { ogImageFor, blogPostingNode } from '../utils/seo';
@@ -52,10 +53,13 @@ const schema = [blogPostingNode({ lang, path: props.path, title, description: pr
   schema={schema}
   breadcrumbs={[{ name: t('nav.blog'), path: props.backPath }, { name: title, path: props.path }]}
 >
-  <div class="article-page mx-auto max-w-5xl px-6 pt-12">
-    <a href={localizedPath(lang, props.backPath)} class="font-mono text-sm text-muted transition hover:text-ink">← {props.backLabel}</a>
+  <PageBackdrop name="blog" />
+  <div class="article-page mx-auto max-w-5xl px-6 pt-12 pb-10">
+    <a href={localizedPath(lang, props.backPath)} class="text-veil inline-block font-mono text-sm text-muted transition hover:text-ink">← {props.backLabel}</a>
 
-    <header class="mx-auto mt-8 max-w-[68ch]">
+    <!-- Panneau de lecture semi-opaque : le texte de l'article reste lisible quelle que soit l'image de fond. -->
+    <div class="reading-panel mx-auto mt-6 max-w-[calc(68ch+6rem)]">
+    <header class="mx-auto max-w-[68ch]">
       {draft && <p class="mb-3 font-mono text-xs text-amber-200/80">{t('draft.badge')}</p>}
       <h1 class="text-4xl font-semibold text-balance md:text-5xl">{title}</h1>
       <p class="mt-4 font-mono text-sm text-muted">
@@ -85,6 +89,7 @@ const schema = [blogPostingNode({ lang, path: props.path, title, description: pr
     <div class="mx-auto max-w-[68ch]">
       <ShareLinks lang={lang} title={title} url={localizedUrl(lang, props.path)} />
       <CallToAction lang={lang} />
+    </div>
     </div>
   </div>
 </BaseLayout>
