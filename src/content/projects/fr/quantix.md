@@ -1,8 +1,8 @@
 ---
-title: "Quantix : logiciel de stock et de caisse"
-description: "Quantix, logiciel de stock et de caisse pour commerces, développé avec Django et PostgreSQL : stock en temps réel, marges, factures A4 ou ticket 80 mm, rôles."
+title: "Quantix : logiciel de stock et caisse hors ligne"
+description: "Quantix, logiciel de gestion de stock et de caisse hors ligne pour commerces : stock en temps réel, codes-barres, marges, factures A4 ou ticket, inventaire."
 date: 2026-12-15
-tags: []
+tags: ["gestion de stock", "logiciel de caisse", "caisse hors ligne", "logiciel de gestion commerce", "Django"]
 language: fr
 translationKey: quantix
 status: in-service
@@ -18,11 +18,24 @@ draft: false
 
 ## Le problème
 
-Les commerces doivent connaître leur stock à tout moment, et vendre et facturer sans outils séparés.
+Un commerçant doit connaître son stock à tout moment, vendre et facturer sans jongler entre un cahier, un tableur et un logiciel de caisse. Et quand internet coupe, la vente ne doit pas s'arrêter.
 
-## Ce que Wesley a construit
+## Ce que j'ai construit
 
-Wesley a construit le back end et l’application avec Django et PostgreSQL : stock en temps réel, alertes, historique des mouvements, marges, caisse, factures A4 ou ticket 80 mm (générées avec WeasyPrint) et rôles d’utilisateurs. Elle est conçue pour tenir aux coupures d'internet.
+J'ai construit le back end et l'application avec Django et PostgreSQL. Quantix réunit le stock et la caisse dans un seul outil :
+
+- **Stock en temps réel** : chaque vente met le stock à jour, avec des alertes et l'historique de chaque mouvement.
+- **Caisse hors ligne** : l'encaissement continue sans internet et se synchronise au retour de la connexion.
+- **Codes-barres** pris en charge, pour vendre et inventorier plus vite.
+- **Marges** calculées sur les produits vendus.
+- **Factures A4 ou tickets 80 mm**, générés avec WeasyPrint.
+- **Rôles d'utilisateurs** : chacun voit et fait ce qui correspond à sa fonction.
+- **Inventaire physique et suivi des pertes**, pour repérer les écarts.
+- **Rapports** exportables en Excel ou en PDF.
+
+## Pour qui
+
+Boutiques, petits commerces de détail et négoce qui veulent remplacer le cahier et les tableurs par un outil unique de gestion de stock et de caisse.
 
 ## Stack
 
@@ -30,9 +43,8 @@ Django, PostgreSQL, Tailwind, WeasyPrint.
 
 ## Statut
 
-En service.
+En service depuis janvier 2026 chez un commerçant.
 
 ## Lien
 
-Pas de démo publique pour l’instant.
-
+Pas de démo publique pour l'instant.
