@@ -106,7 +106,7 @@ html[data-motion="reduced"] .marquee-track > ul { flex-wrap: wrap; }
 
 /* Fond d'une page (PageBackdrop.astro : accueil et blog ; images src/assets/backgrounds/<page>/hero.webp).
    Fixe, derrière tout. La couleur vient de l'image ; le voile est léger (0.4, même valeur que VEIL dans
-   scripts/make-home-background.mjs, qui contrôle le contraste). Là où le texte est posé directement sur le fond,
+   scripts/prepare-background.mjs, qui contrôle le contraste). Là où le texte est posé directement sur le fond,
    un voile local (.text-veil) ou un panneau de lecture (.reading-panel) garantit le contraste WCAG AA
    quelle que soit l'image. Les effets de défilement ne s'activent que sur les navigateurs qui les gèrent,
    sans JavaScript ; ailleurs, ou avec la réduction des animations, tout reste immobile et visible. */
