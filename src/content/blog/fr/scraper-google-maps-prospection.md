@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["web-scraping", "google-maps", "prospection", "rgpd", "bénin"]
 language: fr
 translationKey: google-maps-prospecting
+category: web-scraping
 image: ../../../assets/images/blog/google-maps-prospecting/cover.png
 imageAlt: "Schéma en quatre étapes : OpenStreetMap, API Overpass, fichier CSV avec l'adresse de la source, liste d'opposition"
 draft: false

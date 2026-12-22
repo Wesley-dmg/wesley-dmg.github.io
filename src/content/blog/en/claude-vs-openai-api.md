@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["claude-api", "openai-api", "llm", "comparison", "pricing"]
 language: en
 translationKey: claude-vs-openai-api
+category: ia-automatisation
 image: ../../../assets/images/blog/claude-vs-openai-api/cover.png
 imageAlt: "Decision method in four steps: 30 real cases, two models per vendor, blind scoring, cost per successful task"
 draft: false

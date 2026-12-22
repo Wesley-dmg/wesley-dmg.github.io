@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["prix", "assistant-ia", "logiciel-sur-mesure", "devis", "cout-ia"]
 language: fr
 translationKey: prix-assistant-ia-logiciel-sur-mesure
+category: ia-automatisation
 image: ../../../assets/images/blog/prix-assistant-ia-logiciel-sur-mesure/cover.webp
 imageAlt: "Illustration abstraite : quatre barres de hauteurs croissantes, la troisième en ambre, sur une ligne de base"
 draft: false

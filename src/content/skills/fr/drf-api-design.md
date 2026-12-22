@@ -5,7 +5,8 @@ date: 2026-12-19
 tags: ["django", "drf", "api"]
 language: fr
 translationKey: drf-api-design
-category: skill
+category: api-backend
+kind: skill
 license: "CC BY 4.0 (texte), MIT (code)"
 draft: false
 ---

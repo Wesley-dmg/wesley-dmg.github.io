@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["claude-api", "openai-api", "llm", "comparatif", "tarifs"]
 language: fr
 translationKey: claude-vs-openai-api
+category: ia-automatisation
 image: ../../../assets/images/blog/claude-vs-openai-api/cover.png
 imageAlt: "Méthode de choix en quatre étapes : 30 cas réels, deux modèles par fournisseur, notation à l'aveugle, coût par tâche réussie"
 draft: false

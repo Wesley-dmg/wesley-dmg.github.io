@@ -5,7 +5,8 @@ date: 2026-12-19
 tags: ["django", "security", "review"]
 language: en
 translationKey: django-security-review
-category: skill
+category: deploiement-securite
+kind: skill
 license: "CC BY 4.0 (text), MIT (code)"
 draft: false
 ---

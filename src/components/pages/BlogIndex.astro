@@ -1,7 +1,9 @@
 ---
 import ListPage from './ListPage.astro';
 import ArticleCard from '../blog/ArticleCard.astro';
+import CategoryChips from '../ui/CategoryChips.astro';
 import { getPublished } from '../../utils/content';
+import { countByCategory } from '../../utils/categories';
 import type { Lang } from '../../i18n/utils';
 
 interface Props { lang: Lang }
@@ -10,5 +12,6 @@ const entries = await getPublished('blog', lang);
 ---
 
 <ListPage lang={lang} section="blog" count={entries.length}>
+  <CategoryChips slot="filters" lang={lang} section="blog" counts={countByCategory(entries)} />
   {entries.map((entry) => <ArticleCard entry={entry} lang={lang} />)}
 </ListPage>

@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["excel", "power-query", "google-sheets", "python", "data-extraction"]
 language: en
 translationKey: website-data-to-excel
+category: web-scraping
 image: ../../../assets/images/blog/website-data-to-excel/cover.png
 imageAlt: "Four methods leading to an Excel file: copy-paste, Power Query, Google Sheets and Python with pandas"
 draft: false

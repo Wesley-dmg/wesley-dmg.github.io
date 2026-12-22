@@ -5,7 +5,8 @@ date: 2026-12-19
 tags: ["python", "django", "secrets", "security"]
 language: en
 translationKey: python-secrets-management
-category: skill
+category: deploiement-securite
+kind: skill
 license: "CC BY 4.0 (text), MIT (code)"
 draft: false
 ---

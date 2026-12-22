@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBackdrop from '../ui/PageBackdrop.astro';
+import CategoryChips from '../ui/CategoryChips.astro';
+import ArticleCard from '../blog/ArticleCard.astro';
+import SkillGroups from '../skills/SkillGroups.astro';
+import LicenseNotice from '../skills/LicenseNotice.astro';
+import { useTranslations, localizedPath, type Lang, type TranslationKey } from '../../i18n/utils';
+import { getPublished } from '../../utils/content';
+import { categoryPath, countByCategory, type Category, type CategorySection } from '../../utils/categories';
+import { categoryAlternates } from '../../utils/category-pages';
+
+interface Props {
+  lang: Lang;
+  section: CategorySection;
+  category: Category;
+}
+
+const { lang, section, category } = Astro.props;
+const t = useTranslations(lang);
+const fill = (template: string, values: Record<string, string>) =>
+  template.replace(/\{(\w+)\}/g, (_, name: string) => values[name] ?? '');
+const label = t(`category.${category}.label` as TranslationKey);
+const blurb = t(`category.${category}.description` as TranslationKey);
+const values = { label, topic: label, description: blurb };
+
+const all = await getPublished(section, lang);
+const entries = all.filter((entry) => entry.data.category === category);
+const path = categoryPath(section, lang, category);
+const alternates = await categoryAlternates(section, category);
+const sectionKey = (suffix: string) => `category.${section}.${suffix}` as TranslationKey;
+---
+
+<BaseLayout
+  title={fill(t(sectionKey('title')), values)}
+  description={fill(t(sectionKey('description')), values)}
+  lang={lang}
+  path={path}
+  alternates={alternates}
+  breadcrumbs={[{ name: t(`nav.${section}`), path: `${section}/` }, { name: label, path }]}
+>
+  {section === 'blog' && <PageBackdrop name="blog" />}
+  <section class="mx-auto max-w-5xl px-6 pt-16" aria-labelledby="list-title">
+    <div class:list={[section === 'blog' && 'text-veil max-w-2xl']}>
+      <a href={localizedPath(lang, `${section}/`)} class="font-mono text-sm text-muted transition hover:text-ink">← {t(sectionKey('back'))}</a>
+      <h1 id="list-title" class="mt-6 text-4xl font-semibold md:text-5xl">{fill(t(sectionKey('heading')), values)}</h1>
+      <p class="mt-4 max-w-2xl text-lg text-muted">{blurb}</p>
+    </div>
+
+    <CategoryChips lang={lang} section={section} counts={countByCategory(all)} current={category} />
+
+    {section === 'blog' ? (
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        {entries.map((entry) => <ArticleCard entry={entry as never} lang={lang} />)}
+      </div>
+    ) : (
+      <>
+        <SkillGroups entries={entries as never} lang={lang} />
+        <LicenseNotice lang={lang} />
+      </>
+    )}
+  </section>
+</BaseLayout>

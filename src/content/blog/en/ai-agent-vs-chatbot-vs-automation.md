@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["ai-agents", "chatbot", "automation", "whatsapp", "small-business"]
 language: en
 translationKey: ai-agent-vs-chatbot-vs-automation
+category: ia-automatisation
 image: ../../../assets/images/blog/agent-chatbot-automation/cover.png
 imageAlt: "Diagram of four levels of autonomy: fixed-step automation, automation with one LLM step, chatbot, AI agent"
 draft: false

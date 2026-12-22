@@ -5,7 +5,8 @@ date: 2026-12-19
 tags: ["django", "orm", "performance"]
 language: fr
 translationKey: django-orm-n-plus-one
-category: skill
+category: python-django
+kind: skill
 license: "CC BY 4.0 (texte), MIT (code)"
 draft: false
 ---

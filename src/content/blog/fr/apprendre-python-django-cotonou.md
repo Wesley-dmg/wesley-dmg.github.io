@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["python", "django", "apprendre-à-coder", "cotonou", "bénin"]
 language: fr
 translationKey: learn-python-django-benin
+category: python-django
 image: ../../../assets/images/blog/learn-python-django/cover.png
 imageAlt: "Parcours en cinq étapes sur 12 semaines : Python, Git, web, Django, mise en ligne"
 draft: false

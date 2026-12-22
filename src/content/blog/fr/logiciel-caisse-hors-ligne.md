@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["logiciel-de-caisse", "hors-ligne", "gestion-de-stock", "django", "benin"]
 language: fr
 translationKey: logiciel-caisse-hors-ligne
+category: python-django
 image: ../../../assets/images/blog/logiciel-caisse-hors-ligne/cover.webp
 imageAlt: "Illustration abstraite : des lignes de ventes empilées, un clavier de caisse ambré et une ligne pointillée ondulée qui évoque la connexion qui coupe"
 draft: false

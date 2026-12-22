@@ -11,11 +11,11 @@ interface Props {
 
 const { entry, lang } = Astro.props;
 const t = useTranslations(lang);
-const { title, description, category, tags } = entry.data;
+const { title, description, kind, tags } = entry.data;
 ---
 
 <article class="glass relative p-6 transition hover:bg-white/10">
-  <p class="font-mono text-xs text-muted">{t(`skills.category.${category}` as TranslationKey)}</p>
+  <p class="font-mono text-xs text-muted">{t(`skills.kind.${kind}` as TranslationKey)}</p>
   <h3 class="mt-2 text-2xl font-semibold">
     <a href={localizedPath(lang, `skills/${entrySlug(entry.id)}/`)} class="after:absolute after:inset-0">{title}</a>
   </h3>

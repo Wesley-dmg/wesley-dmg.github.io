@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["django", "integration-ia", "llm", "api-claude", "python"]
 language: fr
 translationKey: add-ai-to-existing-django-app
+category: ia-automatisation
 image: ../../../assets/images/blog/add-ai-to-existing-django-app/cover.webp
 imageAlt: "Illustration abstraite : quatre couches empilées dont la deuxième, ambrée, est la couche IA ajoutée, et une flèche vers un cercle pointillé"
 draft: false

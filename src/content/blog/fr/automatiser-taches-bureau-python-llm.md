@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["automatisation", "python", "llm", "claude-api", "pme"]
 language: fr
 translationKey: office-tasks-python-llm
+category: ia-automatisation
 image: ../../../assets/images/blog/office-tasks-python-llm/cover.png
 imageAlt: "Schéma : un document est lu par le modèle, vérifié par Python, puis validé par une personne"
 draft: false

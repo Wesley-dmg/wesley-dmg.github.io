@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["mcp", "python", "claude-code", "ai-agents", "sqlite"]
 language: en
 translationKey: mcp-server-python
+category: ia-automatisation
 image: ../../../assets/images/blog/mcp-server-python/cover.png
 imageAlt: "Diagram: Claude as MCP client talks over the MCP protocol to a Python server, which reads a SQLite database in read-only mode"
 draft: false

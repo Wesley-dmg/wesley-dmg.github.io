@@ -5,7 +5,8 @@ date: 2026-12-19
 tags: ["django", "deployment", "devops"]
 language: en
 translationKey: django-production-deploy
-category: skill
+category: deploiement-securite
+kind: skill
 license: "CC BY 4.0 (text), MIT (code)"
 draft: false
 ---

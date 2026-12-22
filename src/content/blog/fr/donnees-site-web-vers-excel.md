@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["excel", "power-query", "google-sheets", "python", "extraction-de-données"]
 language: fr
 translationKey: website-data-to-excel
+category: web-scraping
 image: ../../../assets/images/blog/website-data-to-excel/cover.png
 imageAlt: "Quatre méthodes pour obtenir un fichier Excel : copier-coller, Power Query, Google Sheets et Python avec pandas"
 draft: false

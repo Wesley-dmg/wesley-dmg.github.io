@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["whatsapp-business", "ai-assistant", "human-in-the-loop", "small-business", "chatbot"]
 language: en
 translationKey: assistant-ia-whatsapp-pme
+category: ia-automatisation
 image: ../../../assets/images/blog/assistant-ia-whatsapp-pme/cover.webp
 imageAlt: "Abstract illustration: a customer message bubble, an amber-outlined reply prepared by the assistant with an approval tick, and a further bubble"
 draft: false

@@ -5,7 +5,8 @@ date: 2026-12-19
 tags: ["django", "llm", "claude-api"]
 language: en
 translationKey: django-llm-integration
-category: skill
+category: ia-automatisation
+kind: skill
 license: "CC BY 4.0 (text), MIT (code)"
 draft: false
 ---

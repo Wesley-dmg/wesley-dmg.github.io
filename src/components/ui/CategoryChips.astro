@@ -1,0 +1,43 @@
+---
+import { useTranslations, localizedPath, type Lang, type TranslationKey } from '../../i18n/utils';
+import { categoryPath, type Category, type CategorySection } from '../../utils/categories';
+
+interface Props {
+  lang: Lang;
+  section: CategorySection;
+  /** Catégories non vides avec leur nombre d'éléments. */
+  counts: { category: Category; count: number }[];
+  /** Catégorie affichée (absente = « Tout »). */
+  current?: Category;
+}
+
+const { lang, section, counts, current } = Astro.props;
+const t = useTranslations(lang);
+const total = counts.reduce((sum, item) => sum + item.count, 0);
+const chip = 'inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-sm transition hover:bg-white/10 hover:text-ink';
+const idle = 'border-glass-border text-muted';
+const active = 'border-cyan bg-white/10 text-ink';
+const items = [
+  { href: localizedPath(lang, `${section}/`), label: t('category.all'), count: total, on: current === undefined },
+  ...counts.map(({ category, count }) => ({
+    href: localizedPath(lang, categoryPath(section, lang, category)),
+    label: t(`category.${category}.label` as TranslationKey),
+    count,
+    on: current === category,
+  })),
+];
+---
+
+{/* Simples liens vers des pages statiques : le filtre fonctionne sans JavaScript. */}
+<nav aria-label={t('category.filter')} class="mt-8">
+  <ul class="flex flex-wrap gap-2" role="list">
+    {items.map((item) => (
+      <li>
+        <a href={item.href} class:list={[chip, item.on ? active : idle]} aria-current={item.on ? 'page' : undefined}>
+          {item.label}
+          <span class="font-mono text-xs opacity-70">{item.count}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

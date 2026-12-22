@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["agent-ia", "chatbot", "automatisation", "whatsapp", "pme"]
 language: fr
 translationKey: ai-agent-vs-chatbot-vs-automation
+category: ia-automatisation
 image: ../../../assets/images/blog/agent-chatbot-automation/cover.png
 imageAlt: "Schéma en quatre niveaux d'autonomie : automatisation à étapes fixes, automatisation avec une étape LLM, chatbot, agent IA"
 draft: false

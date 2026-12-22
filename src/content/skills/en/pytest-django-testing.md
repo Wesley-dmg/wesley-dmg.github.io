@@ -5,7 +5,8 @@ date: 2026-12-19
 tags: ["pytest", "django", "testing"]
 language: en
 translationKey: pytest-django-testing
-category: skill
+category: python-django
+kind: skill
 license: "CC BY 4.0 (text), MIT (code)"
 draft: false
 ---

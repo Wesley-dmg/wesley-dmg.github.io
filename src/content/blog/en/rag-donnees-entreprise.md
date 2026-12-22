@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["rag", "enterprise-ai", "django", "pgvector", "embeddings"]
 language: en
 translationKey: rag-donnees-entreprise
+category: ia-automatisation
 image: ../../../assets/images/blog/rag-donnees-entreprise/cover.webp
 imageAlt: "Abstract illustration: a network of linked dots where one larger amber dot stands for the retrieved passage"
 draft: false

@@ -5,7 +5,8 @@ date: 2026-12-19
 tags: ["django", "security", "ebook"]
 language: en
 translationKey: ebook-django-security-checklist
-category: ebook
+category: deploiement-securite
+kind: ebook
 license: "CC BY 4.0"
 downloadUrl: "/downloads/ebooks/django-production-security-checklist-en.md"
 draft: false

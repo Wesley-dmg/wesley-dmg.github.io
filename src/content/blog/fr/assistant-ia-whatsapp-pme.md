@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["whatsapp-business", "assistant-ia", "validation-humaine", "pme", "chatbot"]
 language: fr
 translationKey: assistant-ia-whatsapp-pme
+category: ia-automatisation
 image: ../../../assets/images/blog/assistant-ia-whatsapp-pme/cover.webp
 imageAlt: "Illustration abstraite : une bulle de message client, une réponse préparée par l'assistant entourée d'ambre avec une coche de validation, puis une autre bulle"
 draft: false

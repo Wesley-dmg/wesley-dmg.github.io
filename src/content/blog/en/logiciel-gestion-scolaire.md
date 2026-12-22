@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["school-management", "private-school", "custom-software", "benin", "multi-school"]
 language: en
 translationKey: logiciel-gestion-scolaire
+category: python-django
 image: ../../../assets/images/blog/logiciel-gestion-scolaire/cover.webp
 imageAlt: "Abstract illustration: three school blocks linked to one large shared base holding three amber data cylinders"
 draft: false

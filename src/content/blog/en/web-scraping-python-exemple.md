@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["web-scraping", "python", "beautifulsoup", "requests", "csv"]
 language: en
 translationKey: web-scraping-python-exemple
+category: web-scraping
 image: ../../../assets/images/blog/web-scraping-python-exemple/cover.webp
 imageAlt: "Abstract illustration: a table of collected data rows with an amber-outlined header"
 draft: false

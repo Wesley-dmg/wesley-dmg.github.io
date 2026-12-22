@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["web-scraping", "gdpr", "digital-code", "apdp", "personal-data"]
 language: en
 translationKey: web-scraping-legal
+category: web-scraping
 image: ../../../assets/images/blog/web-scraping-legal/cover.webp
 imageAlt: "Abstract illustration: a data table whose header row is outlined in amber"
 draft: false

@@ -1,17 +1,19 @@
 // llms.txt (llmstxt.org) généré au build : uniquement les pages prêtes et les contenus publiés.
 // Les textes viennent du dictionnaire i18n et du contenu de Wesley ; rien n'est écrit ici à la main.
 import type { APIRoute } from 'astro';
-import { languages, localizedUrl, useTranslations, type Lang } from '../i18n/utils';
+import { languages, localizedUrl, useTranslations, type Lang, type TranslationKey } from '../i18n/utils';
 import { pageLinks } from '../i18n/nav';
 import { getPublished, entrySlug, type CollectionName } from '../utils/content';
+import { categoryPath, countByCategory, type Category } from '../utils/categories';
 import { SITE_NAME, profiles } from '../utils/site';
 
 export const prerender = true;
 
 const sectionNames: Record<Lang, Record<'pages' | CollectionName, string>> = {
-  en: { pages: 'Pages', projects: 'Projects', blog: 'Blog', skills: 'Skills' },
-  fr: { pages: 'Pages', projects: 'Projets', blog: 'Blog', skills: 'Skills' },
+  en: { pages: 'Pages', projects: 'Projects', blog: 'Blog', skills: 'Training and tips' },
+  fr: { pages: 'Pages', projects: 'Projets', blog: 'Blog', skills: 'Formation et astuces' },
 };
+const categoryHeading: Record<Lang, string> = { en: 'categories', fr: 'catégories' };
 const languageNames: Record<Lang, string> = { en: 'English', fr: 'Français' };
 const collections: CollectionName[] = ['projects', 'blog', 'skills'];
 
@@ -36,6 +38,16 @@ async function sectionsFor(lang: Lang): Promise<string[]> {
       link(entry.data.title, localizedUrl(lang, `${name}/${entrySlug(entry.id)}/`), entry.data.description),
     );
     blocks.push(`## ${languageNames[lang]} — ${names[name]}\n\n${lines.join('\n')}`);
+    if (name === 'blog' || name === 'skills') {
+      const cats = countByCategory(entries as { data: { category: Category } }[]).map(({ category }) =>
+        link(
+          t(`category.${category}.label` as TranslationKey),
+          localizedUrl(lang, categoryPath(name, lang, category)),
+          t(`category.${category}.description` as TranslationKey),
+        ),
+      );
+      blocks.push(`## ${languageNames[lang]} — ${names[name]} (${categoryHeading[lang]})\n\n${cats.join('\n')}`);
+    }
   }
   return blocks;
 }

@@ -5,7 +5,8 @@ date: 2026-12-19
 tags: ["django", "migrations", "postgresql"]
 language: fr
 translationKey: django-safe-migrations
-category: skill
+category: python-django
+kind: skill
 license: "CC BY 4.0 (texte), MIT (code)"
 draft: false
 ---

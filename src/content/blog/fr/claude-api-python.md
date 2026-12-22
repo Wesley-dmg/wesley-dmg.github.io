@@ -6,6 +6,7 @@ updated: 2026-12-19
 tags: ["api-claude", "python", "anthropic", "llm", "prix-api"]
 language: fr
 translationKey: claude-api-python
+category: ia-automatisation
 image: ../../../assets/images/blog/claude-api-python/cover.webp
 imageAlt: "Illustration plate : un ordinateur de bureau relié par un câble à un nuage qui contient un cadenas et une clé"
 draft: false
