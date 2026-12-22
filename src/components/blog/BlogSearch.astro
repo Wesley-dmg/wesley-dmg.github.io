@@ -1,0 +1,64 @@
+---
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  /** Nombre d'articles affichés avant le bouton « Voir plus ». */
+  pageSize: number;
+}
+
+const { lang, pageSize } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<!-- Sans JavaScript : tous les articles sont visibles et la recherche est cachée (amélioration progressive). -->
+<div class="blog-tools mt-6 hidden" data-page-size={pageSize}>
+  <label for="blog-search" class="sr-only">{t('blog.search.label')}</label>
+  <input
+    id="blog-search"
+    type="search"
+    autocomplete="off"
+    placeholder={t('blog.search.placeholder')}
+    class="glass w-full max-w-md rounded-full px-5 py-3 text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2"
+  />
+  <p class="mt-3 hidden text-muted" data-none role="status">{t('blog.search.none')}</p>
+</div>
+
+<script>
+  const tools = document.querySelector<HTMLElement>('.blog-tools');
+  const moreWrap = document.querySelector<HTMLElement>('.blog-more');
+  const input = document.querySelector<HTMLInputElement>('#blog-search');
+  const none = document.querySelector<HTMLElement>('[data-none]');
+  const moreButton = document.querySelector<HTMLButtonElement>('[data-more]');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.blog-card'));
+
+  if (tools && moreWrap && input && none && moreButton && cards.length > 0) {
+    const pageSize = Number(tools.dataset.pageSize) || 12;
+    let expanded = false;
+    const normalize = (text: string) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+
+    const update = () => {
+      const query = normalize(input.value.trim());
+      let shown = 0;
+      let matches = 0;
+      cards.forEach((card) => {
+        const match = query === '' || normalize(card.dataset.search ?? '').includes(query);
+        if (match) matches += 1;
+        // Avec une recherche, tous les résultats sont visibles ; sans recherche, la liste est limitée.
+        const visible = match && (query !== '' || expanded || shown < pageSize);
+        card.hidden = !visible;
+        if (visible) shown += 1;
+      });
+      none.classList.toggle('hidden', matches > 0);
+      moreWrap.classList.toggle('hidden', query !== '' || expanded || cards.length <= pageSize);
+    };
+
+    tools.classList.remove('hidden');
+    input.addEventListener('input', update);
+    moreButton.addEventListener('click', () => {
+      expanded = true;
+      update();
+    });
+    update();
+  }
+</script>

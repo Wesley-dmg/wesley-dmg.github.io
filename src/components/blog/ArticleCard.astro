@@ -9,14 +9,19 @@ import Tag from '../ui/Tag.astro';
 interface Props {
   entry: CollectionEntry<'blog'>;
   lang: Lang;
+  /** Article mis en vedette : carte sur toute la largeur, avec un repère « À la une ». */
+  featured?: boolean;
 }
 
-const { entry, lang } = Astro.props;
+const { entry, lang, featured = false } = Astro.props;
 const t = useTranslations(lang);
 const { title, description, date, tags, draft, image, imageAlt } = entry.data;
+// Texte de recherche (titre, description, étiquettes) lu par BlogSearch.
+const searchText = [title, description, ...tags].join(' ');
 ---
 
-<article class="glass hud-card relative p-6">
+<article class:list={['blog-card glass hud-card relative p-6', featured && 'md:col-span-2']} data-search={searchText}>
+  {featured && <p class="mb-2 font-mono text-xs text-cyan">{t('blog.featured')}</p>}
   {image && (
     <img src={image.src} width={image.width} height={image.height} alt={imageAlt ?? ''} loading="lazy" class="mb-4 h-auto w-full rounded-lg" />
   )}

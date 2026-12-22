@@ -1,17 +1,36 @@
 ---
 import ListPage from './ListPage.astro';
 import ArticleCard from '../blog/ArticleCard.astro';
+import BlogSearch from '../blog/BlogSearch.astro';
 import CategoryChips from '../ui/CategoryChips.astro';
 import { getPublished } from '../../utils/content';
 import { countByCategory } from '../../utils/categories';
-import type { Lang } from '../../i18n/utils';
+import { useTranslations, type Lang } from '../../i18n/utils';
 
 interface Props { lang: Lang }
+
+// Article mis en vedette (pilier de la vague 1) et nombre d'articles visibles avant « Voir plus ».
+const FEATURED_KEY = 'add-ai-to-existing-django-app';
+const PAGE_SIZE = 12;
+
 const { lang } = Astro.props;
+const t = useTranslations(lang);
 const entries = await getPublished('blog', lang);
+const featured = entries.find((entry) => entry.data.translationKey === FEATURED_KEY);
+const rest = entries.filter((entry) => entry !== featured);
 ---
 
 <ListPage lang={lang} section="blog" count={entries.length}>
-  <CategoryChips slot="filters" lang={lang} section="blog" counts={countByCategory(entries)} />
-  {entries.map((entry) => <ArticleCard entry={entry} lang={lang} />)}
+  <Fragment slot="filters">
+    <CategoryChips lang={lang} section="blog" counts={countByCategory(entries)} />
+    <BlogSearch lang={lang} pageSize={PAGE_SIZE} />
+  </Fragment>
+  {featured && <ArticleCard entry={featured} lang={lang} featured />}
+  {rest.map((entry) => <ArticleCard entry={entry} lang={lang} />)}
+  <!-- Bouton lu par BlogSearch : caché sans JavaScript, où tous les articles restent visibles. -->
+  <div slot="after" class="blog-more mt-8 hidden">
+    <button type="button" class="glass rounded-full px-6 py-3 font-mono text-sm text-cyan hover:underline" data-more>
+      {t('blog.more')}
+    </button>
+  </div>
 </ListPage>

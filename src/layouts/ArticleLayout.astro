@@ -98,6 +98,7 @@ const schema = [blogPostingNode({ lang, path: props.path, title, description: pr
 
     <div class="mx-auto max-w-[68ch]">
       <ShareLinks lang={lang} title={title} url={localizedUrl(lang, props.path)} />
+      <slot name="after" />
       <CallToAction lang={lang} />
     </div>
     </div>

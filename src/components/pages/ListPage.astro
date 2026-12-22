@@ -30,5 +30,6 @@ const key = (suffix: string) => `${section}.${suffix}` as TranslationKey;
     ) : (
       <p class="glass mt-10 p-8 text-muted">{t(key('empty'))}</p>
     )}
+    <slot name="after" />
   </section>
 </BaseLayout>

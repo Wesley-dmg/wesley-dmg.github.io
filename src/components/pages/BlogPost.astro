@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import ArticleEnd from '../blog/ArticleEnd.astro';
 import { useTranslations, localizedPath, type Lang, type TranslationKey } from '../../i18n/utils';
 import { entrySlug, getAlternates } from '../../utils/content';
 import { categoryPath } from '../../utils/categories';
@@ -40,4 +41,5 @@ const { title, description, date, updated, tags, image, imageAlt, draft } = entr
   backLabel={t('blog.back')}
 >
   <Content />
+  <ArticleEnd slot="after" entry={entry} lang={lang} />
 </ArticleLayout>

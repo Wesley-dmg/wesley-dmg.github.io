@@ -1,0 +1,62 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import GlassCard from '../ui/GlassCard.astro';
+import ServiceOrder from '../ui/ServiceOrder.astro';
+import { useTranslations, localizedPath, type Lang } from '../../i18n/utils';
+import { getPublished, getServices, entrySlug } from '../../utils/content';
+
+interface Props {
+  entry: CollectionEntry<'blog'>;
+  lang: Lang;
+}
+
+const RELATED_COUNT = 3;
+const SAME_CATEGORY_WEIGHT = 2;
+
+const { entry, lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Le service qui liste cet article dans son champ `blog` (premier dans l'ordre des services).
+const services = await getServices(lang);
+const service = services.find((item) => item.data.blog.includes(entry.data.translationKey));
+
+// Articles liés : même catégorie (poids 2) + étiquettes communes ; à égalité, le plus récent d'abord.
+const score = (other: CollectionEntry<'blog'>): number =>
+  (other.data.category === entry.data.category ? SAME_CATEGORY_WEIGHT : 0) +
+  other.data.tags.filter((tag) => entry.data.tags.includes(tag)).length;
+const related = (await getPublished('blog', lang))
+  .filter((other) => other.id !== entry.id)
+  .map((other) => ({ other, points: score(other) }))
+  .sort((a, b) => b.points - a.points || b.other.data.date.getTime() - a.other.data.date.getTime())
+  .slice(0, RELATED_COUNT)
+  .map((item) => item.other);
+---
+
+{service && (
+  <section class="mt-12" aria-labelledby="article-service">
+    <GlassCard>
+      <h2 id="article-service" class="text-2xl font-semibold">{t('blog.service.heading')}</h2>
+      <p class="mt-3 text-muted">
+        {t('blog.service.text')}
+        <a href={localizedPath(lang, `services/${entrySlug(service.id)}/`)} class="text-cyan underline-offset-4 hover:underline">{service.data.heading}</a>
+      </p>
+      <div class="mt-5"><ServiceOrder lang={lang} service={service.data.title} /></div>
+    </GlassCard>
+  </section>
+)}
+
+{related.length > 0 && (
+  <section class="mt-12" aria-labelledby="article-related">
+    <h2 id="article-related" class="text-2xl font-semibold">{t('blog.related.heading')}</h2>
+    <ul class="mt-4 space-y-3" role="list">
+      {related.map((other) => (
+        <li class="glass hud-card relative p-5">
+          <h3 class="text-lg font-semibold">
+            <a href={localizedPath(lang, `blog/${entrySlug(other.id)}/`)} class="after:absolute after:inset-0">{other.data.title}</a>
+          </h3>
+          <p class="mt-2 text-sm text-muted">{other.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
