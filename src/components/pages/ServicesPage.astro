@@ -2,8 +2,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GlassCard from '../ui/GlassCard.astro';
 import CallToAction from '../ui/CallToAction.astro';
+import Button from '../ui/Button.astro';
 import { useTranslations, localizedPath, type Lang, type TranslationKey } from '../../i18n/utils';
 import { getServices, entrySlug } from '../../utils/content';
+import { contact } from '../../utils/site';
+import { whatsappUrl } from '../../scripts/whatsapp';
+import { faqNode } from '../../utils/seo';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -20,28 +24,82 @@ const offers = [1, 2, 3].map((n) => ({
 const steps = [1, 2, 3, 4].map((n) => t(`services.process.step${n}` as TranslationKey));
 const services = await getServices(lang);
 const priceQuote = t('services.price.quote');
+
+// Les 10 services en 3 familles (par translationKey) ; un service absent d'une famille est ignoré.
+const familyKeys = [
+  ['service-business-website', 'service-online-store', 'service-business-management-software', 'service-web-application'],
+  ['service-backend-rest-api', 'service-ai-integration', 'service-ai-chatbots'],
+  ['service-process-automation', 'service-web-scraping', 'service-maintenance-deployment'],
+];
+const families = familyKeys.map((keys, index) => ({
+  id: `services-family-${index + 1}`,
+  title: t(`services.family${index + 1}.title` as TranslationKey),
+  intro: t(`services.family${index + 1}.intro` as TranslationKey),
+  items: keys.flatMap((key) => services.filter((service) => service.data.translationKey === key)),
+}));
+
+// « Vous voulez… » : une ligne par service, dans l'ordre des textes services.want.1..10.
+const wantKeys = [
+  'service-business-website', 'service-online-store', 'service-business-management-software', 'service-web-application',
+  'service-backend-rest-api', 'service-ai-integration', 'service-ai-chatbots', 'service-process-automation',
+  'service-web-scraping', 'service-maintenance-deployment',
+];
+const wants = wantKeys.flatMap((key, index) => {
+  const service = services.find((entry) => entry.data.translationKey === key);
+  return service ? [{ need: t(`services.want.${index + 1}` as TranslationKey), service }] : [];
+});
+
+const faq = [1, 2, 3, 4].map((n) => ({
+  question: t(`services.faq.q${n}` as TranslationKey),
+  answer: t(`services.faq.a${n}` as TranslationKey),
+}));
+const link = (id: string) => localizedPath(lang, `services/${entrySlug(id)}/`);
 ---
 
-<BaseLayout title={t('services.title')} description={t('services.description')} lang={lang} path="services/">
+<BaseLayout title={t('services.title')} description={t('services.description')} lang={lang} path="services/" schema={[faqNode(faq)]}>
   <div class="mx-auto max-w-5xl px-6 pt-16">
     <section aria-labelledby="services-title">
       <h1 id="services-title" class="text-4xl font-semibold md:text-5xl">{t('services.heading')}</h1>
       <p class="mt-4 max-w-2xl text-lg text-muted">{t('services.intro')}</p>
+      {contact.whatsapp && (
+        <div class="mt-6">
+          <Button href={whatsappUrl(contact.whatsapp, t('services.advice.message'))} variant="primary">{t('services.advice.cta')}</Button>
+          <p class="mt-3 text-sm text-muted">{t('services.advice.hint')}</p>
+        </div>
+      )}
     </section>
 
-    <section class="mt-10" aria-labelledby="services-all">
+    <section class="mt-12" aria-labelledby="services-all">
       <h2 id="services-all" class="text-2xl font-semibold">{t('services.all.heading')}</h2>
       <p class="mt-2 max-w-2xl text-muted">{t('services.all.intro')}</p>
-      <ul class="mt-6 grid gap-4 sm:grid-cols-2" role="list">
-        {services.map((service) => (
-          <li class="flex">
-            <GlassCard class="w-full">
-              <h3 class="text-lg font-semibold text-balance">
-                <a href={localizedPath(lang, `services/${entrySlug(service.id)}/`)} class="hover:underline">{service.data.heading}</a>
-              </h3>
-              <p class="mt-2 text-sm text-muted">{service.data.lead}</p>
-              <a href={localizedPath(lang, `services/${entrySlug(service.id)}/`)} class="mt-3 inline-block font-mono text-sm text-cyan underline-offset-4 hover:underline">{t('services.all.more')} <span class="sr-only">: {service.data.heading}</span></a>
-            </GlassCard>
+      {families.map((family) => family.items.length > 0 && (
+        <section class="mt-10" aria-labelledby={family.id}>
+          <h3 id={family.id} class="text-xl font-semibold">{family.title}</h3>
+          <p class="mt-1 text-muted">{family.intro}</p>
+          <ul class="mt-4 grid gap-4 sm:grid-cols-2" role="list">
+            {family.items.map((service) => (
+              <li class="flex">
+                <GlassCard class="w-full">
+                  <h4 class="text-lg font-semibold text-balance">
+                    <a href={link(service.id)} class="hover:underline">{service.data.heading}</a>
+                  </h4>
+                  <p class="mt-2 text-sm text-muted">{service.data.lead}</p>
+                  <a href={link(service.id)} class="mt-3 inline-block font-mono text-sm text-cyan underline-offset-4 hover:underline">{t('services.all.more')} <span class="sr-only">: {service.data.heading}</span></a>
+                </GlassCard>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </section>
+
+    <section class="mt-16" aria-labelledby="services-want">
+      <h2 id="services-want" class="text-2xl font-semibold">{t('services.want.heading')}</h2>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2" role="list">
+        {wants.map((item) => (
+          <li class="glass hud-card flex flex-col gap-1 px-5 py-4">
+            <span class="text-muted">{item.need}</span>
+            <a href={link(item.service.id)} class="font-semibold text-cyan underline-offset-4 hover:underline">{item.service.data.title}</a>
           </li>
         ))}
       </ul>
@@ -53,11 +111,11 @@ const priceQuote = t('services.price.quote');
         <li class="flex">
           <GlassCard class="w-full">
             <article aria-labelledby={offer.id}>
-              <h2 id={offer.id} class="text-xl font-semibold text-balance">{offer.title}</h2>
+              <h3 id={offer.id} class="text-xl font-semibold text-balance">{offer.title}</h3>
               <p class="mt-3 text-muted">{offer.text}</p>
-              <h3 class="mt-6 font-mono text-xs uppercase tracking-wide text-silver">{t('services.labels.audience')}</h3>
+              <h4 class="mt-6 font-mono text-xs uppercase tracking-wide text-silver">{t('services.labels.audience')}</h4>
               <p class="mt-1 text-muted">{offer.audience}</p>
-              <h3 class="mt-4 font-mono text-xs uppercase tracking-wide text-silver">{t('services.labels.deliverables')}</h3>
+              <h4 class="mt-4 font-mono text-xs uppercase tracking-wide text-silver">{t('services.labels.deliverables')}</h4>
               <p class="mt-1 text-muted">{offer.deliverables}</p>
               <dl class="mt-4 space-y-1 text-sm">
                 <div class="flex gap-2"><dt class="text-silver">{t('services.labels.timeline')}</dt><dd class="text-muted">{offer.timeline}</dd></div>
@@ -74,6 +132,18 @@ const priceQuote = t('services.price.quote');
       <ol class="mt-4 list-decimal space-y-2 pl-6 text-muted marker:text-silver">
         {steps.map((step) => <li>{step}</li>)}
       </ol>
+    </section>
+
+    <section class="mt-16" aria-labelledby="services-faq">
+      <h2 id="services-faq" class="text-2xl font-semibold">{t('services.faq.heading')}</h2>
+      <div class="mt-4 space-y-3">
+        {faq.map((item) => (
+          <details class="glass hud-card faq-item px-6 py-4">
+            <summary class="cursor-pointer text-lg font-semibold">{item.question}</summary>
+            <p class="mt-3 text-muted">{item.answer}</p>
+          </details>
+        ))}
+      </div>
     </section>
 
     <CallToAction lang={lang} />
