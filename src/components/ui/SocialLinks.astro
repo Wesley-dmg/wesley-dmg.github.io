@@ -1,0 +1,43 @@
+---
+import { useTranslations, type Lang } from '../../i18n/utils';
+import { contact, profiles } from '../../utils/site';
+import { whatsappUrl } from '../../scripts/whatsapp';
+import { socialIcons } from '../../data/social-icons';
+
+interface Props {
+  lang: Lang;
+  /** Taille de l'icône en pixels. */
+  size?: number;
+}
+
+const { lang, size = 22 } = Astro.props;
+const t = useTranslations(lang);
+
+// Liens de contact validés par Wesley (src/utils/site.ts). Un lien dont la donnée est vide n'est pas affiché.
+const items = [
+  contact.email && { id: 'email', href: `mailto:${contact.email}`, label: t('contact.email'), external: false },
+  contact.whatsapp && { id: 'whatsapp', href: whatsappUrl(contact.whatsapp, t('contact.whatsappMessage')), label: t('contact.whatsapp'), external: true },
+  { id: 'github', href: profiles.github, label: t('social.github'), external: true },
+  { id: 'linkedin', href: profiles.linkedin, label: t('social.linkedin'), external: true },
+  { id: 'upwork', href: profiles.upwork, label: t('social.upwork'), external: true },
+].filter(Boolean) as { id: keyof typeof socialIcons; href: string; label: string; external: boolean }[];
+---
+
+<ul class="flex flex-wrap gap-3">
+  {items.map((item) => (
+    <li>
+      <a
+        href={item.href}
+        rel={item.external ? 'me noopener noreferrer' : undefined}
+        target={item.external ? '_blank' : undefined}
+        class="glass flex h-12 w-12 items-center justify-center rounded-xl text-pearl transition hover:text-cyan"
+        aria-label={item.label}
+        title={item.label}
+      >
+        <svg viewBox={socialIcons[item.id].viewBox} width={size} height={size} aria-hidden="true" fill="currentColor">
+          <path d={socialIcons[item.id].path} />
+        </svg>
+      </a>
+    </li>
+  ))}
+</ul>

@@ -1,7 +1,8 @@
 ---
 import { useTranslations, localizedPath, type Lang } from '../../i18n/utils';
 import { pageLinks } from '../../i18n/nav';
-import { profiles, SITE_NAME } from '../../utils/site';
+import { SITE_NAME } from '../../utils/site';
+import SocialLinks from '../ui/SocialLinks.astro';
 
 interface Props {
   lang: Lang;
@@ -22,10 +23,7 @@ const year = new Date().getFullYear();
     </div>
 
     <nav aria-label={t('footer.links')}>
-      <ul class="flex gap-5">
-        <li><a href={profiles.github} rel="me noopener" class="text-muted transition hover:text-ink">{t('social.github')}</a></li>
-        <li><a href={profiles.linkedin} rel="me noopener" class="text-muted transition hover:text-ink">{t('social.linkedin')}</a></li>
-      </ul>
+      <SocialLinks lang={lang} size={20} />
     </nav>
 
     {legalLinks.length > 0 && (

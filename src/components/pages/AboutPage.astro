@@ -3,18 +3,37 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import GlassCard from '../ui/GlassCard.astro';
 import TechGrid from '../ui/TechGrid.astro';
 import CallToAction from '../ui/CallToAction.astro';
-import { useTranslations, type Lang } from '../../i18n/utils';
-import { profiles } from '../../utils/site';
+import Button from '../ui/Button.astro';
+import { useTranslations, localizedPath, type Lang } from '../../i18n/utils';
+import { getPublished, entrySlug } from '../../utils/content';
+import ProfilePhoto from '../ui/ProfilePhoto.astro';
+import SocialLinks from '../ui/SocialLinks.astro';
+import { techGroups } from '../../data/tech-stack';
+import { profilePageNodes } from '../../utils/seo';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const journey = [
-  { year: '2020', text: t('about.journey.pigier') },
-  { year: '2022', text: t('about.journey.hecm') },
-  { year: '2023', text: t('about.journey.freelance') },
-];
+// Trois raisons : les mots de la méthode de Wesley (déjà validés pour l'accueil et la page Services).
+const why = [t('services.process.step1'), t('services.process.step2'), t('services.process.step4')];
+
+// Preuves : trois projets en service ou livrés, choisis par `translationKey` (le texte vient de leur fiche).
+const proofKeys = ['wassa', 'quantix', 'telecom-compliance-platform'];
+const proofs = (await getPublished('projects', lang)).filter((project) => proofKeys.includes(project.data.translationKey ?? ''));
+
+// Parcours : source = CV de Wesley (18/12/2026) et son profil LinkedIn. Aucune date ni mission inventée.
+const experience = (['freelance', 'omnitrade', 'arcep', 'dws'] as const).map((key) => ({
+  role: t(`about.exp.${key}.role`),
+  place: t(`about.exp.${key}.place`),
+  period: t(`about.exp.${key}.period`),
+  text: t(`about.exp.${key}.text`),
+}));
+const education = (['hecm', 'pigier'] as const).map((key) => ({
+  title: t(`about.edu.${key}.title`),
+  place: t(`about.edu.${key}.place`),
+  period: t(`about.edu.${key}.period`),
+}));
 
 // Certifications (source : profil-detaille.md, validées par Wesley le 15/12/2026). Noms propres, non traduits.
 const certs = [
@@ -24,35 +43,89 @@ const certs = [
   { name: 'Fundamentals of Agents, unit 1: Foundations of Agents', org: 'Hugging Face', url: null },
 ];
 
-const links = [
-  { href: profiles.github, label: t('about.links.github') },
-  { href: profiles.linkedin, label: t('about.links.linkedin') },
-  { href: profiles.upwork, label: t('about.links.upwork') },
-];
+// Données structurées : les technologies viennent de la liste validée (src/data/tech-stack.ts).
+const schema = profilePageNodes(lang, {
+  knowsAbout: [...new Set(techGroups.flatMap((group) => group.items.map((item) => item.name)))],
+  alumniOf: ['HECM Jéricho', 'Pigier Bénin'],
+  languages: lang === 'fr' ? ['Français', 'Anglais'] : ['French', 'English'],
+});
 ---
 
-<BaseLayout title={t('about.title')} description={t('about.description')} lang={lang} path="about/">
-  <div class="mx-auto max-w-3xl px-6 pt-16">
-    <section aria-labelledby="about-title">
-      <h1 id="about-title" class="text-4xl font-semibold md:text-5xl">{t('about.heading')}</h1>
-      <p class="mt-6 text-lg text-pearl">{t('about.bio')}</p>
-      <p class="mt-4 text-muted">{t('about.personal')}</p>
+<BaseLayout title={t('about.title')} description={t('about.description')} lang={lang} path="about/" schema={schema}>
+  <div class="mx-auto max-w-4xl px-6 pt-16">
+    <section class="flex flex-col gap-8 md:flex-row md:items-start md:gap-10" aria-labelledby="about-title">
+      <div class="shrink-0">
+        <ProfilePhoto lang={lang} />
+      </div>
+      <div>
+        <h1 id="about-title" class="text-4xl font-semibold md:text-5xl">{t('about.heading')}</h1>
+        <p class="mt-6 text-lg text-pearl">{t('about.bio')}</p>
+        <p class="mt-4 text-muted">{t('about.personal')}</p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <Button href={localizedPath(lang, 'contact/')} variant="primary">{t('home.cta.contact')}</Button>
+          <Button href={localizedPath(lang, 'projects/')}>{t('home.cta.projects')}</Button>
+        </div>
+      </div>
     </section>
 
-    <section class="mt-12" aria-labelledby="about-journey">
-      <h2 id="about-journey" class="text-2xl font-semibold">{t('about.journey.heading')}</h2>
-      <ol class="mt-4 space-y-3">
-        {journey.map((step) => (
-          <li class="flex gap-4">
-            <time datetime={step.year} class="font-mono text-silver">{step.year}</time>
-            <span class="text-muted">{step.text}</span>
-          </li>
+    <section class="mt-14" aria-labelledby="about-why">
+      <h2 id="about-why" class="text-2xl font-semibold">{t('about.why.heading')}</h2>
+      <ul class="mt-6 grid gap-4 md:grid-cols-3">
+        {why.map((point) => (
+          <li class="glass hud-card p-6 text-muted">{point}</li>
         ))}
-        <li class="text-muted">{t('about.journey.training')}</li>
-      </ol>
+      </ul>
     </section>
 
-    <section class="mt-12" aria-labelledby="about-certs">
+    {proofs.length > 0 && (
+      <section class="mt-14" aria-labelledby="about-proof">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <h2 id="about-proof" class="text-2xl font-semibold">{t('about.proof.heading')}</h2>
+          <a href={localizedPath(lang, 'projects/')} class="font-mono text-sm text-cyan underline-offset-4 hover:underline">{t('about.proof.all')}</a>
+        </div>
+        <ul class="mt-6 grid gap-4 md:grid-cols-3">
+          {proofs.map((project) => (
+            <li class="glass hud-card p-6">
+              <h3 class="text-lg font-semibold">
+                <a href={localizedPath(lang, `projects/${entrySlug(project.id)}/`)} class="after:absolute after:inset-0">{project.data.title}</a>
+              </h3>
+              <p class="mt-3 text-sm text-muted">{project.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <div class="mt-14 grid gap-10 md:grid-cols-5">
+      <section class="md:col-span-3" aria-labelledby="about-exp">
+        <h2 id="about-exp" class="text-2xl font-semibold">{t('about.exp.heading')}</h2>
+        <ol class="mt-6 space-y-4">
+          {experience.map((job) => (
+            <li class="glass hud-card p-6">
+              <p class="font-mono text-sm text-silver">{job.period}</p>
+              <h3 class="mt-1 text-lg font-semibold">{job.role}</h3>
+              <p class="mt-1 text-pearl">{job.place}</p>
+              <p class="mt-3 text-sm text-muted">{job.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="md:col-span-2" aria-labelledby="about-edu">
+        <h2 id="about-edu" class="text-2xl font-semibold">{t('about.edu.heading')}</h2>
+        <ul class="mt-6 space-y-4">
+          {education.map((school) => (
+            <li class="glass hud-card p-6">
+              <p class="font-mono text-sm text-silver">{school.period}</p>
+              <h3 class="mt-1 text-lg font-semibold">{school.title}</h3>
+              <p class="mt-1 text-pearl">{school.place}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+
+    <section class="mt-14" aria-labelledby="about-certs">
       <h2 id="about-certs" class="text-2xl font-semibold">{t('about.certs.heading')}</h2>
       <p class="mt-4 text-muted">{t('about.certs.text')}</p>
       <ul class="mt-4 space-y-3">
@@ -68,30 +141,27 @@ const links = [
       </ul>
     </section>
 
-    <section class="mt-12" aria-labelledby="about-stack">
+    <section class="mt-14" aria-labelledby="about-stack">
       <h2 id="about-stack" class="text-2xl font-semibold">{t('about.stack.heading')}</h2>
       <div class="mt-6">
         <TechGrid lang={lang} />
       </div>
     </section>
 
-    <section class="mt-12" aria-labelledby="about-languages">
+    <section class="mt-14" aria-labelledby="about-languages">
       <h2 id="about-languages" class="text-2xl font-semibold">{t('about.languages.heading')}</h2>
       <ul class="mt-4 space-y-1 text-muted">
         <li>{t('about.languages.fr')}</li>
+        <li>{t('about.languages.en')}</li>
       </ul>
     </section>
 
-    <section class="mt-12" aria-labelledby="about-links">
+    <section class="mt-14" aria-labelledby="about-links">
       <GlassCard>
         <h2 id="about-links" class="text-2xl font-semibold">{t('about.links.heading')}</h2>
-        <ul class="mt-4 space-y-2">
-          {links.map((link) => (
-            <li>
-              <a href={link.href} rel="me noopener noreferrer" target="_blank" class="text-pearl underline underline-offset-4 transition hover:text-ink">{link.label} <span class="sr-only">{t('about.links.newTab')}</span></a>
-            </li>
-          ))}
-        </ul>
+        <div class="mt-5">
+          <SocialLinks lang={lang} />
+        </div>
       </GlassCard>
     </section>
 

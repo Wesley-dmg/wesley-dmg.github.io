@@ -40,6 +40,29 @@ export function personNode(): JsonLdNode {
   };
 }
 
+/** Page « À propos » : ProfilePage + compléments du nœud Person (même @id, fusionnés dans le @graph). */
+export function profilePageNodes(
+  lang: Lang,
+  details: { knowsAbout: string[]; alumniOf: string[]; languages: string[] },
+): JsonLdNode[] {
+  return [
+    {
+      '@type': 'ProfilePage',
+      '@id': `${localizedUrl(lang, 'about/')}#profile`,
+      url: localizedUrl(lang, 'about/'),
+      inLanguage: lang,
+      mainEntity: { '@id': PERSON_ID },
+    },
+    {
+      '@type': 'Person',
+      '@id': PERSON_ID,
+      knowsAbout: details.knowsAbout,
+      alumniOf: details.alumniOf.map((name) => ({ '@type': 'EducationalOrganization', name })),
+      knowsLanguage: details.languages,
+    },
+  ];
+}
+
 export function websiteNode(lang: Lang): JsonLdNode {
   return {
     '@type': 'WebSite',

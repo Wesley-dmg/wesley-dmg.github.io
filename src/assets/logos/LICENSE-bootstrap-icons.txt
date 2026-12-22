@@ -1,0 +1,4 @@
+Bootstrap Icons (https://icons.getbootstrap.com), licence MIT. Icones utilisees : linkedin, envelope-fill.
+Copyright (c) 2019-2024 The Bootstrap Authors.
+Permission est accordee, gratuitement, d'utiliser, copier, modifier et distribuer ces icones, sous les conditions de la licence MIT (https://github.com/twbs/icons/blob/main/LICENSE).
+Le logo LinkedIn reste la propriete de son detenteur ; il sert ici uniquement a pointer vers le profil de Wesley.

@@ -8,6 +8,8 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+// Groupes dépliés par défaut : la spécialité (backend) et l'IA. Les autres s'ouvrent d'un clic (le texte reste dans le HTML).
+const openIds = ['backend', 'ai'];
 const brand = Object.fromEntries(techIcons.map((icon) => [icon.slug, icon]));
 // Les logos très sombres sont éclaircis pour rester lisibles sur le fond sombre du site.
 const luminance = (hex: string) => {
@@ -21,11 +23,11 @@ const groups = techGroups.map((group) => ({
 }));
 ---
 
-<div class="space-y-8">
+<div class="space-y-3">
   {groups.map((group) => (
-    <section aria-labelledby={`tech-${group.id}`}>
-      <h3 id={`tech-${group.id}`} class="text-lg font-semibold">{group.label}</h3>
-      <ul class="mt-3 flex flex-wrap gap-3">
+    <details class="glass hud-card group px-6 py-4" open={openIds.includes(group.id)}>
+      <summary class="cursor-pointer text-lg font-semibold">{group.label}</summary>
+      <ul class="mt-4 flex flex-wrap gap-3">
         {group.items.map((item) => (
           <li class="glass flex items-center gap-2.5 rounded-xl px-3 py-2">
             {item.icon ? (
@@ -39,6 +41,6 @@ const groups = techGroups.map((group) => ({
           </li>
         ))}
       </ul>
-    </section>
+    </details>
   ))}
 </div>
