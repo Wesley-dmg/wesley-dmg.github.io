@@ -183,5 +183,20 @@
   "services.process.step1": "Un avis franc sur l'utilité de l'IA dans votre cas, même quand elle n'en vaut pas la peine.",
   "services.process.step2": "Une petite version sur vos données réelles, en quelques jours.",
   "services.process.step3": "Essai et amélioration, avec garde-fous, journaux et un humain dans la boucle quand c'est pertinent.",
-  "services.process.step4": "Un code propre, un README et une passation soignée."
+  "services.process.step4": "Un code propre, un README et une passation soignée.",
+  "service.back": "Tous les services",
+  "service.audience": "Pour qui",
+  "service.problems": "Problèmes résolus",
+  "service.deliverables": "Ce que vous recevez",
+  "service.steps": "Comment se déroule le travail",
+  "service.stack": "Technologies",
+  "service.blog": "Articles à lire",
+  "service.projects": "Projets liés",
+  "service.others": "Autres services",
+  "service.cta.title": "Parlons de ce service",
+  "service.cta.text": "Décrivez-moi votre projet. Je réponds franchement, même quand la bonne réponse est que vous n'en avez pas besoin.",
+  "services.all.heading": "Tous les services",
+  "services.all.intro": "Une page par service : pour qui, ce qui est livré, les étapes et les technologies.",
+  "services.all.more": "Voir le détail",
+  "services.packs.heading": "Trois offres prêtes à l'emploi"
 }

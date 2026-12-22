@@ -1,6 +1,6 @@
 ---
 import { useTranslations, localizedPath, type Lang } from '../../i18n/utils';
-import { getPublished, entrySlug } from '../../utils/content';
+import { getPublished, getServices, entrySlug } from '../../utils/content';
 import CallToAction from './CallToAction.astro';
 import ModelSlot from './ModelSlot.astro';
 import ProcessSteps from './ProcessSteps.astro';
@@ -17,6 +17,7 @@ const services = [1, 2, 3].map((n) => ({
   title: t(`services.offer${n}.title` as 'services.offer1.title'),
   text: t(`services.offer${n}.text` as 'services.offer1.text'),
 }));
+const allServices = await getServices(lang);
 const projects = (await getPublished('projects', lang)).slice(0, 3);
 const posts = (await getPublished('blog', lang)).slice(0, 3);
 // Roulette « Quelle IA voulez-vous brancher ? » masquée temporairement (demande de Jorys).
@@ -63,6 +64,11 @@ const tech = [
           <h3 class="text-lg font-semibold">{service.title}</h3>
           <p class="mt-3 text-sm text-muted">{service.text}</p>
         </li>
+      ))}
+    </ul>
+    <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label={t('services.all.heading')}>
+      {allServices.map((service) => (
+        <li><a href={localizedPath(lang, `services/${entrySlug(service.id)}/`)} class="text-cyan underline-offset-4 hover:underline">{service.data.heading}</a></li>
       ))}
     </ul>
   </section>

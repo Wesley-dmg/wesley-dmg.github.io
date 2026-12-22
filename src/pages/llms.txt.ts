@@ -9,11 +9,11 @@ import { SITE_NAME, profiles } from '../utils/site';
 export const prerender = true;
 
 const sectionNames: Record<Lang, Record<'pages' | CollectionName, string>> = {
-  en: { pages: 'Pages', projects: 'Projects', blog: 'Blog', skills: 'Skills' },
-  fr: { pages: 'Pages', projects: 'Projets', blog: 'Blog', skills: 'Skills' },
+  en: { pages: 'Pages', services: 'Services', projects: 'Projects', blog: 'Blog', skills: 'Skills' },
+  fr: { pages: 'Pages', services: 'Services', projects: 'Projets', blog: 'Blog', skills: 'Skills' },
 };
 const languageNames: Record<Lang, string> = { en: 'English', fr: 'Français' };
-const collections: CollectionName[] = ['projects', 'blog', 'skills'];
+const collections: CollectionName[] = ['services', 'projects', 'blog', 'skills'];
 
 // Une ligne par lien : espaces normalisés, crochets du titre neutralisés (le Markdown ne casse pas).
 const oneLine = (text: string): string => text.replace(/\s+/g, ' ').trim();

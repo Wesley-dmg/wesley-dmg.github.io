@@ -117,6 +117,27 @@ export function projectNode(page: ProjectFields): JsonLdNode {
   };
 }
 
+interface ServiceFields extends PageFields {
+  serviceType: string;
+}
+
+/** Page de service : prestation proposée par Wesley (aucun prix, aucune zone, aucun avis). */
+export function serviceNode(page: ServiceFields): JsonLdNode {
+  const url = localizedUrl(page.lang, page.path);
+  return {
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    mainEntityOfPage: url,
+    url,
+    name: page.title,
+    description: page.description,
+    serviceType: page.serviceType,
+    inLanguage: page.lang,
+    ...(page.tags.length > 0 && { keywords: page.tags.join(', ') }),
+    provider: { '@id': PERSON_ID },
+  };
+}
+
 /** Skill ou ressource téléchargeable : œuvre créée par Wesley (licence si indiquée). */
 export function skillNode(page: PageFields & { license?: string }): JsonLdNode {
   const url = localizedUrl(page.lang, page.path);
