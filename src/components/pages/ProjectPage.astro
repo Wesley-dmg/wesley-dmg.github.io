@@ -4,8 +4,11 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectFacts from '../projects/ProjectFacts.astro';
 import CallToAction from '../ui/CallToAction.astro';
+import Button from '../ui/Button.astro';
+import GlassCard from '../ui/GlassCard.astro';
+import ServiceOrder from '../ui/ServiceOrder.astro';
 import { useTranslations, localizedPath, type Lang } from '../../i18n/utils';
-import { entrySlug, getAlternates } from '../../utils/content';
+import { entrySlug, getAlternates, getServices } from '../../utils/content';
 import { ogImageFor, projectNode } from '../../utils/seo';
 import '../../styles/article.css';
 
@@ -18,8 +21,10 @@ const { entry, lang } = Astro.props;
 const t = useTranslations(lang);
 const { Content } = await render(entry);
 const alternates = await getAlternates('projects', entry);
-const { title, description, draft, date, updated, tags, stack, codeUrl, image, imageAlt } = entry.data;
+const { title, description, draft, date, updated, tags, stack, codeUrl, demoUrl, image, imageAlt } = entry.data;
 const path = `projects/${entrySlug(entry.id)}/`;
+// Services qui citent ce projet dans leur champ projects (le premier sert au bouton de commande).
+const relatedServices = (await getServices(lang)).filter((service) => service.data.projects.includes(entry.data.translationKey));
 const ogImage = await ogImageFor(image, imageAlt);
 const schema = [projectNode({ lang, path, title, description, date, updated, tags, stack, codeUrl, imageUrl: ogImage?.url })];
 ---
@@ -41,10 +46,26 @@ const schema = [projectNode({ lang, path, title, description, date, updated, tag
     <h1 class="mt-6 text-4xl font-semibold text-balance md:text-5xl">{title}</h1>
     <p class="mt-4 text-lg text-muted">{description}</p>
 
+    {demoUrl && <div class="mt-6"><Button href={demoUrl} variant="primary">{t('project.demo.cta')}</Button></div>}
+
     <div class="mt-10"><ProjectFacts data={entry.data} lang={lang} /></div>
 
     <div class="prose-article mt-10"><Content /></div>
 
+    {relatedServices.length > 0 && (
+      <section class="mt-14" aria-labelledby="project-service">
+        <GlassCard>
+          <h2 id="project-service" class="text-2xl font-semibold">{t('project.service.heading')}</h2>
+          <p class="mt-3 text-muted">{t('project.service.text')}</p>
+          <ul class="mt-3 space-y-1" role="list">
+            {relatedServices.map((service) => (
+              <li><a href={localizedPath(lang, `services/${entrySlug(service.id)}/`)} class="text-cyan underline-offset-4 hover:underline">{service.data.heading}</a></li>
+            ))}
+          </ul>
+          <div class="mt-5"><ServiceOrder lang={lang} service={relatedServices[0].data.title} /></div>
+        </GlassCard>
+      </section>
+    )}
     <CallToAction lang={lang} />
   </div>
 </BaseLayout>

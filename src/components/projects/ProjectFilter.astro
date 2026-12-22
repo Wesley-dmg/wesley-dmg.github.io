@@ -1,0 +1,45 @@
+---
+import { useTranslations, type Lang, type TranslationKey } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  /** Domaines présents dans la liste, avec leur nombre de projets. */
+  counts: { pillar: string; count: number }[];
+  total: number;
+}
+
+const { lang, counts, total } = Astro.props;
+const t = useTranslations(lang);
+// Même aspect que les filtres du blog (CategoryChips) ; l'état actif suit aria-pressed.
+const chip = 'inline-flex min-h-11 items-center gap-2 rounded-full border border-glass-border px-4 py-2 text-sm text-muted transition hover:bg-white/10 hover:text-ink aria-pressed:border-cyan aria-pressed:bg-white/10 aria-pressed:text-ink';
+---
+
+<!-- Sans JavaScript : tous les projets sont visibles et le filtre est caché (amélioration progressive). -->
+<nav class="project-filter mt-8 hidden" aria-label={t('project.filter.label')}>
+  <ul class="flex flex-wrap gap-2" role="list">
+    <li><button type="button" class={chip} data-pillar="all" aria-pressed="true">{t('project.filter.all')} <span class="font-mono text-xs opacity-70">{total}</span></button></li>
+    {counts.map((item) => (
+      <li><button type="button" class={chip} data-pillar={item.pillar} aria-pressed="false">{t(`project.pillar.${item.pillar}` as TranslationKey)} <span class="font-mono text-xs opacity-70">{item.count}</span></button></li>
+    ))}
+  </ul>
+</nav>
+
+
+<script>
+  const nav = document.querySelector<HTMLElement>('.project-filter');
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.project-filter button'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.project-card'));
+
+  if (nav && buttons.length > 0 && cards.length > 0) {
+    nav.classList.remove('hidden');
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const pillar = button.dataset.pillar ?? 'all';
+        buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+        cards.forEach((card) => {
+          card.hidden = pillar !== 'all' && card.dataset.pillar !== pillar;
+        });
+      });
+    });
+  }
+</script>

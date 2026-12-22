@@ -27,10 +27,12 @@ const link = 'underline underline-offset-4 transition hover:text-ink';
       <dd class="mt-1">{data.stack.join(', ')}</dd>
     </div>
   )}
-  <div class="sm:col-span-2">
-    <dt class="font-mono text-xs text-muted">{t('project.facts.result')}</dt>
-    <dd class="mt-1">{data.result ?? t('project.result.none')}</dd>
-  </div>
+  {data.result && (
+    <div class="sm:col-span-2">
+      <dt class="font-mono text-xs text-muted">{t('project.facts.result')}</dt>
+      <dd class="mt-1">{data.result}</dd>
+    </div>
+  )}
   {data.demoUrl && (
     <div>
       <dt class="font-mono text-xs text-muted">{t('project.facts.demo')}</dt>

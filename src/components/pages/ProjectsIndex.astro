@@ -1,14 +1,18 @@
 ---
 import ListPage from './ListPage.astro';
 import ProjectCard from '../projects/ProjectCard.astro';
+import ProjectFilter from '../projects/ProjectFilter.astro';
 import { getPublished } from '../../utils/content';
 import type { Lang } from '../../i18n/utils';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const entries = await getPublished('projects', lang);
+const pillars = [...new Set(entries.map((entry) => entry.data.pillar))];
+const counts = pillars.map((pillar) => ({ pillar, count: entries.filter((entry) => entry.data.pillar === pillar).length }));
 ---
 
 <ListPage lang={lang} section="projects" count={entries.length}>
+  <ProjectFilter slot="filters" lang={lang} counts={counts} total={entries.length} />
   {entries.map((entry) => <ProjectCard entry={entry} lang={lang} />)}
 </ListPage>

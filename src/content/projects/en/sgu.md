@@ -22,7 +22,7 @@ A university has to manage enrolments, timetables, teacher availability, absence
 
 ## What Wesley built
 
-Wesley built the back end API with Django and PostgreSQL: enrolments, conflict-free timetables, grades and invoicing (Upwork); teacher availability and absences (LinkedIn). WhatsApp codes and e-mails are sent as background tasks (Celery, Redis). Security and quality: two-factor authentication, rate limiting, 80% test coverage, Sentry, Docker. Declared in service since late 2023.
+Wesley built the back end API with Django and PostgreSQL: enrolments, conflict-free timetables, grades and invoicing; teacher availability and absences. WhatsApp codes and e-mails are sent as background tasks (Celery, Redis). Security and quality: two-factor authentication, rate limiting, 80% test coverage, Sentry, Docker. Declared in service since late 2023.
 
 ## Stack
 
@@ -34,5 +34,5 @@ In service.
 
 ## Link
 
-No link yet: the demo declared on Upwork has not been tested.
+No public demo for now.
 

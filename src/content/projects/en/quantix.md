@@ -34,5 +34,5 @@ In service.
 
 ## Link
 
-No link yet: the demo declared on Upwork has not been tested.
+No public demo for now.
 

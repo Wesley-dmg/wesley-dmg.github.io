@@ -14,13 +14,14 @@ const t = useTranslations(lang);
 const { title, description, status, pillar, stack, draft, image, imageAlt } = entry.data;
 ---
 
-<article class="glass hud-card relative p-6">
+<article class="project-card glass hud-card relative p-6" data-pillar={pillar}>
   {image && (
     <img src={image.src} width={image.width} height={image.height} alt={imageAlt ?? ''} loading="lazy" class="mb-4 h-auto w-full rounded-lg" />
   )}
-  <p class="font-mono text-xs text-muted">
-    {t(`project.pillar.${pillar}` as TranslationKey)} · {t(`project.status.${status}` as TranslationKey)}
-    {draft && <span> · {t('draft.badge')}</span>}
+  <p class="flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
+    <span>{t(`project.pillar.${pillar}` as TranslationKey)}</span>
+    <span class="rounded-full border border-glass-border px-2 py-0.5 text-ink">{t(`project.status.${status}` as TranslationKey)}</span>
+    {draft && <span>{t('draft.badge')}</span>}
   </p>
   <h2 class="mt-2 text-2xl font-semibold">
     <a href={localizedPath(lang, `projects/${entrySlug(entry.id)}/`)} class="after:absolute after:inset-0">{title}</a>

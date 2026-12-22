@@ -34,5 +34,5 @@ En service.
 
 ## Lien
 
-Aucun lien pour l’instant : la démo indiquée sur Upwork n’a pas été testée.
+Pas de démo publique pour l’instant.
 

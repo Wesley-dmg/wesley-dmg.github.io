@@ -22,7 +22,7 @@ Une université doit gérer les inscriptions, les emplois du temps, la disponibi
 
 ## Ce que Wesley a construit
 
-Wesley a construit l’API back end avec Django et PostgreSQL : inscriptions, emplois du temps sans conflit, notes et facturation (Upwork) ; disponibilité des enseignants et absences (LinkedIn). Les codes WhatsApp et les e-mails partent en tâches de fond (Celery, Redis). Sécurité et qualité : authentification à deux facteurs, limitation de débit, 80 % de couverture de tests, Sentry, Docker. En service depuis fin 2023, d’après sa déclaration.
+Wesley a construit l’API back end avec Django et PostgreSQL : inscriptions, emplois du temps sans conflit, notes et facturation ; disponibilité des enseignants et absences. Les codes WhatsApp et les e-mails partent en tâches de fond (Celery, Redis). Sécurité et qualité : authentification à deux facteurs, limitation de débit, 80 % de couverture de tests, Sentry, Docker. En service depuis fin 2023.
 
 ## Stack
 
@@ -34,5 +34,5 @@ En service.
 
 ## Lien
 
-Aucun lien pour l’instant : la démo indiquée sur Upwork n’a pas été testée.
+Pas de démo publique pour l’instant.
 
