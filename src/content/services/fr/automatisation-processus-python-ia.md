@@ -1,6 +1,6 @@
 ---
 title: "Automatisation de processus Python et IA"
-description: "Automatiser les tâches répétitives avec Python, avec ou sans IA : rapports, e-mails, documents, notifications et saisie de données, exécutés de façon fiable."
+description: "Automatiser les tâches répétitives avec Python, avec ou sans IA : rapports, e-mails, documents, saisie. À Cotonou, Bénin, et à distance."
 date: 2026-12-22
 tags: ["automatisation de processus", "automatisation Python", "automatisation IA", "automatisation PME"]
 language: fr

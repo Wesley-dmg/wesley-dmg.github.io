@@ -1,6 +1,6 @@
 ---
 title: "Intégrer l'IA dans votre application"
-description: "Intégrer l'IA dans une application existante avec l'API Claude ou OpenAI : recherche, résumés, chat ou RAG sur vos documents, avec solutions de repli et tests."
+description: "Ajouter l'IA à votre application avec Claude ou OpenAI : recherche, résumés, chat, RAG sur vos documents. À Cotonou, Bénin, et à distance."
 date: 2026-12-22
 tags: ["intégrer l'IA dans une application", "intégration API Claude", "intégration API OpenAI", "RAG entreprise"]
 language: fr

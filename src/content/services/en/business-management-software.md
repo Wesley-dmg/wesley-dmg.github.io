@@ -1,6 +1,6 @@
 ---
-title: "Custom Business Management Software"
-description: "Custom management software for businesses: stock, cash register, invoicing, school or internal tools, built around how you really work, by a Python/Django developer."
+title: "Custom Business Software in Benin"
+description: "Custom management software in Benin: stock, cash register, invoicing, school or internal tools. Python/Django developer in Cotonou, also remote."
 date: 2026-12-22
 tags: ["custom software", "stock management software", "school management software", "point of sale"]
 language: en

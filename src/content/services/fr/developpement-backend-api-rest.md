@@ -1,6 +1,6 @@
 ---
 title: "Développement backend et API REST Python"
-description: "Développement backend et API REST en Python : Django REST framework ou FastAPI, authentification, points d'accès documentés, tâches de fond et tests."
+description: "Backend et API REST en Python : Django REST framework ou FastAPI, authentification, tâches de fond, tests. À Cotonou, Bénin, et à distance."
 date: 2026-12-22
 tags: ["API REST", "Django REST framework", "FastAPI", "développeur backend Python"]
 language: fr

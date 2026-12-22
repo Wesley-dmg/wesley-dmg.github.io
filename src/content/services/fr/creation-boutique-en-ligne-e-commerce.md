@@ -1,6 +1,6 @@
 ---
-title: "Création de boutique en ligne (e-commerce)"
-description: "Boutique en ligne sur mesure ou avec Shopify ou Odoo : catalogue, panier, commandes, stock, avec Mobile Money, FedaPay ou KKiaPay selon votre marché."
+title: "Création de boutique en ligne au Bénin"
+description: "Boutique en ligne au Bénin : catalogue, commandes, stock, Mobile Money, FedaPay ou KKiaPay. Sur mesure, Shopify ou Odoo, depuis Cotonou."
 date: 2026-12-22
 tags: ["création de boutique en ligne", "e-commerce", "site e-commerce sur mesure"]
 language: fr

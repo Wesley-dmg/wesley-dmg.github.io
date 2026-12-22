@@ -1,6 +1,6 @@
 ---
-title: "Online Store (E-commerce) Development"
-description: "Online store built to order or with Shopify or Odoo: catalogue, cart, orders and stock, with Mobile Money, FedaPay or KKiaPay depending on your market."
+title: "Online Store Development in Benin"
+description: "Online store in Benin: catalogue, orders, stock, Mobile Money, FedaPay or KKiaPay. Custom, Shopify or Odoo, built from Cotonou."
 date: 2026-12-22
 tags: ["e-commerce", "online store", "online shop development"]
 language: en

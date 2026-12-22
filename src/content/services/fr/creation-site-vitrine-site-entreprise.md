@@ -1,6 +1,6 @@
 ---
-title: "Création de site vitrine pour PME"
-description: "Création de site vitrine ou de site d'entreprise pour une PME, un commerce ou une école : pages claires, rapide sur mobile, visible sur Google, bouton de contact."
+title: "Création de site vitrine au Bénin pour PME"
+description: "Site vitrine pour PME, commerce ou école au Bénin : pages claires, rapide sur mobile, bouton de contact. Développeur à Cotonou, aussi à distance."
 date: 2026-12-22
 tags: ["création de site vitrine", "site d'entreprise", "site web pour PME"]
 language: fr
@@ -27,6 +27,7 @@ steps:
   - { title: "Construire", text: "Je réalise les pages, puis je vous montre une version qui fonctionne pour la corriger." }
   - { title: "Mettre en ligne", text: "Nom de domaine, déploiement et vérifications sur mobile avant l'ouverture." }
 stack: ["Python", "Django", "Astro", "Tailwind CSS", "Docker", "GitHub Actions", "Cloudflare", "GitHub Pages"]
+blog: ["prix-site-web-benin"]
 priceFactors: ["Le nombre de pages et de langues.", "Les textes, photos et logo : fournis par vous ou à préparer.", "Les fonctions en plus : formulaire, bouton WhatsApp, carte.", "Le délai souhaité."]
 faq:
   - { question: "Faut-il déjà avoir un nom de domaine et un hébergement ?", answer: "Non. Je vous aide à choisir et à configurer le nom de domaine et l'hébergement au moment de la mise en ligne." }

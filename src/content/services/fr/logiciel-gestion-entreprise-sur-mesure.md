@@ -1,6 +1,6 @@
 ---
-title: "Logiciel de gestion d'entreprise sur mesure"
-description: "Logiciel de gestion sur mesure pour entreprise : stock, caisse, facturation, école ou outil interne, construit autour de votre façon de travailler, en Python et Django."
+title: "Logiciel de gestion d'entreprise au Bénin"
+description: "Logiciel de gestion sur mesure au Bénin : stock, caisse, factures, école ou outil interne. Développeur Python/Django à Cotonou, aussi à distance."
 date: 2026-12-22
 tags: ["logiciel sur mesure", "logiciel de gestion de stock", "logiciel de gestion scolaire", "logiciel de caisse"]
 language: fr

@@ -1,6 +1,6 @@
 ---
 title: "AI Integration in Your Application"
-description: "Add AI to an existing application with the Claude or OpenAI API: search, summaries, chat or RAG over your documents, with fallbacks, logs and tests."
+description: "Add AI to your application with Claude or OpenAI: search, summaries, chat, RAG over your documents. Cotonou, Benin, and remote."
 date: 2026-12-22
 tags: ["AI integration", "Claude API integration", "OpenAI API integration", "RAG"]
 language: en

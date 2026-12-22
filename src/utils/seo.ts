@@ -197,3 +197,21 @@ export async function ogImageFor(image: ImageMetadata | undefined, alt: string |
   const photo = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
   return { url: absoluteUrl(photo.src), alt };
 }
+
+const TITLE_MAX = 62;
+const DESCRIPTION_MAX = 160;
+
+/** Retire le nom du site d'un titre quand il le ferait couper dans les résultats. */
+export function fitTitle(title: string): string {
+  const suffix = ` | ${SITE_NAME}`;
+  return title.length > TITLE_MAX && title.endsWith(suffix) ? title.slice(0, -suffix.length) : title;
+}
+
+/** Description courte : retire la consigne « Use when… » des skills, puis coupe à un mot entier. */
+export function fitDescription(description: string): string {
+  if (description.length <= DESCRIPTION_MAX) return description;
+  const main = description.split(/ (?=Use when|À utiliser)/)[0];
+  if (main.length <= DESCRIPTION_MAX) return main;
+  const cut = main.slice(0, DESCRIPTION_MAX - 1);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[ ,;:]+$/, '')}…`;
+}

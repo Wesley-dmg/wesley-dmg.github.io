@@ -1,6 +1,6 @@
 ---
 title: "Backend and REST API with Django or FastAPI"
-description: "Backend and REST API development with Python: Django REST framework or FastAPI, authentication, documented endpoints, background tasks and tests."
+description: "Python backend and REST APIs: Django REST framework or FastAPI, authentication, background tasks, tests. Cotonou, Benin, and remote."
 date: 2026-12-22
 tags: ["REST API", "Django REST framework", "FastAPI", "Python backend developer"]
 language: en

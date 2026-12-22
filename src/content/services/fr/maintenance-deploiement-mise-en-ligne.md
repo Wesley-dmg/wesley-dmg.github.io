@@ -1,6 +1,6 @@
 ---
 title: "Maintenance, déploiement et mise en ligne"
-description: "Mettre en ligne votre application Django ou Python et la garder en bonne santé : déploiement Docker, vérifications automatiques, suivi des erreurs et corrections."
+description: "Mise en ligne et maintenance d'applications Django et Python : Docker, contrôles automatiques, suivi des erreurs. Cotonou, Bénin, à distance."
 date: 2026-12-22
 tags: ["déploiement", "maintenance de site web", "Docker", "déployer une application Django"]
 language: fr

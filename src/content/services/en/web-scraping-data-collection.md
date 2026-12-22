@@ -1,6 +1,6 @@
 ---
 title: "Web Scraping and Data Collection"
-description: "Web scraping and data collection with Python, delivered as Excel or CSV: prices, listings, directories and leads, collected with respect for site rules."
+description: "Web data collection with Python, delivered as Excel or CSV: prices, listings, directories, respecting site rules. Benin and remote."
 date: 2026-12-22
 tags: ["web scraping", "data extraction", "data collection", "scraping to Excel"]
 language: en

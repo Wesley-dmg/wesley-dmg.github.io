@@ -1,6 +1,6 @@
 ---
 title: "Application web sur mesure Python et Django"
-description: "Application web sur mesure en Python et Django : comptes utilisateurs, tableaux de bord, formulaires, flux de travail, construite selon votre cahier des charges."
+description: "Application web sur mesure en Python et Django : comptes, tableaux de bord, flux de travail. Développeur à Cotonou, au Bénin, et à distance."
 date: 2026-12-22
 tags: ["développeur Django", "application web sur mesure", "développement web Python"]
 language: fr

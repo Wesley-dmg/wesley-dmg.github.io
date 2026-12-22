@@ -1,6 +1,6 @@
 ---
 title: "AI Chatbots and WhatsApp Assistants"
-description: "AI chatbot or assistant for your website or WhatsApp: it answers from your own documents, admits when it does not know, and a person can validate replies."
+description: "AI chatbot for your website or WhatsApp: it answers from your documents, with optional human approval. Businesses in Benin and remote."
 date: 2026-12-22
 tags: ["AI chatbot", "WhatsApp chatbot", "AI assistant for business", "human in the loop"]
 language: en

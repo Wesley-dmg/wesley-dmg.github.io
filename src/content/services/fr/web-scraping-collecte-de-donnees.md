@@ -1,6 +1,6 @@
 ---
 title: "Web scraping et collecte de données"
-description: "Web scraping et collecte de données avec Python, livrés en Excel ou CSV : prix, annonces, annuaires et prospects, collectés dans le respect des règles des sites."
+description: "Collecte de données web avec Python, livrée en Excel ou CSV : prix, annonces, annuaires, dans le respect des règles. Bénin et à distance."
 date: 2026-12-22
 tags: ["web scraping", "extraction de données web", "collecte de données", "scraping vers Excel"]
 language: fr

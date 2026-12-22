@@ -1,6 +1,6 @@
 ---
 title: "Maintenance, Deployment and Going Live"
-description: "Put your Django or Python application online and keep it healthy: Docker deployment, automated checks, error tracking, updates and fixes after launch."
+description: "Deployment and maintenance of Django and Python applications: Docker, automated checks, error tracking. Cotonou, Benin, and remote."
 date: 2026-12-22
 tags: ["deployment", "website maintenance", "Docker", "Django deployment"]
 language: en

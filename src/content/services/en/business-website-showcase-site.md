@@ -1,6 +1,6 @@
 ---
-title: "Business Website and Showcase Site"
-description: "Business website or showcase site for a small company, shop or school: clear pages, fast on mobile, easy to find on Google, with a contact button."
+title: "Business Website Development in Benin"
+description: "Showcase website for a small business, shop or school in Benin: clear pages, fast on mobile, contact button. Developer in Cotonou, also remote."
 date: 2026-12-22
 tags: ["business website", "showcase website", "website for small business"]
 language: en
@@ -27,6 +27,7 @@ steps:
   - { title: "Build", text: "I build the pages, then show you a working version to correct." }
   - { title: "Put online", text: "Domain, deployment and checks on mobile before going live." }
 stack: ["Python", "Django", "Astro", "Tailwind CSS", "Docker", "GitHub Actions", "Cloudflare", "GitHub Pages"]
+blog: ["prix-site-web-benin"]
 priceFactors: ["The number of pages and languages.", "The texts, photos and logo: provided by you or to be prepared.", "Extra features: contact form, WhatsApp button, map.", "The deadline you need."]
 faq:
   - { question: "Do I already need a domain name and hosting?", answer: "No. I help you choose and set up the domain name and hosting when the site goes live." }

@@ -1,6 +1,6 @@
 ---
 title: "Process Automation with Python and AI"
-description: "Automate repetitive tasks with Python, with or without AI: reports, e-mails, documents, notifications and data entry, running reliably in the background."
+description: "Automate repetitive tasks with Python, with or without AI: reports, e-mails, documents, data entry. Cotonou, Benin, and remote."
 date: 2026-12-22
 tags: ["process automation", "Python automation", "AI automation", "business automation"]
 language: en

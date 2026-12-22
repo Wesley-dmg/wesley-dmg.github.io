@@ -1,6 +1,6 @@
 ---
 title: "Chatbot IA et assistant WhatsApp pour PME"
-description: "Chatbot IA ou assistant pour votre site ou WhatsApp : il répond à partir de vos documents, dit quand il ne sait pas, et une personne peut valider les réponses."
+description: "Chatbot IA pour site ou WhatsApp : il répond à partir de vos documents, avec validation humaine possible. PME au Bénin et à distance."
 date: 2026-12-22
 tags: ["chatbot IA", "chatbot WhatsApp", "assistant IA pour entreprise", "validation humaine"]
 language: fr

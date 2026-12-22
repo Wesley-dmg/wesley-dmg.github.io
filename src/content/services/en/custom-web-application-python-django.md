@@ -1,6 +1,6 @@
 ---
 title: "Custom Web Application with Django"
-description: "Custom web application with Python and Django: user accounts, dashboards, forms, payments or workflows, built to your specification and ready to deploy."
+description: "Custom web application with Python and Django: accounts, dashboards, workflows. Developer based in Cotonou, Benin, working remotely too."
 date: 2026-12-22
 tags: ["Django developer", "custom web application", "Python web development"]
 language: en

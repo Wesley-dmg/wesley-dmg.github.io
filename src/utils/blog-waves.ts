@@ -23,10 +23,11 @@ export interface BlogWaveEntry {
 
 // Ordre = ordre de publication conseillé à l'intérieur d'une vague.
 export const blogWaves: readonly BlogWaveEntry[] = [
-  // Vague 1 : intégration d'IA et automatisation avec Python/Django (services IA et chatbot).
-  { wave: 1, translationKey: 'add-ai-to-existing-django-app', en: 'add-ai-to-existing-django-app', fr: 'add-ai-to-existing-django-app' },
-  { wave: 1, translationKey: 'claude-api-python', en: 'claude-api-python', fr: 'claude-api-python' },
-  { wave: 1, translationKey: 'creer-agent-ia-claude-python', en: 'creer-agent-ia-claude-python', fr: 'creer-agent-ia-claude-python' },
+  { wave: 1, translationKey: 'prix-site-web-benin', en: 'website-cost-benin', fr: 'prix-site-web-benin' },
+  // Le numéro `wave` de chaque ligne fait foi. Vague 1 : articles destinés aux clients (prix, caisse, école, assistant).
+  { wave: 2, translationKey: 'add-ai-to-existing-django-app', en: 'add-ai-to-existing-django-app', fr: 'add-ai-to-existing-django-app' },
+  { wave: 2, translationKey: 'claude-api-python', en: 'claude-api-python', fr: 'claude-api-python' },
+  { wave: 2, translationKey: 'creer-agent-ia-claude-python', en: 'creer-agent-ia-claude-python', fr: 'creer-agent-ia-claude-python' },
   { wave: 1, translationKey: 'assistant-ia-whatsapp-pme', en: 'assistant-ia-whatsapp-pme', fr: 'assistant-ia-whatsapp-pme' },
   { wave: 1, translationKey: 'ai-agent-vs-chatbot-vs-automation', en: 'ai-agent-vs-chatbot-vs-automation', fr: 'agent-ia-chatbot-automatisation' },
   { wave: 1, translationKey: 'prix-assistant-ia-logiciel-sur-mesure', en: 'prix-assistant-ia-logiciel-sur-mesure', fr: 'prix-assistant-ia-logiciel-sur-mesure' },
@@ -45,8 +46,8 @@ export const blogWaves: readonly BlogWaveEntry[] = [
   { wave: 3, translationKey: 'google-maps-prospecting', en: 'scrape-google-maps-for-leads', fr: 'scraper-google-maps-prospection' },
   { wave: 3, translationKey: 'price-monitoring-python', en: 'competitor-price-monitoring-python', fr: 'veille-prix-concurrents-python' },
   { wave: 3, translationKey: 'website-data-to-excel', en: 'website-data-to-excel', fr: 'donnees-site-web-vers-excel' },
-  { wave: 3, translationKey: 'logiciel-caisse-hors-ligne', en: 'logiciel-caisse-hors-ligne', fr: 'logiciel-caisse-hors-ligne' },
-  { wave: 3, translationKey: 'logiciel-gestion-scolaire', en: 'logiciel-gestion-scolaire', fr: 'logiciel-gestion-scolaire' },
+  { wave: 1, translationKey: 'logiciel-caisse-hors-ligne', en: 'logiciel-caisse-hors-ligne', fr: 'logiciel-caisse-hors-ligne' },
+  { wave: 1, translationKey: 'logiciel-gestion-scolaire', en: 'logiciel-gestion-scolaire', fr: 'logiciel-gestion-scolaire' },
   { wave: 3, translationKey: 'etude-de-cas-cartographie-sites-telecoms', en: 'etude-de-cas-cartographie-sites-telecoms', fr: 'etude-de-cas-cartographie-sites-telecoms' },
 ];
 
