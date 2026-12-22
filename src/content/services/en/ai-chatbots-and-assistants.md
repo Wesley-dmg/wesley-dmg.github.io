@@ -28,6 +28,12 @@ steps:
   - { title: "Launch with control", text: "Validation settings, pause switch and logs." }
 stack: ["Python", "Django", "RAG", "Claude API", "OpenAI", "WhatsApp Cloud API", "Twilio", "Telegram", "pgvector", "PostgreSQL", "Celery", "Redis"]
 priceFactors: ["The knowledge sources: documents, FAQ, website.", "The channel: website, WhatsApp or other.", "Human approval of answers.", "The languages to support."]
+faq:
+  - { question: "Can the chatbot give wrong answers?", answer: "It answers only from your documents. When it finds nothing, it says it does not know or hands over to a person. No AI is perfect, which is why human approval exists." }
+  - { question: "Can I approve answers before they are sent?", answer: "Yes. You can approve, edit or refuse each answer, or switch the assistant to automatic or paused mode, depending on your confidence." }
+  - { question: "Which channels can it run on?", answer: "On WhatsApp, in a chat built into your website, and on Telegram if needed. The channel is chosen with you at the start." }
+  - { question: "How do I update what it knows?", answer: "Your documents are its only source of answers. When they change, you replace them and I explain how to update the assistant." }
+  - { question: "What is not included?", answer: "WhatsApp Business fees, the model provider's fees and hosting are not included by default. We clarify each point before starting." }
 blog: ["assistant-ia-whatsapp-pme", "ai-agent-vs-chatbot-vs-automation", "rag-donnees-entreprise", "creer-agent-ia-claude-python"]
 projects: ["wassa", "ragkit"]
 related: ["service-ai-integration", "service-process-automation", "service-web-application"]
@@ -36,3 +42,7 @@ related: ["service-ai-integration", "service-process-automation", "service-web-a
 Wassa, listed below, is an MVP of this kind of assistant: it answers from a company's data, and the owner approves, edits or refuses each answer in one gesture, or puts it in automatic or paused mode. It was delivered first on WhatsApp.
 
 Whether you need a chatbot, an agent or a simple automation is not always obvious; the linked article helps you decide before spending anything.
+
+## Your data and confidentiality
+
+An assistant reads your documents to answer. The useful passages are sent to the chosen model (for example Claude or OpenAI), which processes them under its terms. I send only what is necessary, I keep keys out of the code, and conversations are kept in logs you can review. For very sensitive documents, we discuss it before choosing the model. I do not replace legal advice.

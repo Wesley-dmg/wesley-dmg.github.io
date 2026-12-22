@@ -28,6 +28,12 @@ steps:
   - { title: "Lancer en gardant le contrôle", text: "Réglages de validation, interrupteur de pause et journaux." }
 stack: ["Python", "Django", "RAG", "Claude API", "OpenAI", "WhatsApp Cloud API", "Twilio", "Telegram", "pgvector", "PostgreSQL", "Celery", "Redis"]
 priceFactors: ["Les sources de connaissance : documents, FAQ, site web.", "Le canal : site, WhatsApp ou autre.", "La validation des réponses par une personne.", "Les langues à gérer."]
+faq:
+  - { question: "Le chatbot peut-il répondre faux ?", answer: "Il répond uniquement à partir de vos documents. Quand il ne trouve rien, il dit qu'il ne sait pas ou renvoie vers une personne. Aucune IA n'est parfaite : c'est pourquoi la validation humaine existe." }
+  - { question: "Puis-je valider les réponses avant qu'elles partent ?", answer: "Oui. Vous pouvez approuver, modifier ou refuser chaque réponse, ou passer l'assistant en mode automatique ou en pause, selon votre confiance." }
+  - { question: "Sur quels canaux peut-il fonctionner ?", answer: "Sur WhatsApp, sur un chat intégré à votre site, et selon le besoin sur Telegram. Le canal est choisi avec vous au départ." }
+  - { question: "Comment mettre à jour ses connaissances ?", answer: "Vos documents sont la seule source de réponses. Quand ils changent, vous les remplacez et j'explique comment mettre à jour l'assistant." }
+  - { question: "Qu'est-ce qui n'est pas inclus ?", answer: "Les frais de WhatsApp Business, du fournisseur du modèle et de l'hébergement ne sont pas inclus par défaut. Nous précisons chaque point avant de commencer." }
 blog: ["assistant-ia-whatsapp-pme", "ai-agent-vs-chatbot-vs-automation", "rag-donnees-entreprise", "creer-agent-ia-claude-python"]
 projects: ["wassa", "ragkit"]
 related: ["service-ai-integration", "service-process-automation", "service-web-application"]
@@ -36,3 +42,7 @@ related: ["service-ai-integration", "service-process-automation", "service-web-a
 Wassa, listé plus bas, est un MVP de ce type d'assistant : il répond à partir des données d'une entreprise, et le patron approuve, modifie ou refuse chaque réponse en un geste, ou le met en mode automatique ou en pause. Il a d'abord été livré sur WhatsApp.
 
 Savoir si vous avez besoin d'un chatbot, d'un agent ou d'une simple automatisation n'est pas toujours évident ; l'article lié vous aide à décider avant de dépenser quoi que ce soit.
+
+## Vos données et la confidentialité
+
+Un assistant lit vos documents pour répondre. Les passages utiles sont envoyés au modèle choisi (par exemple Claude ou OpenAI), qui les traite selon ses conditions. Je n'envoie que le nécessaire, je garde les clés hors du code et les conversations sont conservées dans des journaux que vous pouvez consulter. Pour des documents très sensibles, nous en parlons avant de choisir le modèle. Je ne remplace pas un avis juridique.

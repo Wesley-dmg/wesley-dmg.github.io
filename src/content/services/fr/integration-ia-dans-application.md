@@ -28,6 +28,12 @@ steps:
   - { title: "Passation", text: "Code propre, un README et une vraie passation." }
 stack: ["Python", "Django", "FastAPI", "Claude API", "OpenAI", "Gemini", "LangChain", "MCP", "RAG", "pgvector", "PostgreSQL", "Celery", "Redis", "Docker"]
 priceFactors: ["La fonction visée : recherche, résumés, chat.", "Le volume et la qualité de vos documents.", "Le modèle choisi et l'usage prévu, qui détermine le coût des appels au modèle.", "Les solutions de repli et les tests demandés."]
+faq:
+  - { question: "L'IA peut-elle inventer des réponses ?", answer: "Oui, c'est un risque réel avec tout modèle. Pour le réduire, je fais répondre l'IA à partir de vos documents (RAG), je lui demande de dire qu'elle ne sait pas quand elle ne trouve pas, et je prévois une validation humaine là où une erreur coûterait cher." }
+  - { question: "Mes données seront-elles envoyées à une entreprise tierce ?", answer: "Les passages envoyés au modèle sont traités par son fournisseur (par exemple Anthropic ou OpenAI) selon ses conditions. J'envoie seulement le nécessaire. Pour des données très sensibles, nous pouvons étudier un modèle exécuté sur votre propre serveur." }
+  - { question: "Combien coûtent les appels au modèle ?", answer: "Ils sont facturés par le fournisseur selon l'usage. Je vous aide à estimer ce coût avant de commencer, à partir du volume prévu, et je mets des limites pour éviter les mauvaises surprises." }
+  - { question: "Dois-je changer mon application actuelle ?", answer: "En général non. J'ajoute la fonction à côté, souvent comme un service séparé, pour que votre code existant reste intact." }
+  - { question: "Qu'est-ce qui n'est pas inclus ?", answer: "Les frais du fournisseur du modèle et l'hébergement ne sont pas inclus par défaut. Nous précisons chaque point avant de commencer." }
 blog: ["add-ai-to-existing-django-app", "claude-api-python", "claude-vs-openai-api", "rag-donnees-entreprise", "mcp-server-python"]
 projects: ["wassa", "ragkit"]
 related: ["service-ai-chatbots", "service-process-automation", "service-backend-rest-api"]
@@ -38,3 +44,11 @@ Le but est une amélioration petite et mesurable, pas une vitrine d'IA. J'ajoute
 Wassa (un assistant avec validation humaine, MVP) et ragkit (une boîte à outils RAG modulaire, en cours) montrent ma manière de travailler. Les deux pages disent ce qui est terminé et ce qui ne l'est pas.
 
 Choisir entre Claude et OpenAI dépend de la tâche, du coût et de vos contraintes ; la comparaison liée explique les critères.
+
+## Quand l'IA n'est pas la bonne solution
+
+L'IA n'est pas utile partout. Si une règle simple suffit (un calcul, un tri, une recherche exacte), un script ordinaire coûte moins cher et se comporte de façon plus prévisible. Si vos données sont rares ou mal tenues, l'IA n'en tirera rien de fiable. Je vous le dis dès le premier échange plutôt que de vendre une fonction inutile.
+
+## Vos données et la confidentialité
+
+Quand une fonction utilise un modèle comme Claude ou OpenAI, les passages envoyés au modèle sont traités par ce fournisseur selon ses conditions. J'envoie seulement ce qui est nécessaire, je garde les clés d'API hors du code et je peux limiter ce qui est transmis. Si vos documents sont très sensibles, nous en parlons avant de choisir le modèle, y compris un modèle exécuté sur votre propre serveur. Je ne remplace pas un avis juridique.

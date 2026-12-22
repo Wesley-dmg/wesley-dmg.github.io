@@ -28,6 +28,12 @@ steps:
   - { title: "Maintenir", text: "Surveillance, mises à jour et corrections selon ce qui est convenu." }
 stack: ["Docker", "Docker Compose", "GitHub Actions", "Linux", "Nginx", "Gunicorn", "Render", "Railway", "Vercel", "AWS", "OVH", "Cloudflare", "Sentry", "Python", "Django", "PostgreSQL"]
 priceFactors: ["La taille et l'état de l'application.", "La fréquence des mises à jour et du suivi.", "L'hébergement choisi.", "Le niveau de réactivité attendu."]
+faq:
+  - { question: "Quel hébergement me conseillez-vous ?", answer: "Cela dépend de votre application et de votre budget. Selon le cas : une plateforme comme Render, Railway ou Vercel pour aller vite, ou un serveur privé (VPS, par exemple chez OVH) pour plus de contrôle. Je vous explique le compromis avant de choisir." }
+  - { question: "Pouvez-vous reprendre une application que je n'ai pas faite ?", answer: "Souvent oui. Je commence par examiner ce qui tourne et ce qui peut casser, puis je vous dis ce qui est faisable avant de m'engager." }
+  - { question: "Comment les mises à jour sont-elles faites sans risque ?", answer: "Des vérifications automatiques tournent avant chaque mise en production, et un plan de retour arrière permet de revenir à la version précédente si besoin." }
+  - { question: "Que comprend la maintenance ?", answer: "Surveillance des erreurs, mises à jour et corrections, selon ce que nous convenons ensemble. Le périmètre est écrit avant de commencer." }
+  - { question: "Qu'est-ce qui n'est pas inclus ?", answer: "Les frais d'hébergement, de nom de domaine et d'outils tiers ne sont pas inclus par défaut. Nous précisons chaque point avant de commencer." }
 projects: ["sgu"]
 related: ["service-web-application", "service-backend-rest-api", "service-business-website"]
 ---
@@ -35,3 +41,7 @@ related: ["service-web-application", "service-backend-rest-api", "service-busine
 Une application déployée doit pouvoir être modifiée sans danger. Je l'empaquette pour que la même version tourne partout, je lance des vérifications automatiques avant chaque mise en production et je mets en place un suivi des erreurs pour que les pannes soient visibles.
 
 SGU, listé plus bas, tourne avec Docker et un suivi des erreurs.
+
+## Exemples de ce qui est possible
+
+Ce sont des exemples de ce que ce service peut couvrir : mettre en ligne une application Django qui ne tourne que sur un ordinateur, automatiser les mises à jour pour qu'elles ne se fassent plus à la main, ou ajouter un suivi des erreurs pour voir les pannes avant les clients.

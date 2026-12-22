@@ -28,6 +28,12 @@ steps:
   - { title: "Schedule if needed", text: "Regular runs and a history of changes." }
 stack: ["Python", "Playwright", "Selenium", "Django", "PostgreSQL", "Celery", "Redis", "Docker"]
 priceFactors: ["The number of sites and pages to collect.", "How often the data is collected.", "The delivery format: Excel or CSV.", "The access rules of each site."]
+faq:
+  - { question: "Is web scraping legal?", answer: "It depends on the data, the site and the country. I do not bypass protections and I do not collect personal data without a legal basis. The first step is always to check what is allowed; I do not replace legal advice." }
+  - { question: "In what format will I receive the data?", answer: "In Excel or CSV, with clean columns, no duplicates and a short note explaining what was collected, from where, and the limits." }
+  - { question: "Can the collection run regularly?", answer: "Yes. A collection can be scheduled (for example daily) to keep a history of prices or listings." }
+  - { question: "What if a site changes?", answer: "A site that changes its structure can break a collector. This is a normal limit: we agree in advance on who fixes it and how." }
+  - { question: "What is not included?", answer: "Hosting for regular collection and any third-party tool fees are not included by default. We clarify each point before starting." }
 blog: ["web-scraping-python-exemple", "web-scraping-legal", "website-data-to-excel", "google-maps-prospecting", "price-monitoring-python"]
 projects: ["dataharvest"]
 related: ["service-process-automation", "service-ai-integration", "service-backend-rest-api"]
@@ -36,3 +42,7 @@ related: ["service-process-automation", "service-ai-integration", "service-backe
 I do not bypass protections or collect personal data without a legal basis. The first step is always to check whether the collection is allowed, which the linked article on legality explains.
 
 DataHarvest, listed below, is a data-collection project still in preparation. The linked articles show the method with a complete, polite scraper and four ways to get website data into Excel.
+
+## Examples of possible collections
+
+These are examples of what this service can cover, not completed projects: tracking competitors' product prices, gathering a list of businesses from a public directory into a table, watching for new listings. For each case, the first step is to check that collection is permitted.
