@@ -198,7 +198,7 @@ export async function ogImageFor(image: ImageMetadata | undefined, alt: string |
   return { url: absoluteUrl(photo.src), alt };
 }
 
-const TITLE_MAX = 62;
+const TITLE_MAX = 60;
 const DESCRIPTION_MAX = 160;
 
 /** Retire le nom du site d'un titre quand il le ferait couper dans les résultats. */
