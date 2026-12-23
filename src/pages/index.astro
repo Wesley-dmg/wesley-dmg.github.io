@@ -12,7 +12,7 @@ const en = localizedPath('en');
 const fr = localizedPath('fr');
 // Aperçu des partages et des moteurs : la racine renvoie vers l'anglais (canonical), sans noindex.
 const title = `${SITE_NAME} | Python and Django developer in Benin`;
-const description = `${useTranslations('en')('home.description')} Available remotely.`;
+const description = useTranslations('en')('home.description');
 const descriptionFr = useTranslations('fr')('home.description');
 const image = new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/og/default.png`, Astro.site).href;
 ---
