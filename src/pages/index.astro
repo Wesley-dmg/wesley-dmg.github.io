@@ -5,6 +5,7 @@
 import '../styles/global.css';
 import { localizedPath, localizedUrl, useTranslations } from '../i18n/utils';
 import { SITE_NAME, profiles } from '../utils/site';
+import SocialLinks from '../components/ui/SocialLinks.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 import { personNode, rootSiteNode } from '../utils/seo';
 
@@ -58,9 +59,8 @@ const image = new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/og/default
         <a href={en} hreflang="en" lang="en" class="underline">English</a>
         <a href={fr} hreflang="fr" lang="fr" class="underline">Français</a>
       </p>
+      <div class="mt-4 flex justify-center"><SocialLinks lang="en" only={["github", "linkedin"]} /></div>
       <p class="mt-4 flex justify-center gap-6">
-        <a href={profiles.github} rel="me" class="underline">GitHub</a>
-        <a href={profiles.linkedin} rel="me" class="underline">LinkedIn</a>
         <a href={profiles.codeur} rel="me" class="underline">Codeur</a>
         <a href={profiles.codeurSecond} rel="me" class="underline">Codeur (2)</a>
       </p>

@@ -180,3 +180,14 @@ section[aria-labelledby="about-title"] { background: #171717; border-top: 6px so
 header .glass, body:has(.page-backdrop) header .glass { background: rgb(34 32 33 / 0.92); -webkit-backdrop-filter: blur(28px) saturate(1.3); backdrop-filter: blur(28px) saturate(1.3); border: 1px solid rgb(255 255 255 / 0.24); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 0.75rem 2rem rgb(0 0 0 / 0.55); }
 section[aria-labelledby="home-process"] { overflow-x: clip; }
 section[aria-labelledby="home-projects"] .hud-tag { color: #8c0a2a; }
+
+/* Réseaux sociaux : toujours en icône ronde. */
+.social-icon:hover, .social-icon:focus-visible { background: #96082c; border-color: #d9b36c; color: #fff; }
+header .social-icon { width: 2.75rem; height: 2.75rem; }
+/* Menu replié (téléphone, tablette) : coins arrondis normaux (999px le rendait ovale une fois ouvert), fond plein à l'ouverture. */
+@media (max-width: 1199.98px) {
+  header .glass { border-radius: 1.5rem; }
+  header .glass:has([data-open]) { background: #1f1d1e; max-height: calc(100dvh - 2rem); overflow-y: auto; overscroll-behavior: contain; }
+  header [data-menu] nav ul a[hreflang] { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; }
+  header [data-motion-toggle] { min-height: 2.75rem; }
+}

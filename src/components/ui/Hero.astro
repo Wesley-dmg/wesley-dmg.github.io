@@ -20,6 +20,7 @@ const t = useTranslations(lang);
     <div class="max-w-xl">
       <p class="font-semibold text-cyan">Wesley Domingo · {t('site.role')}</p>
       <h1 id="hero-title" class="mt-4 text-4xl text-balance md:text-5xl">{t('home.hero.title')}</h1>
+      <p class="mt-5 text-lg text-pearl">{t('home.hero.subtitle')}</p>
       <p class="trust mt-6 text-lg">{lang === 'fr' ? '18+ projets sur GitHub, en activité depuis 2023.' : '18+ projects on GitHub, working since 2023.'}</p>
       <div class="btn-row mt-8">
         <a class="btn-hero" href={whatsappUrl(contact.whatsapp, lang === 'fr' ? 'Bonjour Wesley, j’ai vu votre site et je voudrais parler de mon projet.' : 'Hello Wesley, I saw your website and would like to talk about my project.')}>WhatsApp</a>

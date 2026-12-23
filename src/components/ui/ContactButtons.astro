@@ -1,8 +1,9 @@
 ---
 import { useTranslations, type Lang } from '../../i18n/utils';
-import { contact, profiles } from '../../utils/site';
+import { contact } from '../../utils/site';
 import { whatsappUrl } from '../../scripts/whatsapp';
 import Button from './Button.astro';
+import SocialLinks from './SocialLinks.astro';
 
 interface Props {
   lang: Lang;
@@ -12,12 +13,12 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<div class="flex flex-wrap gap-4">
+<div class="flex flex-wrap items-center gap-4">
   {contact.whatsapp && (
     <Button href={whatsappUrl(contact.whatsapp, t('contact.whatsappMessage'))} variant="primary">
       {t('contact.whatsapp')}
     </Button>
   )}
   {contact.email && <Button href={`mailto:${contact.email}`}>{t('contact.email')}</Button>}
-  <Button href={profiles.linkedin}>{t('contact.linkedin')}</Button>
+  <SocialLinks lang={lang} only={['linkedin']} />
 </div>

@@ -8,9 +8,11 @@ interface Props {
   lang: Lang;
   /** Taille de l'icône en pixels. */
   size?: number;
+  /** Réseaux à afficher (tous par défaut). */
+  only?: (keyof typeof socialIcons)[];
 }
 
-const { lang, size = 22 } = Astro.props;
+const { lang, size = 22, only } = Astro.props;
 const t = useTranslations(lang);
 
 // Liens de contact validés par Wesley (src/utils/site.ts). Un lien dont la donnée est vide n'est pas affiché.
@@ -21,16 +23,17 @@ const items = [
   { id: 'linkedin', href: profiles.linkedin, label: t('social.linkedin'), external: true },
   { id: 'upwork', href: profiles.upwork, label: t('social.upwork'), external: true },
 ].filter(Boolean) as { id: keyof typeof socialIcons; href: string; label: string; external: boolean }[];
+const shown = only ? items.filter((item) => only.includes(item.id)) : items;
 ---
 
 <ul class="flex flex-wrap gap-3">
-  {items.map((item) => (
+  {shown.map((item) => (
     <li>
       <a
         href={item.href}
         rel={item.external ? 'me noopener noreferrer' : undefined}
         target={item.external ? '_blank' : undefined}
-        class="glass flex h-12 w-12 items-center justify-center rounded-xl text-pearl transition hover:text-cyan"
+        class="social-icon flex h-12 w-12 items-center justify-center rounded-full border border-glass-border bg-glass text-ink transition"
         aria-label={item.label}
         title={item.label}
       >
