@@ -1,4 +1,5 @@
 ---
+import Banner from '../ui/Banner.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CategoryChips from '../ui/CategoryChips.astro';
 import SkillGroups from './SkillGroups.astro';
@@ -15,8 +16,10 @@ const entries = await getPublished('skills', lang);
 
 <BaseLayout title={t('skills.title')} description={t('skills.description')} lang={lang} path="skills/" breadcrumbs={[{ name: t('nav.skills'), path: 'skills/' }]}>
   <section class="mx-auto max-w-5xl px-6 pt-16" aria-labelledby="list-title">
+    <Banner variant="split">
     <h1 id="list-title" class="text-4xl font-semibold md:text-5xl">{t('skills.heading')}</h1>
     <p class="mt-4 max-w-2xl text-lg text-muted">{t('skills.intro')}</p>
+    </Banner>
 
     {entries.length === 0 ? (
       <p class="glass mt-10 p-8 text-muted">{t('skills.empty')}</p>

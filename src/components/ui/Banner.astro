@@ -1,0 +1,15 @@
+---
+// En-tête de page : une forme différente selon la page (photo pleine, texte + photo, rubis, blanc, filet).
+import { Image } from 'astro:assets';
+import code from '../../assets/backgrounds/home/code.jpg';
+import equipe from '../../assets/backgrounds/home/equipe.jpg';
+
+interface Props { variant: 'photo' | 'split' | 'ruby' | 'light' | 'rule' }
+const { variant } = Astro.props;
+---
+
+<div class:list={['banner', `banner-${variant}`]}>
+  {variant === 'photo' && <Image src={equipe} alt="" widths={[640, 1280]} sizes="(min-width: 1024px) 976px, 100vw" format="webp" loading="eager" class="banner-img" />}
+  <div class="banner-text"><slot /></div>
+  {variant === 'split' && <Image src={code} alt="" widths={[480, 900]} sizes="(min-width: 768px) 360px, 100vw" format="webp" loading="eager" class="banner-side" />}
+</div>

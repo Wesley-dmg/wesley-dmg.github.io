@@ -16,9 +16,9 @@ const { title, description, status, pillar, stack, draft, image, imageAlt } = en
 
 <article class="project-card glass hud-card relative p-6" data-pillar={pillar}>
   {image && (
-    <img src={image.src} width={image.width} height={image.height} alt={imageAlt ?? ''} loading="lazy" class="mb-4 h-auto w-full rounded-lg" />
+    <img src={image.src} width={image.width} height={image.height} alt={imageAlt ?? ''} loading="lazy" class="card-img" />
   )}
-  <p class="flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
+  <p class="flex flex-wrap items-center gap-2 text-xs text-muted">
     <span>{t(`project.pillar.${pillar}` as TranslationKey)}</span>
     <span class="rounded-full border border-glass-border px-2 py-0.5 text-ink">{t(`project.status.${status}` as TranslationKey)}</span>
     {draft && <span>{t('draft.badge')}</span>}
@@ -30,4 +30,8 @@ const { title, description, status, pillar, stack, draft, image, imageAlt } = en
   {stack.length > 0 && (
     <ul class="mt-4 flex flex-wrap gap-2">{stack.map((item) => <li><Tag>{item}</Tag></li>)}</ul>
   )}
+  <div class="see-icons">
+    {entry.data.demoUrl && <a class="see" href={entry.data.demoUrl} title={lang === 'fr' ? 'Voir le site' : 'Visit the site'} aria-label={lang === 'fr' ? 'Voir le site' : 'Visit the site'}><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>}
+    <a class="see" href={localizedPath(lang, `projects/${entrySlug(entry.id)}/`)} title={lang === 'fr' ? 'Voir les détails' : 'See details'} aria-hidden="true" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></a>
+  </div>
 </article>

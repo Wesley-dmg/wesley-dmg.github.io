@@ -29,7 +29,7 @@ const rest = entries.filter((entry) => entry !== featured);
   {rest.map((entry) => <ArticleCard entry={entry} lang={lang} />)}
   <!-- Bouton lu par BlogSearch : caché sans JavaScript, où tous les articles restent visibles. -->
   <div slot="after" class="blog-more mt-8 hidden">
-    <button type="button" class="glass rounded-full px-6 py-3 font-mono text-sm text-cyan hover:underline" data-more>
+    <button type="button" class="glass rounded-full px-6 py-3 text-sm text-cyan hover:underline" data-more>
       {t('blog.more')}
     </button>
   </div>

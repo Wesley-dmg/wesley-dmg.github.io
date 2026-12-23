@@ -1,4 +1,5 @@
 ---
+import Banner from '../ui/Banner.astro';
 import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -41,10 +42,12 @@ const schema = [projectNode({ lang, path, title, description, date, updated, tag
   breadcrumbs={[{ name: t('nav.projects'), path: 'projects/' }, { name: title, path }]}
 >
   <div class="mx-auto max-w-3xl px-6 pt-12">
-    <a href={localizedPath(lang, 'projects/')} class="font-mono text-sm text-muted transition hover:text-ink">← {t('projects.back')}</a>
-    {draft && <p class="mt-6 font-mono text-xs text-amber-200/80">{t('draft.badge')}</p>}
+    <a href={localizedPath(lang, 'projects/')} class="text-sm text-muted transition hover:text-ink">← {t('projects.back')}</a>
+    {draft && <p class="mt-6 text-xs text-amber-200/80">{t('draft.badge')}</p>}
+    <Banner variant="light">
     <h1 class="mt-6 text-4xl font-semibold text-balance md:text-5xl">{title}</h1>
     <p class="mt-4 text-lg text-muted">{description}</p>
+    </Banner>
 
     {demoUrl && <div class="mt-6"><Button href={demoUrl} variant="primary">{t('project.demo.cta')}</Button></div>}
 

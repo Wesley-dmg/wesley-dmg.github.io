@@ -1,6 +1,6 @@
 ---
+import Banner from '../ui/Banner.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageBackdrop from '../ui/PageBackdrop.astro';
 import { useTranslations, type Lang, type TranslationKey } from '../../i18n/utils';
 
 interface Props {
@@ -16,17 +16,16 @@ const key = (suffix: string) => `${section}.${suffix}` as TranslationKey;
 ---
 
 <BaseLayout title={t(key('title'))} description={t(key('description'))} lang={lang} path={`${section}/`} breadcrumbs={[{ name: t(`nav.${section}`), path: `${section}/` }]}>
-  {section === 'blog' && <PageBackdrop name="blog" />}
   <section class="mx-auto max-w-5xl px-6 pt-16" aria-labelledby="list-title">
-    <div class:list={[section === 'blog' && 'text-veil max-w-2xl']}>
+    <Banner variant={section === 'projects' ? 'light' : section === 'skills' ? 'split' : 'rule'}>
       <h1 id="list-title" class="text-4xl font-semibold md:text-5xl">{t(key('heading'))}</h1>
       <p class="mt-4 max-w-2xl text-lg text-muted">{t(key('intro'))}</p>
-    </div>
+    </Banner>
 
     <slot name="filters" />
 
     {count > 0 ? (
-      <div class="mt-10 grid gap-6 md:grid-cols-2"><slot /></div>
+      <div class="mt-10 grid gap-6 min-[560px]:grid-cols-2"><slot /></div>
     ) : (
       <p class="glass mt-10 p-8 text-muted">{t(key('empty'))}</p>
     )}

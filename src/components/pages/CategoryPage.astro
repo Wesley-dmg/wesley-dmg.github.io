@@ -1,6 +1,6 @@
 ---
+import Banner from '../ui/Banner.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageBackdrop from '../ui/PageBackdrop.astro';
 import CategoryChips from '../ui/CategoryChips.astro';
 import ArticleCard from '../blog/ArticleCard.astro';
 import SkillGroups from '../skills/SkillGroups.astro';
@@ -39,13 +39,12 @@ const sectionKey = (suffix: string) => `category.${section}.${suffix}` as Transl
   alternates={alternates}
   breadcrumbs={[{ name: t(`nav.${section}`), path: `${section}/` }, { name: label, path }]}
 >
-  {section === 'blog' && <PageBackdrop name="blog" />}
   <section class="mx-auto max-w-5xl px-6 pt-16" aria-labelledby="list-title">
-    <div class:list={[section === 'blog' && 'text-veil max-w-2xl']}>
-      <a href={localizedPath(lang, `${section}/`)} class="font-mono text-sm text-muted transition hover:text-ink">← {t(sectionKey('back'))}</a>
+    <Banner variant="rule">
+      <a href={localizedPath(lang, `${section}/`)} class="text-sm text-muted transition hover:text-ink">← {t(sectionKey('back'))}</a>
       <h1 id="list-title" class="mt-6 text-4xl font-semibold md:text-5xl">{fill(t(sectionKey('heading')), values)}</h1>
       <p class="mt-4 max-w-2xl text-lg text-muted">{blurb}</p>
-    </div>
+    </Banner>
 
     <CategoryChips lang={lang} section={section} counts={countByCategory(all)} current={category} />
 

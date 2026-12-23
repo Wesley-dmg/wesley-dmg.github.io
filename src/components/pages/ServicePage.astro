@@ -1,4 +1,5 @@
 ---
+import Banner from '../ui/Banner.astro';
 import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -50,10 +51,12 @@ const lists = [
   breadcrumbs={[{ name: t('nav.services'), path: 'services/' }, { name: heading, path }]}
 >
   <div class="mx-auto max-w-4xl px-6 pt-12">
-    <a href={localizedPath(lang, 'services/')} class="font-mono text-sm text-muted transition hover:text-ink">← {t('service.back')}</a>
+    <a href={localizedPath(lang, 'services/')} class="text-sm text-muted transition hover:text-ink">← {t('service.back')}</a>
+    <Banner variant="ruby">
     <h1 class="mt-6 text-4xl font-semibold text-balance md:text-5xl">{heading}</h1>
     <p class="mt-4 max-w-3xl text-lg text-muted">{lead}</p>
     <div class="mt-6"><ServiceOrder lang={lang} service={title} /></div>
+    </Banner>
 
     <div class="prose-article mt-8 max-w-3xl"><Content /></div>
 

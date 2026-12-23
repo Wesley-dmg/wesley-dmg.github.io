@@ -35,7 +35,7 @@ const items = [
       <li>
         <a href={item.href} class:list={[chip, item.on ? active : idle]} aria-current={item.on ? 'page' : undefined}>
           {item.label}
-          <span class="font-mono text-xs opacity-70">{item.count}</span>
+          <span class="text-xs opacity-70">{item.count}</span>
         </a>
       </li>
     ))}

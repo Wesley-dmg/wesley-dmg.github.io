@@ -12,7 +12,7 @@ const { lang, title, url } = Astro.props;
 const t = useTranslations(lang);
 const linkedin = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
 const whatsapp = `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`;
-const link = 'rounded-full border border-glass-border px-4 py-1.5 font-mono text-xs text-muted transition hover:text-ink';
+const link = 'rounded-full border border-glass-border px-4 py-1.5 text-xs text-muted transition hover:text-ink';
 ---
 
 <aside aria-label={t('blog.share')} class="mt-12">

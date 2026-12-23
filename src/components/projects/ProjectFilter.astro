@@ -17,9 +17,9 @@ const chip = 'inline-flex min-h-11 items-center gap-2 rounded-full border border
 <!-- Sans JavaScript : tous les projets sont visibles et le filtre est caché (amélioration progressive). -->
 <nav class="project-filter mt-8 hidden" aria-label={t('project.filter.label')}>
   <ul class="flex flex-wrap gap-2" role="list">
-    <li><button type="button" class={chip} data-pillar="all" aria-pressed="true">{t('project.filter.all')} <span class="font-mono text-xs opacity-70">{total}</span></button></li>
+    <li><button type="button" class={chip} data-pillar="all" aria-pressed="true">{t('project.filter.all')} <span class="text-xs opacity-70">{total}</span></button></li>
     {counts.map((item) => (
-      <li><button type="button" class={chip} data-pillar={item.pillar} aria-pressed="false">{t(`project.pillar.${item.pillar}` as TranslationKey)} <span class="font-mono text-xs opacity-70">{item.count}</span></button></li>
+      <li><button type="button" class={chip} data-pillar={item.pillar} aria-pressed="false">{t(`project.pillar.${item.pillar}` as TranslationKey)} <span class="text-xs opacity-70">{item.count}</span></button></li>
     ))}
   </ul>
 </nav>

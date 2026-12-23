@@ -8,7 +8,6 @@ import ShareLinks from '../components/blog/ShareLinks.astro';
 import CodeCopy from '../components/blog/CodeCopy.astro';
 import CallToAction from '../components/ui/CallToAction.astro';
 import Tag from '../components/ui/Tag.astro';
-import PageBackdrop from '../components/ui/PageBackdrop.astro';
 import { useTranslations, localizedPath, localizedUrl, type Lang } from '../i18n/utils';
 import { formatDate, isoDate } from '../utils/dates';
 import { ogImageFor, blogPostingNode } from '../utils/seo';
@@ -59,7 +58,6 @@ const schema = [blogPostingNode({ lang, path: props.path, title, description: pr
   schema={schema}
   breadcrumbs={[{ name: t('nav.blog'), path: props.backPath }, { name: title, path: props.path }]}
 >
-  <PageBackdrop name="blog" />
   <div class="article-page mx-auto max-w-5xl px-6 pt-12 pb-10">
     <a href={localizedPath(lang, props.backPath)} class="text-veil inline-block font-mono text-sm text-muted transition hover:text-ink">← {props.backLabel}</a>
 

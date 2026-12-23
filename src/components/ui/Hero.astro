@@ -1,7 +1,10 @@
 ---
 import { useTranslations, localizedPath, type Lang } from '../../i18n/utils';
 import { isReady } from '../../i18n/nav';
-import Button from './Button.astro';
+import { Image } from 'astro:assets';
+import { contact } from '../../utils/site';
+import { whatsappUrl } from '../../scripts/whatsapp';
+import bureau from '../../assets/backgrounds/home/formation.jpg';
 
 interface Props {
   lang: Lang;
@@ -9,53 +12,20 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const pillars = [t('project.pillar.ai'), t('project.pillar.automation'), t('project.pillar.backend')];
 ---
 
-<!-- Sur mobile : nom, titre et boutons d'abord, visibles sans défiler (ordre CSS). -->
-<section class="hero px-6 pt-20 pb-10 max-md:flex max-md:flex-col max-md:pt-8" aria-labelledby="hero-title">
-  <span class="bracket bracket-tl" aria-hidden="true"></span>
-  <span class="bracket bracket-tr" aria-hidden="true"></span>
-
-  <div class="mx-auto grid max-w-6xl items-center gap-10 max-md:contents">
-    <div class="text-veil max-md:order-1">
-      <p class="hud-tag">// {t('site.role')}</p>
-      <p class="font-display mt-4 text-5xl leading-none font-bold tracking-wide uppercase sm:text-6xl md:text-7xl">
-        <span class="text-gradient block">Wesley</span>
-        <span class="text-gradient block">Domingo</span>
-      </p>
-      <p class="mt-5 font-mono text-xs tracking-[0.3em] text-muted uppercase">{t('home.hero.motto')}</p>
-      <ul class="hidden">
-        <!-- Les trois piliers répètent la devise juste au-dessus : masqués pour que la promesse et le bouton tiennent dans la première vue. -->
-        {pillars.map((pillar) => (
-          <li class="rounded-lg border border-glass-border bg-glass px-4 py-2 font-mono text-xs tracking-widest uppercase">{pillar}</li>
-        ))}
-      </ul>
-    </div>
-    <!-- La scène animée PlugScene (3 IA branchées sur une application) est retirée de la bannière à la demande de
-         Jorys (trop grande sur mobile). Le composant reste dans ui/PlugScene.astro pour un autre emplacement. -->
-  </div>
-
-  <div class="hud-status mx-auto mt-10 max-w-6xl max-md:order-4 max-md:mt-12 max-md:w-full">
-    <span><span class="hud-dot" aria-hidden="true"></span>{t('home.status.available')}</span>
-    <span>{t('home.status.place')}</span>
-    <span class="max-md:hidden">{t('home.status.languages')}</span>
-  </div>
-
-  <div class="text-veil mx-auto mt-8 grid max-w-6xl gap-8 max-md:order-2 max-md:mt-3 max-md:w-full max-md:gap-3 md:grid-cols-2 md:items-end md:p-8">
-    <h1 id="hero-title" class="text-3xl font-semibold text-balance md:text-5xl">
-      <span class="text-gradient">{t('home.hero.title')}</span>
-    </h1>
-    <div>
-      <p class="text-lg text-muted max-md:text-base">{t('home.hero.subtitle')}</p>
-      <div class="mt-8 flex flex-wrap gap-4 max-md:mt-4 max-md:gap-3">
-        {isReady('contact/') && (
-          <Button href={localizedPath(lang, 'contact/')} variant="primary">{t('home.cta.contact')}</Button>
-        )}
-        {isReady('projects/') && (
-          <Button href={localizedPath(lang, 'projects/')}>{t('home.cta.projects')}</Button>
-        )}
+<section class="photo-hero" aria-labelledby="hero-title">
+  <Image src={bureau} alt="" widths={[640, 1280, 2000]} sizes="(min-width: 768px) 72vw, 100vw" quality={75} format="webp" loading="eager" fetchpriority="high" class="photo-hero-img" />
+  <div class="mx-auto w-full max-w-6xl">
+    <div class="max-w-xl">
+      <p class="font-semibold text-cyan">Wesley Domingo · {t('site.role')}</p>
+      <h1 id="hero-title" class="mt-4 text-4xl text-balance md:text-5xl">{t('home.hero.title')}</h1>
+      <p class="trust mt-6 text-lg">{lang === 'fr' ? '18+ projets sur GitHub, en activité depuis 2023.' : '18+ projects on GitHub, working since 2023.'}</p>
+      <div class="btn-row mt-8">
+        <a class="btn-hero" href={whatsappUrl(contact.whatsapp, lang === 'fr' ? 'Bonjour Wesley, j’ai vu votre site et je voudrais parler de mon projet.' : 'Hello Wesley, I saw your website and would like to talk about my project.')}>WhatsApp</a>
+        {isReady('projects/') && <a class="btn-hero btn-hero-2" href={localizedPath(lang, 'projects/')}>{t('home.cta.projects')}</a>}
       </div>
     </div>
   </div>
+  <p class="photo-note">{lang === 'fr' ? 'Photo provisoire (pas Wesley)' : 'Placeholder photo (not Wesley)'}</p>
 </section>

@@ -10,3 +10,6 @@ Images **générées par IA** le 22/12/2026 avec le connecteur Figma de la sessi
 Conditions d'usage commercial : **non vérifiées**. Les conditions de Figma pour les contenus générés par ses modèles d'IA n'ont pas été lues dans cette session ; à relire avant mise en ligne commerciale. Les images brutes et les essais d'autres outils sont dans `src/assets/_essais-generateurs/` (hors commit).
 
 Anciens fonds (photos Unsplash, usage libre) : accueil par Rob Wingate (unsplash.com/photos/XG5q_aosoPo), blog par I'M ZION (unsplash.com/photos/rVcxGBT80j8). Remplacés car trop sombres.
+
+## Photos du thème du 23/12/2026 (dossier home/)
+Unsplash, licence gratuite (unsplash.com/license) : code.jpg (unsplash.com/photos/tWjzmNXKup4), equipe.jpg (/YgOCJz9uGMk), formation.jpg (/IgUR1iX0mqM). Provisoires : à remplacer par des photos de Wesley.

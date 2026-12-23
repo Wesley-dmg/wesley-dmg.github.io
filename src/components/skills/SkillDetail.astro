@@ -1,4 +1,5 @@
 ---
+import Banner from '../ui/Banner.astro';
 import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -32,7 +33,7 @@ const schema = [skillNode({ lang, path, title, description, date, updated, tags,
 // Un e-book : fichier de public/ (passe par la base du site). Un skill : SKILL.md généré au build.
 const ebookHref = downloadUrl?.startsWith('/') ? import.meta.env.BASE_URL.replace(/\/$/, '') + downloadUrl : downloadUrl;
 const skillHref = `${localizedPath(lang, 'skills/')}${slug}.md`;
-const actionClass = 'rounded-full border border-glass-border px-4 py-1.5 font-mono text-xs text-muted transition hover:text-ink';
+const actionClass = 'rounded-full border border-glass-border px-4 py-1.5 text-xs text-muted transition hover:text-ink';
 ---
 
 <BaseLayout
@@ -47,13 +48,16 @@ const actionClass = 'rounded-full border border-glass-border px-4 py-1.5 font-mo
   breadcrumbs={[{ name: t('nav.skills'), path: 'skills/' }, { name: title, path }]}
 >
   <div class="mx-auto max-w-3xl px-6 pt-12">
-    <a href={localizedPath(lang, 'skills/')} class="font-mono text-sm text-muted transition hover:text-ink">← {t('skills.back')}</a>
-    {draft && <p class="mt-6 font-mono text-xs text-amber-200/80">{t('draft.badge')}</p>}
-    <p class="mt-6 font-mono text-xs text-muted">
+    <a href={localizedPath(lang, 'skills/')} class="text-sm text-muted transition hover:text-ink">← {t('skills.back')}</a>
+    {draft && <p class="mt-6 text-xs text-amber-200/80">{t('draft.badge')}</p>}
+    <p class="mt-6 text-xs text-muted">
       {t(`skills.kind.${kind}` as TranslationKey)} · <a href={localizedPath(lang, categoryPath('skills', lang, entry.data.category))} class="underline-offset-4 hover:text-ink hover:underline">{t(`category.${entry.data.category}.label` as TranslationKey)}</a>
     </p>
+    <Banner variant="rule">
     <h1 class="mt-2 text-4xl font-semibold text-balance md:text-5xl">{title}</h1>
     <p class="mt-4 text-lg text-muted">{description}</p>
+
+    </Banner>
 
     <div class="mt-6 flex flex-wrap gap-3">
       {isEbook ? (

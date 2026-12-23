@@ -1,4 +1,5 @@
 ---
+import Banner from '../ui/Banner.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GlassCard from '../ui/GlassCard.astro';
 import CallToAction from '../ui/CallToAction.astro';
@@ -59,6 +60,7 @@ const link = (id: string) => localizedPath(lang, `services/${entrySlug(id)}/`);
 <BaseLayout title={t('services.title')} description={t('services.description')} lang={lang} path="services/" schema={[faqNode(faq)]}>
   <div class="mx-auto max-w-5xl px-6 pt-16">
     <section aria-labelledby="services-title">
+      <Banner variant="photo">
       <h1 id="services-title" class="text-4xl font-semibold md:text-5xl">{t('services.heading')}</h1>
       <p class="mt-4 max-w-2xl text-lg text-muted">{t('services.intro')}</p>
       {contact.whatsapp && (
@@ -67,6 +69,7 @@ const link = (id: string) => localizedPath(lang, `services/${entrySlug(id)}/`);
           <p class="mt-3 text-sm text-muted">{t('services.advice.hint')}</p>
         </div>
       )}
+      </Banner>
     </section>
 
     <section class="mt-12" aria-labelledby="services-all">
@@ -84,7 +87,7 @@ const link = (id: string) => localizedPath(lang, `services/${entrySlug(id)}/`);
                     <a href={link(service.id)} class="hover:underline">{service.data.heading}</a>
                   </h4>
                   <p class="mt-2 text-sm text-muted">{service.data.lead}</p>
-                  <a href={link(service.id)} class="mt-3 inline-block font-mono text-sm text-cyan underline-offset-4 hover:underline">{t('services.all.more')} <span class="sr-only">: {service.data.heading}</span></a>
+                  <a href={link(service.id)} class="mt-3 inline-block text-sm text-cyan underline-offset-4 hover:underline">{t('services.all.more')} <span class="sr-only">: {service.data.heading}</span></a>
                 </GlassCard>
               </li>
             ))}
@@ -113,9 +116,9 @@ const link = (id: string) => localizedPath(lang, `services/${entrySlug(id)}/`);
             <article aria-labelledby={offer.id}>
               <h3 id={offer.id} class="text-xl font-semibold text-balance">{offer.title}</h3>
               <p class="mt-3 text-muted">{offer.text}</p>
-              <h4 class="mt-6 font-mono text-xs uppercase tracking-wide text-silver">{t('services.labels.audience')}</h4>
+              <h4 class="mt-6 text-xs text-silver">{t('services.labels.audience')}</h4>
               <p class="mt-1 text-muted">{offer.audience}</p>
-              <h4 class="mt-4 font-mono text-xs uppercase tracking-wide text-silver">{t('services.labels.deliverables')}</h4>
+              <h4 class="mt-4 text-xs text-silver">{t('services.labels.deliverables')}</h4>
               <p class="mt-1 text-muted">{offer.deliverables}</p>
               <dl class="mt-4 space-y-1 text-sm">
                 <div class="flex gap-2"><dt class="text-silver">{t('services.labels.timeline')}</dt><dd class="text-muted">{offer.timeline}</dd></div>

@@ -5,7 +5,7 @@ Référence : le cahier des charges complet est dans `../cahier-des-charges/` (h
 ## Règles
 - Stack : Astro, Tailwind CSS. React uniquement en îles pour les zones animées ou 3D.
 - Deux langues : anglais et français, toutes les pages dans les deux.
-- Design : thème sombre unique, matière verre, look « tableau de bord » inspiré de slvcenter.com (dégradé cyan vers violet, `src/styles/hud.css`). Demande de Jorys, qui remplace sur ce point la section 17 du cahier. Jamais de nom, logo, texte ou chiffre de SLV Center.
+- Design (validé le 23/12/2026) : thème noir, blanc, rouge rubis et or champagne, sans orange ni dégradé décoratif ; photos fondues, menu translucide, en-tête différent selon la page (`components/ui/Banner.astro`). Détails dans la fin de `src/styles/global.css`. Remplace la section 17 du cahier et le look slvcenter.
 - Tout le texte important est en HTML, jamais uniquement dans une animation ou en JavaScript.
 - SEO obligatoire sur chaque page : titre et description uniques, hreflang, Open Graph, JSON-LD.
 - Aucun secret dans le code : pas de fichier `.env` commité, pas de clé. `.env.example` sans valeur réelle.
@@ -22,7 +22,7 @@ Référence : le cahier des charges complet est dans `../cahier-des-charges/` (h
 - Liens internes : jamais de `/en/...` écrit à la main. Utiliser `localizedPath()` / `localizedUrl()` de `src/i18n/utils.ts`, et `import.meta.env.BASE_URL` pour les fichiers de `public/`.
 - Textes de l'interface : `src/i18n/en.json` et `fr.json`, mêmes clés dans les deux. Texte provisoire marqué `[EXEMPLE]` / `[EXAMPLE]`. Français au vouvoiement.
 - Pages : accueil, à propos, projets, services (une seule page, trois offres, sans prix), blog, skills, contact, mentions légales, confidentialité, dans les deux langues. `src/i18n/nav.ts` : un lien n'apparaît que quand `ready: true` (pas de lien mort).
-- Couleurs : jetons dans `global.css` (`--color-cyan`, `--color-violet`). Le dégradé sert les titres forts et le bouton `primary` ; le focus clavier est argent.
+- Couleurs : jetons dans `global.css` (`--color-cyan` et `--color-violet` valent l’or champagne ; rubis `#96082c` pour les boutons).
 - Animations : réduction via la préférence du système ou le bouton `MotionToggle` (`data-motion="reduced"` sur `<html>`). Tout nouveau mouvement doit la respecter.
 
 ## Contenu et pages (session 2)

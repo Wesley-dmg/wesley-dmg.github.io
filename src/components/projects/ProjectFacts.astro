@@ -14,34 +14,34 @@ const link = 'underline underline-offset-4 transition hover:text-ink';
 
 <dl class="glass grid gap-6 p-6 sm:grid-cols-2">
   <div>
-    <dt class="font-mono text-xs text-muted">{t('project.facts.status')}</dt>
+    <dt class="text-xs text-muted">{t('project.facts.status')}</dt>
     <dd class="mt-1">{t(`project.status.${data.status}` as TranslationKey)}</dd>
   </div>
   <div>
-    <dt class="font-mono text-xs text-muted">{t('project.facts.pillar')}</dt>
+    <dt class="text-xs text-muted">{t('project.facts.pillar')}</dt>
     <dd class="mt-1">{t(`project.pillar.${data.pillar}` as TranslationKey)}</dd>
   </div>
   {data.stack.length > 0 && (
     <div class="sm:col-span-2">
-      <dt class="font-mono text-xs text-muted">{t('project.facts.stack')}</dt>
+      <dt class="text-xs text-muted">{t('project.facts.stack')}</dt>
       <dd class="mt-1">{data.stack.join(', ')}</dd>
     </div>
   )}
   {data.result && (
     <div class="sm:col-span-2">
-      <dt class="font-mono text-xs text-muted">{t('project.facts.result')}</dt>
+      <dt class="text-xs text-muted">{t('project.facts.result')}</dt>
       <dd class="mt-1">{data.result}</dd>
     </div>
   )}
   {data.demoUrl && (
     <div>
-      <dt class="font-mono text-xs text-muted">{t('project.facts.demo')}</dt>
+      <dt class="text-xs text-muted">{t('project.facts.demo')}</dt>
       <dd class="mt-1"><a href={data.demoUrl} rel="noopener" class={link}>{data.demoUrl}</a></dd>
     </div>
   )}
   {data.codeUrl && (
     <div>
-      <dt class="font-mono text-xs text-muted">{t('project.facts.code')}</dt>
+      <dt class="text-xs text-muted">{t('project.facts.code')}</dt>
       <dd class="mt-1"><a href={data.codeUrl} rel="noopener" class={link}>{data.codeUrl}</a></dd>
     </div>
   )}
