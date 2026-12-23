@@ -15,5 +15,16 @@ const t = useTranslations(lang);
     <p class="mt-4 max-w-2xl text-lg text-muted">{t('contact.intro')}</p>
     <div class="mt-8"><ContactButtons lang={lang} /></div>
     <div class="mt-12"><ContactForm lang={lang} /></div>
+    <section class="glass mt-12 p-6 md:p-8" aria-labelledby="tips-title">
+      <h2 id="tips-title" class="text-2xl font-semibold">{t('contact.tips.title')}</h2>
+      <p class="mt-4 text-muted">{t('contact.tips.intro')}</p>
+      <ul class="mt-4 list-disc space-y-2 pl-5 text-muted">
+        <li>{t('contact.tips.1')}</li>
+        <li>{t('contact.tips.2')}</li>
+        <li>{t('contact.tips.3')}</li>
+        <li>{t('contact.tips.4')}</li>
+      </ul>
+      <p class="mt-4 text-muted">{t('contact.tips.remote')}</p>
+    </section>
   </section>
 </BaseLayout>
