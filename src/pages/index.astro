@@ -4,13 +4,13 @@
 // si le navigateur est en français. Les liens visibles restent en HTML (cahier : texte en HTML).
 import '../styles/global.css';
 import { localizedPath, localizedUrl, useTranslations } from '../i18n/utils';
-import { SITE_NAME } from '../utils/site';
+import { SITE_NAME, profiles } from '../utils/site';
 
 const en = localizedPath('en');
 const fr = localizedPath('fr');
 // Aperçu des partages et des moteurs : la racine renvoie vers l'anglais (canonical), sans noindex.
 const title = `${SITE_NAME} | Python and Django developer in Benin`;
-const description = useTranslations('en')('home.description');
+const description = `${useTranslations('en')('home.description')} Available remotely.`;
 const descriptionFr = useTranslations('fr')('home.description');
 const image = new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/og/default.png`, Astro.site).href;
 ---
@@ -33,6 +33,9 @@ const image = new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/og/default
     <meta property="og:url" content={localizedUrl('en')} />
     <meta property="og:image" content={image} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
     <noscript><meta http-equiv="refresh" content={`0; url=${en}`} /></noscript>
     <meta name="theme-color" content="#0b0c0e" />
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
@@ -44,11 +47,17 @@ const image = new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/og/default
   <body class="grid min-h-screen place-items-center px-6">
     <main class="glass p-8 text-center">
       <h1 class="text-2xl font-semibold">Wesley Domingo</h1>
-      <p class="mt-4 max-w-md text-muted">{description}</p>
+      <h2 class="mt-4 text-lg font-semibold">Python and Django developer</h2>
+      <p class="mt-2 max-w-md text-muted">{description}</p>
+      <h2 class="mt-4 text-lg font-semibold" lang="fr">Développeur Python et Django</h2>
       <p class="mt-2 max-w-md text-muted" lang="fr">{descriptionFr}</p>
       <p class="mt-4 flex justify-center gap-6">
         <a href={en} hreflang="en" lang="en" class="underline">English</a>
         <a href={fr} hreflang="fr" lang="fr" class="underline">Français</a>
+      </p>
+      <p class="mt-4 flex justify-center gap-6">
+        <a href={profiles.github} rel="me" class="underline">GitHub</a>
+        <a href={profiles.linkedin} rel="me" class="underline">LinkedIn</a>
       </p>
     </main>
   </body>
