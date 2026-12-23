@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'node:fs';
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
@@ -27,6 +28,17 @@ if (formEndpoint) {
   }
 }
 const formSources = formOrigin ? ` ${formOrigin}` : '';
+
+/** Date `updated` (ou `date`) d'un article, lue dans son fichier. */
+function blogLastmod(pathname) {
+  const match = pathname.match(/\/(en|fr)\/blog\/([a-z0-9-]+)\/$/);
+  if (!match) return undefined;
+  const file = `./src/content/blog/${match[1]}/${match[2]}.md`;
+  if (!existsSync(file)) return undefined;
+  const text = readFileSync(file, 'utf8');
+  const found = text.match(/^updated:\s*(\d{4}-\d{2}-\d{2})/m) ?? text.match(/^date:\s*(\d{4}-\d{2}-\d{2})/m);
+  return found ? found[1] : undefined;
+}
 
 export default defineConfig({
   site: 'https://wesley-dmg.github.io',
@@ -77,6 +89,11 @@ export default defineConfig({
       // La page 404 et la redirection racine (noindex) n'ont pas leur place dans le sitemap.
       // Les articles hors des vagues indexées (src/utils/blog-waves.ts) sont noindex : absents aussi.
       filter: (page) => new URL(page).pathname !== `${BASE}/` && !page.endsWith('/404/') && isIndexablePathname(new URL(page).pathname),
+      // Date de dernière mise à jour des articles (frontmatter), rien pour les autres pages.
+      serialize: (item) => {
+        const lastmod = blogLastmod(new URL(item.url).pathname);
+        return lastmod ? { ...item, lastmod } : item;
+      },
     }),
   ],
   vite: {

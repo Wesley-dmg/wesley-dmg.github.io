@@ -7,6 +7,7 @@ import { getPublished, entrySlug, type CollectionName } from '../utils/content';
 import { categoryPath, countByCategory, type Category } from '../utils/categories';
 import { isBlogIndexable } from '../utils/blog-waves';
 import { SITE_NAME, profiles } from '../utils/site';
+import { homeFaq } from '../utils/home-faq';
 
 export const prerender = true;
 
@@ -28,21 +29,24 @@ async function sectionsFor(lang: Lang): Promise<string[]> {
   const names = sectionNames[lang];
   const pages = pageLinks
     .filter((page) => page.ready)
-    .map((page) => link(t(page.label), localizedUrl(lang, page.path)));
+    .map((page) => {
+      const key = page.path === '' ? 'home' : page.path.replace('/', '');
+      const description = ['legal', 'privacy'].includes(key) ? undefined : t(`${key}.description` as TranslationKey);
+      return link(t(page.label), localizedUrl(lang, page.path), description);
+    });
 
   const blocks = [`## ${languageNames[lang]} — ${names.pages}\n\n${pages.join('\n')}`];
   for (const name of collections) {
     // `!draft` explicite : en dev, les brouillons ne doivent pas entrer dans le fichier.
-    const entries = (await getPublished(name, lang)).filter(
-      (entry) => !entry.data.draft && (name !== 'blog' || isBlogIndexable(lang, entrySlug(entry.id))),
-    );
+    const published = (await getPublished(name, lang)).filter((entry) => !entry.data.draft);
+    const entries = published.filter((entry) => name !== 'blog' || isBlogIndexable(lang, entrySlug(entry.id)));
     if (entries.length === 0) continue;
     const lines = entries.map((entry) =>
       link(entry.data.title, localizedUrl(lang, `${name}/${entrySlug(entry.id)}/`), entry.data.description),
     );
     blocks.push(`## ${languageNames[lang]} — ${names[name]}\n\n${lines.join('\n')}`);
     if (name === 'blog' || name === 'skills') {
-      const cats = countByCategory(entries as { data: { category: Category } }[]).map(({ category }) =>
+      const cats = countByCategory(published as { data: { category: Category } }[]).map(({ category }) =>
         link(
           t(`category.${category}.label` as TranslationKey),
           localizedUrl(lang, categoryPath(name, lang, category)),
@@ -52,13 +56,15 @@ async function sectionsFor(lang: Lang): Promise<string[]> {
       blocks.push(`## ${languageNames[lang]} — ${names[name]} (${categoryHeading[lang]})\n\n${cats.join('\n')}`);
     }
   }
+  const faq = homeFaq(lang).map(({ question, answer }) => `### ${oneLine(question)}\n\n${oneLine(answer)}`);
+  blocks.push(`## ${languageNames[lang]} — FAQ\n\n${faq.join('\n\n')}`);
   return blocks;
 }
 
 export const GET: APIRoute = async () => {
   const summary = languages.map((lang) => {
     const t = useTranslations(lang);
-    return `> ${t('home.hero.subtitle')}`;
+    return `> ${t('home.description')} ${t('services.description')}`;
   });
   const blocks = (await Promise.all(languages.map(sectionsFor))).flat();
   const profileNames: Record<keyof typeof profiles, string> = { github: 'GitHub', linkedin: 'LinkedIn', upwork: 'Upwork' };
