@@ -3,10 +3,16 @@
 // page statique avec meta refresh (anglais par défaut) + petit script qui choisit le français
 // si le navigateur est en français. Les liens visibles restent en HTML (cahier : texte en HTML).
 import '../styles/global.css';
-import { localizedPath } from '../i18n/utils';
+import { localizedPath, localizedUrl, useTranslations } from '../i18n/utils';
+import { SITE_NAME } from '../utils/site';
 
 const en = localizedPath('en');
 const fr = localizedPath('fr');
+// Aperçu des partages et des moteurs : la racine renvoie vers l'anglais (canonical), sans noindex.
+const title = `${SITE_NAME} | Python and Django developer in Benin`;
+const description = useTranslations('en')('home.description');
+const descriptionFr = useTranslations('fr')('home.description');
+const image = new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/og/default.png`, Astro.site).href;
 ---
 
 <!doctype html>
@@ -14,8 +20,19 @@ const fr = localizedPath('fr');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Wesley Domingo</title>
-    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={localizedUrl('en')} />
+    <link rel="alternate" hreflang="en" href={localizedUrl('en')} />
+    <link rel="alternate" hreflang="fr" href={localizedUrl('fr')} />
+    <link rel="alternate" hreflang="x-default" href={localizedUrl('en')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={localizedUrl('en')} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
     <noscript><meta http-equiv="refresh" content={`0; url=${en}`} /></noscript>
     <meta name="theme-color" content="#0b0c0e" />
     <script is:inline define:vars={{ en, fr }}>
@@ -26,6 +43,8 @@ const fr = localizedPath('fr');
   <body class="grid min-h-screen place-items-center px-6">
     <main class="glass p-8 text-center">
       <h1 class="text-2xl font-semibold">Wesley Domingo</h1>
+      <p class="mt-4 max-w-md text-muted">{description}</p>
+      <p class="mt-2 max-w-md text-muted" lang="fr">{descriptionFr}</p>
       <p class="mt-4 flex justify-center gap-6">
         <a href={en} hreflang="en" lang="en" class="underline">English</a>
         <a href={fr} hreflang="fr" lang="fr" class="underline">Français</a>
