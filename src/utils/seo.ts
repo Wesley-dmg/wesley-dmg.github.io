@@ -74,6 +74,18 @@ export function websiteNode(lang: Lang): JsonLdNode {
   };
 }
 
+/** Page d'entrée (racine du domaine) : nom du site pour les moteurs, rattaché à la personne. */
+export function rootSiteNode(): JsonLdNode {
+  return {
+    '@type': 'WebSite',
+    '@id': `${siteRoot()}#website`,
+    name: SITE_NAME,
+    url: siteRoot(),
+    inLanguage: [...languages],
+    publisher: { '@id': PERSON_ID },
+  };
+}
+
 /** FAQPage : questions et réponses visibles sur la page, reprises à l'identique (texte brut). */
 export function faqNode(items: { question: string; answer: string }[]): JsonLdNode {
   return {

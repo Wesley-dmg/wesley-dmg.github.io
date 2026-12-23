@@ -1,5 +1,5 @@
 ---
-title: "Logiciel de gestion scolaire : sur mesure ou prêt à l'emploi ?"
+title: "Logiciel de gestion scolaire : sur mesure ou tout prêt ?"
 description: "Comment une école privée choisit entre abonnement, logiciel adapté et sur mesure : critères, coût sur trois ans, test du bulletin, questions à poser."
 date: 2026-12-15
 updated: 2026-12-19
