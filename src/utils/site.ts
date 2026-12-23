@@ -5,6 +5,8 @@ export const profiles = {
   github: 'https://github.com/Wesley-dmg',
   linkedin: 'https://www.linkedin.com/in/wesleydomingo01/',
   upwork: 'https://www.upwork.com/freelancers/~01fb66d226353e2577',
+  codeur: 'https://www.codeur.com/-wesleydmg01',
+  codeurSecond: 'https://www.codeur.com/-wesleyd',
 } as const;
 
 export const contact = {

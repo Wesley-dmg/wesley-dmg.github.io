@@ -67,7 +67,7 @@ export const GET: APIRoute = async () => {
     return `> ${t('home.description')} ${t('services.description')}`;
   });
   const blocks = (await Promise.all(languages.map(sectionsFor))).flat();
-  const profileNames: Record<keyof typeof profiles, string> = { github: 'GitHub', linkedin: 'LinkedIn', upwork: 'Upwork' };
+  const profileNames: Record<keyof typeof profiles, string> = { github: 'GitHub', linkedin: 'LinkedIn', upwork: 'Upwork', codeur: 'Codeur', codeurSecond: 'Codeur (2)' };
   const optional = (Object.keys(profiles) as (keyof typeof profiles)[]).map((key) => link(profileNames[key], profiles[key]));
 
   const body = [`# ${SITE_NAME}`, summary.join('\n>\n'), ...blocks, `## Optional\n\n${optional.join('\n')}`].join('\n\n') + '\n';
