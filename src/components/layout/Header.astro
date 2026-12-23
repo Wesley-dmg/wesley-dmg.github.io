@@ -24,7 +24,7 @@ const links = pageLinks.filter((link) => link.area === 'main' && link.ready);
       {t('site.name')}
     </a>
 
-    <!-- Bouton burger : affiché seulement sous 768 px et quand JavaScript est actif (sans JS, le menu reste déplié). -->
+    <!-- Bouton burger : affiché seulement sous 1200 px et quand JavaScript est actif (sans JS, le menu reste déplié). -->
     <button
       type="button"
       data-menu-button
@@ -39,9 +39,9 @@ const links = pageLinks.filter((link) => link.area === 'main' && link.ready);
       </svg>
     </button>
 
-    <div id="site-menu" data-menu class="menu-panel basis-full md:contents">
+    <div id="site-menu" data-menu class="menu-panel basis-full min-[1200px]:contents">
       <nav aria-label={t('nav.label')}>
-        <ul class="flex flex-col gap-1 text-base md:flex-row md:flex-wrap md:items-center md:gap-x-5 md:gap-y-1 md:text-sm">
+        <ul class="flex flex-col gap-1 text-base min-[1200px]:flex-row min-[1200px]:flex-wrap min-[1200px]:items-center min-[1200px]:gap-x-5 min-[1200px]:gap-y-1 min-[1200px]:text-sm">
           {links.map((link) => {
             const current = link.path === '' ? path === '' : path.startsWith(link.path);
             return (
@@ -51,8 +51,8 @@ const links = pageLinks.filter((link) => link.area === 'main' && link.ready);
                   aria-current={current ? 'page' : undefined}
                   class:list={
                     link.path === 'contact/'
-                      ? ['block rounded-lg bg-cyan px-4 py-2 text-center font-semibold text-bg transition hover:brightness-110 md:inline-block']
-                      : ['block py-2 transition hover:text-ink md:inline md:py-0', current ? 'text-ink' : 'text-muted']
+                      ? ['block rounded-lg bg-cyan px-4 py-2 text-center font-semibold text-bg transition hover:brightness-110 min-[1200px]:inline-block']
+                      : ['block py-2 transition hover:text-ink min-[1200px]:inline min-[1200px]:py-0', current ? 'text-ink' : 'text-muted']
                   }
                 >
                   {t(link.label)}
@@ -61,14 +61,14 @@ const links = pageLinks.filter((link) => link.area === 'main' && link.ready);
             );
           })}
           <li>
-            <a href={profiles.linkedin} rel="me noopener" class="block py-2 text-muted transition hover:text-ink md:inline md:py-0">
+            <a href={profiles.linkedin} rel="me noopener" class="block py-2 text-muted transition hover:text-ink min-[1200px]:inline min-[1200px]:py-0">
               {t('social.linkedin')}
             </a>
           </li>
         </ul>
       </nav>
 
-      <div class="mt-3 flex flex-wrap items-center gap-3 border-t border-glass-border pt-3 md:mt-0 md:border-0 md:pt-0">
+      <div class="mt-3 flex flex-wrap items-center gap-3 border-t border-glass-border pt-3 min-[1200px]:mt-0 min-[1200px]:border-0 min-[1200px]:pt-0">
         <LanguageSwitcher lang={lang} path={path} alternates={alternates} />
         <MotionToggle lang={lang} />
       </div>
@@ -80,7 +80,7 @@ const links = pageLinks.filter((link) => link.area === 'main' && link.ready);
   /* Par défaut (sans JS) : bouton caché, menu déplié. */
   .menu-button { display: none; }
   .icon-close { display: none; }
-  @media (max-width: 767.98px) {
+  @media (max-width: 1199.98px) {
     [data-js] .menu-button { display: inline-flex; }
     [data-js] .menu-panel { display: none; }
     [data-js] .menu-panel[data-open] { display: block; }
