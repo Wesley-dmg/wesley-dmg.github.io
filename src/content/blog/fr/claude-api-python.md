@@ -117,9 +117,9 @@ Multipliez avant de construire. Hypothèse d'exemple : 3 000 requêtes par mois,
 
 <figure class="figure-wide">
 
-![Photo vue de dessus d'une calculatrice noire, de pièces de monnaie et d'un carnet quadrillé où des calculs sont écrits à la main](../../../assets/images/blog/claude-api-python/02-cout-mensuel.webp)
+![Calcul d’un mois sur Sonnet 5.5 : 3 000 requêtes de 1 500 jetons en entrée et 400 en sortie donnent 4,5 millions de jetons en entrée à 2 $ le million, soit 9 $, et 1,2 million de jetons en sortie à 10 $ le million, soit 12 $, pour 21 $ par mois avant mise en cache ou traitement par lots](../../../assets/images/blog/claude-api-python/02-monthly-bill-fr.svg)
 
-<figcaption>Calculez avant de construire : un carnet, une calculatrice, et le volume mensuel de requêtes multiplié par le prix par million de jetons. <em>Photo : Pexels.</em></figcaption>
+<figcaption>La facture mensuelle, pas à pas : le volume multiplié par le prix du million de jetons.</figcaption>
 
 </figure>
 
@@ -197,9 +197,9 @@ Le délai par défaut est de 10 minutes, bien trop long pour une requête web. P
 
 <figure class="figure-wide">
 
-![Photo en gros plan de câbles noirs, verts et orange branchés à l'arrière d'une baie d'équipements électroniques, sur fond bleu sombre](../../../assets/images/blog/claude-api-python/03-cables-baie.webp)
+![Deux colonnes : ce que le SDK réessaie déjà deux fois (erreurs de connexion, délais dépassés, erreurs 408, 409, 429 et 5xx) et ce qu’il vous reste à décider (le délai, max_retries, l’ajout ou non de votre propre boucle de reprise)](../../../assets/images/blog/claude-api-python/03-sdk-retries-fr.svg)
 
-<figcaption>Quand une connexion tombe, ce sont des câbles et des services réels qui lâchent : prévoyez la reprise avant que cela arrive. <em>Photo : Pexels.</em></figcaption>
+<figcaption>N’empilez pas votre propre boucle de reprise sur celle du SDK sans y réfléchir.</figcaption>
 
 </figure>
 
@@ -229,9 +229,9 @@ Le délai par défaut est de 10 minutes, bien trop long pour une requête web. P
 
 <figure class="figure-wide">
 
-![Photo d'un vieux cadenas rouillé qui ferme deux battants de porte métalliques couverts de rouille](../../../assets/images/blog/claude-api-python/04-cadenas-production.webp)
+![Liste de contrôle de cinq points avant la mise en ligne : clés uniquement côté serveur, limite de dépense et alerte, limite de requêtes par utilisateur, seulement les données utiles à la tâche, un petit jeu de cas de test réels](../../../assets/images/blog/claude-api-python/04-before-shipping-fr.svg)
 
-<figcaption>Une clé d'API se traite comme un cadenas : elle reste fermée côté serveur et n'est jamais confiée au navigateur. <em>Photo : Pexels.</em></figcaption>
+<figcaption>Cinq vérifications avant la mise en ligne.</figcaption>
 
 </figure>
 

@@ -12,6 +12,10 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+// Repères de confiance : faits vérifiables seulement (activité depuis janvier 2023), aucun taux de satisfaction sans avis clients réels.
+const trust = lang === 'fr'
+  ? ['Plus de 18 projets', 'Plus de 3 ans d’expérience', 'Votre satisfaction, ma priorité']
+  : ['18+ projects', '3+ years of experience', 'Your satisfaction, my priority'];
 ---
 
 <section class="photo-hero" aria-labelledby="hero-title">
@@ -21,7 +25,7 @@ const t = useTranslations(lang);
       <p class="font-semibold text-cyan">Wesley Domingo · {t('site.role')}</p>
       <h1 id="hero-title" class="mt-4 text-4xl text-balance md:text-5xl">{t('home.hero.title')}</h1>
       <p class="mt-5 text-lg text-pearl">{t('home.hero.subtitle')}</p>
-      <p class="trust mt-6 text-lg">{lang === 'fr' ? '18+ projets sur GitHub, en activité depuis 2023.' : '18+ projects on GitHub, working since 2023.'}</p>
+      <ul class="trust mt-6 flex flex-wrap gap-x-6 gap-y-3 font-semibold">{trust.map((item) => <li>{item}</li>)}</ul>
       <div class="btn-row mt-8">
         <a class="btn-hero" href={whatsappUrl(contact.whatsapp, lang === 'fr' ? 'Bonjour Wesley, j’ai vu votre site et je voudrais parler de mon projet.' : 'Hello Wesley, I saw your website and would like to talk about my project.')}>WhatsApp</a>
         {isReady('projects/') && <a class="btn-hero btn-hero-2" href={localizedPath(lang, 'projects/')}>{t('home.cta.projects')}</a>}

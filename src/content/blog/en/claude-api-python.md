@@ -115,9 +115,9 @@ Multiply before you build. Example assumption: 3,000 requests a month, 1,500 inp
 
 <figure class="figure-wide">
 
-![Top-down photo of a black calculator, some coins and a squared notebook with handwritten calculations](../../../assets/images/blog/claude-api-python/02-cout-mensuel.webp)
+![Calculation of a month on Sonnet 5.5: 3,000 requests of 1,500 input and 400 output tokens give 4.5 million input tokens at $2 per million, $9, and 1.2 million output tokens at $10 per million, $12, for $21 a month before caching or batching](../../../assets/images/blog/claude-api-python/02-monthly-bill-en.svg)
 
-<figcaption>Do the maths before you build: a notebook, a calculator, and the monthly request volume multiplied by the price per million tokens. <em>Photo: Pexels.</em></figcaption>
+<figcaption>The monthly bill, step by step: volume times price per million tokens.</figcaption>
 
 </figure>
 
@@ -195,9 +195,9 @@ The default timeout is 10 minutes, which is far too long for a web request. For 
 
 <figure class="figure-wide">
 
-![Close-up photo of black, green and orange cables plugged into the back of an electronic equipment rack, on a dark blue background](../../../assets/images/blog/claude-api-python/03-cables-baie.webp)
+![Two columns: what the SDK already retries twice (connection errors, timeouts, 408, 409, 429 and 5xx errors) and what you still decide (the timeout, max_retries, whether to add your own retry loop)](../../../assets/images/blog/claude-api-python/03-sdk-retries-en.svg)
 
-<figcaption>When a connection drops, real cables and real services fail: plan the retry before it happens. <em>Photo: Pexels.</em></figcaption>
+<figcaption>Do not stack your own retry loop on top of the SDK without thinking about it.</figcaption>
 
 </figure>
 
@@ -227,9 +227,9 @@ The default timeout is 10 minutes, which is far too long for a web request. For 
 
 <figure class="figure-wide">
 
-![Photo of an old rusty padlock closing two rust-covered metal door leaves](../../../assets/images/blog/claude-api-python/04-cadenas-production.webp)
+![Checklist of five points before shipping: keys only on the server, a spend limit and an alert, a per-user rate limit, only the data the task needs, a small set of real test cases](../../../assets/images/blog/claude-api-python/04-before-shipping-en.svg)
 
-<figcaption>Treat an API key like a padlock: keep it shut on the server and never hand it to the browser. <em>Photo: Pexels.</em></figcaption>
+<figcaption>Five checks before going live.</figcaption>
 
 </figure>
 
