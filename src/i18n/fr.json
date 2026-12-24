@@ -327,5 +327,11 @@
   "skills.ebooksHeading": "E-books gratuits",
   "skills.noTips": "Aucune astuce publiée dans cette catégorie pour le moment.",
   "skills.noEbooks": "Aucun e-book publié dans cette catégorie pour le moment.",
-  "category.in": "Catégorie :"
+  "category.in": "Catégorie :",
+  "install.title": "Gardez-moi sous la main",
+  "install.text": "Une idée, un besoin ? Je serai toujours sur votre écran, à un clic de vous.",
+  "install.go": "Installer",
+  "install.later": "Plus tard",
+  "install.ios": "Touchez le bouton Partager, puis « Sur l’écran d’accueil ».",
+  "install.menu": "Ouvrez le menu de votre navigateur, puis choisissez « Installer l’application »."
 }

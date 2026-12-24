@@ -1,0 +1,8 @@
+---
+// Logo WD d'un seul trait : le dernier bras du W devient le D. Même tracé que scripts/make-icons.mjs.
+interface Props { height?: number }
+const { height = 34 } = Astro.props;
+---
+<svg viewBox="3 14 57 36" height={height} width={Math.round((height * 57) / 36)} fill="none" stroke="#e3c27a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M6 18 15 46 24 24 33 46 42 18H45C61 18 61 46 45 46H33" />
+</svg>

@@ -39,7 +39,5 @@ const searchText = [title, description, ...tags].join(' ');
       {tags.map((tag) => <li><Tag>{tag}</Tag></li>)}
     </ul>
   )}
-  <div class="see-icons">
-    <a class="see" href={localizedPath(lang, `blog/${entrySlug(entry.id)}/`)} title={lang === 'fr' ? 'Lire l’article' : 'Read the article'} aria-hidden="true" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></a>
-  </div>
+  <p class="see-row"><span class="see-more" aria-hidden="true">{lang === 'fr' ? 'Lire l’article' : 'Read more'}</span></p>
 </article>

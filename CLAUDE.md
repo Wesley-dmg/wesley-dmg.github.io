@@ -79,3 +79,10 @@ Référence : le cahier des charges complet est dans `../cahier-des-charges/` (h
 - Technologies : ne rien ajouter a `tech-stack.ts` ni au bandeau de l'accueil sans l'accord de Wesley (liste privee : `../technologies-validees.md`). Licences des logos : `src/assets/logos/LICENSE-simple-icons.txt` et `LICENSE-bootstrap-icons.txt`.
 - Accueil : banniere sans scene (PlugScene conserve), grille des services (collection `services`), `ProcessSteps.astro` (4 etapes qui tournent toutes les 5 s, liste simple si animations reduites), FAQ `HomeFaq.astro` + JSON-LD FAQPage (source unique : `src/utils/home-faq.ts`, a faire relire par Wesley).
 - A propos : format hybride (photo, 3 raisons, 3 projets, experience et formation, certifications, technologies repliables, liens en icones). Textes a la premiere personne. Donnees de parcours = CV de Wesley du 18/12/2026.
+
+## Application installable et logo (24/12/2026)
+- Logo WD d'un seul trait : `components/ui/Logo.astro` ; icônes et favicon fabriqués par `node scripts/make-icons.mjs` (même tracé, à garder identique).
+- PWA : manifeste par langue (`src/pages/app/[lang].webmanifest.ts`), `public/sw.js` (pages : réseau d'abord ; `/_astro/` : copie d'abord), `public/offline.html`. Changer les noms de cache dans `sw.js` si sa logique change.
+- Message d'installation : `components/ui/InstallPrompt.astro`, 2,5 s après l'arrivée, encart non bloquant, 14 jours de pause après « Plus tard ».
+- Réseaux sociaux : icônes dans le pied de page, À propos et Contact ; pas dans le menu du haut (demande de Jorys).
+- Cartes : plus d'icône œil. Une ligne « Voir plus » (« Lire l'article » pour le blog) en bas, toute la carte est cliquable ; « Voir la démo » s'ajoute si le projet a un `demoUrl`. Image normale au repos, fondue au survol. Titres de projets en police de code (`.project-title`).

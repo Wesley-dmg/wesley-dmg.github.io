@@ -327,5 +327,11 @@
   "skills.ebooksHeading": "Free e-books",
   "skills.noTips": "No tip published in this category yet.",
   "skills.noEbooks": "No e-book published in this category yet.",
-  "category.in": "Category:"
+  "category.in": "Category:",
+  "install.title": "Keep me close at hand",
+  "install.text": "Got an idea or a need? I will always be on your screen, one tap away.",
+  "install.go": "Install",
+  "install.later": "Later",
+  "install.ios": "Tap the Share button, then “Add to Home Screen”.",
+  "install.menu": "Open your browser menu, then choose “Install app”."
 }

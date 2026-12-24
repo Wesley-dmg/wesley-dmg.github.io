@@ -1,0 +1,89 @@
+---
+// Invitation à installer le site comme une application, 2,5 s après l'arrivée. Petit encart non bloquant.
+// Chrome n'autorise sa fenêtre d'installation qu'après un peu d'usage : avant cela, le bouton affiche la marche à suivre.
+import { useTranslations, type Lang } from '../../i18n/utils';
+import Logo from './Logo.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<div class="install" role="dialog" aria-labelledby="install-title" aria-describedby="install-text" data-install hidden>
+  <div class="install-logo"><Logo height={30} /></div>
+  <div>
+    <p id="install-title" class="install-title">{t('install.title')}</p>
+    <p id="install-text" data-install-text data-ios={t('install.ios')} data-menu={t('install.menu')} aria-live="polite">{t('install.text')}</p>
+    <div class="install-actions">
+      <button type="button" class="btn-hero" data-install-go>{t('install.go')}</button>
+      <button type="button" class="install-later" data-install-later>{t('install.later')}</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .install { position: fixed; z-index: 50; right: 1rem; bottom: 1rem; left: 1rem; display: flex; gap: 1rem; padding: 1.1rem; border: 1px solid #d9b36c; border-radius: 1.5rem; background: #1b1512; box-shadow: 0 16px 50px rgb(0 0 0 / 0.7); animation-name: install-in; animation-duration: 0.45s; animation-timing-function: ease-out; }
+  .install-logo { display: grid; flex: none; place-items: center; width: 4rem; height: 4rem; border-radius: 1rem; background: #2b1a10; }
+  .install-title { font-size: 1.15rem; font-weight: 700; color: #fff; }
+  .install p + p { margin-top: 0.2rem; font-size: 0.95rem; line-height: 1.45; color: #e6e0d6; }
+  .install-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.8rem; }
+  .install-actions button { min-height: 2.75rem; cursor: pointer; }
+  .install .btn-hero { padding: 0.5rem 1.4rem; }
+  .install-later { padding: 0.5rem 0.9rem; color: #e6e0d6; text-decoration: underline; text-underline-offset: 3px; }
+  @media (min-width: 640px) { .install { left: auto; width: 25rem; } }
+  @keyframes install-in { from { opacity: 0; transform: translateY(1.5rem); } to { opacity: 1; transform: none; } }
+</style>
+
+<script>
+  interface InstallEvent extends Event { prompt(): Promise<void>; userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }> }
+
+  const DELAY = 2500;
+  const PAUSE = 14 * 24 * 60 * 60 * 1000; // après « Plus tard », on n'insiste pas pendant 14 jours
+  const KEY = 'install-pause';
+
+  if ('serviceWorker' in navigator && import.meta.env.PROD) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  }
+
+  const box = document.querySelector<HTMLElement>('[data-install]');
+  const text = box?.querySelector<HTMLElement>('[data-install-text]');
+  const go = box?.querySelector<HTMLButtonElement>('[data-install-go]');
+  const later = box?.querySelector<HTMLButtonElement>('[data-install-later]');
+
+  const readPause = () => { try { return Number(localStorage.getItem(KEY) ?? 0); } catch { return 0; } };
+  const savePause = (until: number) => { try { localStorage.setItem(KEY, String(until)); } catch { /* vaut pour cette page seulement */ } };
+
+  if (box && text && go && later) {
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const installed = window.matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+    const supported = ios || 'onbeforeinstallprompt' in window;
+    let ready: InstallEvent | null = null;
+
+    const close = (pause: number) => {
+      box.hidden = true;
+      savePause(Date.now() + pause);
+    };
+
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      ready = event as InstallEvent;
+    });
+    window.addEventListener('appinstalled', () => close(PAUSE * 26));
+    later.addEventListener('click', () => close(PAUSE));
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !box.hidden) close(PAUSE); });
+
+    go.addEventListener('click', async () => {
+      if (!ready) {
+        text.textContent = (ios ? text.dataset.ios : text.dataset.menu) ?? '';
+        go.hidden = true;
+        return;
+      }
+      const event = ready;
+      ready = null;
+      await event.prompt();
+      await event.userChoice;
+      close(PAUSE);
+    });
+
+    if (supported && !installed && Date.now() > readPause()) window.setTimeout(() => { box.hidden = false; }, DELAY);
+  }
+</script>

@@ -1,7 +1,7 @@
 ---
 import { useTranslations, localizedPath, type Lang } from '../../i18n/utils';
 import { pageLinks } from '../../i18n/nav';
-import SocialLinks from '../ui/SocialLinks.astro';
+import Logo from '../ui/Logo.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import MotionToggle from './MotionToggle.astro';
 
@@ -20,8 +20,8 @@ const links = pageLinks.filter((link) => link.area === 'main' && link.ready);
 
 <header class="sticky top-0 z-40 px-4 pt-4" data-site-header>
   <div class="glass mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-3">
-    <a href={localizedPath(lang)} class="font-display text-lg font-semibold">
-      {t('site.name')}
+    <a href={localizedPath(lang)} class="flex min-h-11 items-center" aria-label={t('site.name')} title={t('site.name')}>
+      <Logo />
     </a>
 
     <!-- Bouton burger : affiché seulement sous 1200 px et quand JavaScript est actif (sans JS, le menu reste déplié). -->
@@ -65,7 +65,6 @@ const links = pageLinks.filter((link) => link.area === 'main' && link.ready);
 
       <div class="mt-3 flex flex-wrap items-center gap-3 border-t border-glass-border pt-3 min-[1200px]:mt-0 min-[1200px]:border-0 min-[1200px]:pt-0">
         <LanguageSwitcher lang={lang} path={path} alternates={alternates} />
-        <SocialLinks lang={lang} only={['linkedin']} size={18} />
         <MotionToggle lang={lang} />
       </div>
     </div>

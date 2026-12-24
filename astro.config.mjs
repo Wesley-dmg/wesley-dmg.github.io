@@ -70,6 +70,7 @@ export default defineConfig({
         "base-uri 'self'",
         "object-src 'none'",
         "manifest-src 'self'",
+        "worker-src 'self'", // service worker (public/sw.js)
         'upgrade-insecure-requests',
       ],
       // Scripts en ligne écrits à la main dans des pages (hors BaseLayout, qui déclare le sien) :
