@@ -130,7 +130,8 @@ section[aria-labelledby="home-projects"] .text-cyan { color: #c00f1a; }
 section[aria-labelledby="home-services"] .text-muted { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 /* mobile : photo dans le flux, fondu bas uniquement, texte en dessous. */
 @media (max-width: 767.98px) {
-  .photo-hero { display: block; padding: 0 0 2.5rem; margin-top: -6rem; }
+  .photo-hero { display: block; min-height: 0; padding: 0 0 1.5rem; margin-top: -6rem; }
+  section[aria-labelledby="home-services"] { padding-top: 2.5rem; }
   .photo-hero::before { display: none; }
   .photo-hero-img { position: static; z-index: auto; display: block; width: 100%; height: 24rem; object-position: 65% 30%; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
   .photo-hero > div { padding: 0 1.5rem; margin-top: -1.5rem; position: relative; }
