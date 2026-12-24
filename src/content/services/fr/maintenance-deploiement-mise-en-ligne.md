@@ -34,7 +34,7 @@ faq:
   - { question: "Comment les mises à jour sont-elles faites sans risque ?", answer: "Des vérifications automatiques tournent avant chaque mise en production, et un plan de retour arrière permet de revenir à la version précédente si besoin." }
   - { question: "Que comprend la maintenance ?", answer: "Surveillance des erreurs, mises à jour et corrections, selon ce que nous convenons ensemble. Le périmètre est écrit avant de commencer." }
   - { question: "Qu'est-ce qui n'est pas inclus ?", answer: "Les frais d'hébergement, de nom de domaine et d'outils tiers ne sont pas inclus par défaut. Nous précisons chaque point avant de commencer." }
-projects: ["sgu"]
+projects: ["sgu", "dmg-corporate"]
 related: ["service-web-application", "service-backend-rest-api", "service-business-website"]
 ---
 

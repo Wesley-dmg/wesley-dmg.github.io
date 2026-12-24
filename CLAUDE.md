@@ -86,3 +86,4 @@ Référence : le cahier des charges complet est dans `../cahier-des-charges/` (h
 - Message d'installation : `components/ui/InstallPrompt.astro`, 2,5 s après l'arrivée, encart non bloquant, 14 jours de pause après « Plus tard ».
 - Réseaux sociaux : icônes dans le pied de page, À propos et Contact ; pas dans le menu du haut (demande de Jorys).
 - Cartes : plus d'icône œil. Une ligne « Voir plus » (« Lire l'article » pour le blog) en bas, toute la carte est cliquable ; « Voir la démo » s'ajoute si le projet a un `demoUrl`. Image normale au repos, fondue au survol. Titres de projets en police de code (`.project-title`).
+- Projets : domaine `website` (« Sites web ») ajouté à `pillar` ; champ facultatif `faq` (affiché en bas de la fiche + JSON-LD FAQPage) ; `demoUrl` repris en `sameAs`. L'accueil affiche les 4 projets les plus récents. Captures de vrais sites : WebP 1440x756 dans `src/assets/images/projects/`.

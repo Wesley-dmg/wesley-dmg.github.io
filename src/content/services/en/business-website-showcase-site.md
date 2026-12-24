@@ -35,6 +35,7 @@ faq:
   - { question: "How many pages will the site have?", answer: "It depends on your business. Usually: a home page, one page per main offer, an about page and a contact page. We agree on the list together at the start." }
   - { question: "Will my site be visible on Google?", answer: "I prepare the titles, descriptions and page structure for search engines. Nobody can guarantee a precise ranking, but a clear and fast site gives you a good start." }
   - { question: "How long does it take?", answer: "The time depends on the number of pages and how quickly you send feedback on the texts and photos. We agree on it together before starting." }
+projects: ["dmg-corporate"]
 related: ["service-online-store", "service-web-application", "service-maintenance-deployment"]
 ---
 

@@ -43,12 +43,14 @@ const projects = defineCollection({
     requireImageAlt(
       baseFields(context).extend({
         status: z.enum(['in-service', 'delivered', 'mvp', 'in-progress', 'in-preparation']),
-        pillar: z.enum(['ai', 'automation', 'backend']),
+        pillar: z.enum(['ai', 'automation', 'backend', 'website']),
         stack: z.array(z.string()).default([]),
         // Résultat chiffré : uniquement ce que Wesley a confirmé.
         result: z.string().optional(),
         demoUrl: z.url({ protocol: /^https$/ }).optional(),
         codeUrl: z.url({ protocol: /^https$/ }).optional(),
+        /** Questions fréquentes (réponses factuelles), reprises en JSON-LD FAQPage. Facultatif. */
+        faq: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
         featured: z.boolean().default(false),
       }),
     ),

@@ -141,6 +141,8 @@ export function blogPostingNode(page: PageFields): JsonLdNode {
 }
 
 interface ProjectFields extends PageFields {
+  /** Site en ligne du projet. */
+  demoUrl?: string;
   stack: string[];
   codeUrl?: string;
 }
@@ -159,6 +161,7 @@ export function projectNode(page: ProjectFields): JsonLdNode {
     inLanguage: page.lang,
     ...(page.stack.length > 0 && { keywords: page.stack.join(', ') }),
     ...(page.codeUrl && { codeRepository: page.codeUrl }),
+    ...(page.demoUrl && { sameAs: page.demoUrl }),
     ...(page.imageUrl && { image: page.imageUrl }),
     author: { '@id': PERSON_ID },
   };

@@ -10,7 +10,7 @@ import GlassCard from '../ui/GlassCard.astro';
 import ServiceOrder from '../ui/ServiceOrder.astro';
 import { useTranslations, localizedPath, type Lang } from '../../i18n/utils';
 import { entrySlug, getAlternates, getServices } from '../../utils/content';
-import { ogImageFor, projectNode } from '../../utils/seo';
+import { faqNode, ogImageFor, projectNode } from '../../utils/seo';
 import '../../styles/article.css';
 
 interface Props {
@@ -22,12 +22,12 @@ const { entry, lang } = Astro.props;
 const t = useTranslations(lang);
 const { Content } = await render(entry);
 const alternates = await getAlternates('projects', entry);
-const { title, description, draft, date, updated, tags, stack, codeUrl, demoUrl, image, imageAlt } = entry.data;
+const { title, description, draft, date, updated, tags, stack, codeUrl, demoUrl, image, imageAlt, faq } = entry.data;
 const path = `projects/${entrySlug(entry.id)}/`;
 // Services qui citent ce projet dans leur champ projects (le premier sert au bouton de commande).
 const relatedServices = (await getServices(lang)).filter((service) => service.data.projects.includes(entry.data.translationKey));
 const ogImage = await ogImageFor(image, imageAlt);
-const schema = [projectNode({ lang, path, title, description, date, updated, tags, stack, codeUrl, imageUrl: ogImage?.url })];
+const schema = [projectNode({ lang, path, title, description, date, updated, tags, stack, codeUrl, demoUrl, imageUrl: ogImage?.url }), ...(faq.length > 0 ? [faqNode(faq)] : [])];
 ---
 
 <BaseLayout
@@ -54,6 +54,20 @@ const schema = [projectNode({ lang, path, title, description, date, updated, tag
     <div class="mt-10"><ProjectFacts data={entry.data} lang={lang} /></div>
 
     <div class="prose-article mt-10"><Content /></div>
+
+    {faq.length > 0 && (
+      <section class="mt-14" aria-labelledby="project-faq">
+        <h2 id="project-faq" class="text-2xl font-semibold">{t('service.faq.heading')}</h2>
+        <div class="mt-4 space-y-3">
+          {faq.map((item) => (
+            <details class="glass hud-card faq-item px-6 py-4">
+              <summary class="cursor-pointer text-lg font-semibold">{item.question}</summary>
+              <p class="mt-3 text-muted">{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
 
     {relatedServices.length > 0 && (
       <section class="mt-14" aria-labelledby="project-service">

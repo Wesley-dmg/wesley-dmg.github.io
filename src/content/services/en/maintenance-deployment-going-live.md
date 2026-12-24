@@ -34,7 +34,7 @@ faq:
   - { question: "How are updates done without risk?", answer: "Automatic checks run before each release, and a rollback plan lets you return to the previous version if needed." }
   - { question: "What does maintenance include?", answer: "Error monitoring, updates and fixes, according to what we agree on together. The scope is written down before starting." }
   - { question: "What is not included?", answer: "Hosting, domain name and third-party tool fees are not included by default. We clarify each point before starting." }
-projects: ["sgu"]
+projects: ["sgu", "dmg-corporate"]
 related: ["service-web-application", "service-backend-rest-api", "service-business-website"]
 ---
 

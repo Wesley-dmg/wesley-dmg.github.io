@@ -35,6 +35,7 @@ faq:
   - { question: "Combien de pages le site comprend-il ?", answer: "Cela dépend de votre activité. En général : une page d'accueil, une page par offre principale, une page à propos et une page contact. Nous fixons la liste ensemble au départ." }
   - { question: "Mon site sera-t-il visible sur Google ?", answer: "Je prépare les titres, les descriptions et la structure des pages pour les moteurs de recherche. Personne ne peut garantir une position précise, mais un site clair et rapide donne de bonnes bases." }
   - { question: "Combien de temps faut-il ?", answer: "Le délai dépend du nombre de pages et de la rapidité de vos retours sur les textes et les photos. Nous le convenons ensemble avant de commencer." }
+projects: ["dmg-corporate"]
 related: ["service-online-store", "service-web-application", "service-maintenance-deployment"]
 ---
 

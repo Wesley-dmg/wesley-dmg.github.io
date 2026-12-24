@@ -18,7 +18,7 @@ const t = useTranslations(lang);
 // Six services principaux sur l'accueil (les 10 sont sur la page Services) : site vitrine, boutique, gestion, API, IA, automatisation.
 const homeServiceKeys = ['service-business-website', 'service-online-store', 'service-business-management-software', 'service-backend-rest-api', 'service-ai-integration', 'service-process-automation'];
 const allServices = await getByKeys('services', lang, homeServiceKeys);
-const projects = (await getPublished('projects', lang)).slice(0, 3);
+const projects = (await getPublished('projects', lang)).slice(0, 4);
 const posts = (await getPublished('blog', lang)).slice(0, 3);
 // Roulette « Quelle IA voulez-vous brancher ? » masquée temporairement (demande de Jorys).
 // Pour la réactiver : passer showSlot à true (ModelSlot.astro, les logos et les clés i18n home.slot.* sont conservés).
