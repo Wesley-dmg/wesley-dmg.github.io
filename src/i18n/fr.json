@@ -249,9 +249,6 @@
   "services.family2.intro": "La partie invisible d'une application, et l'IA ajoutée à ce que vous avez déjà.",
   "services.family3.title": "Automatisation, données et mise en ligne",
   "services.family3.intro": "Gagner du temps, collecter des données et garder vos applications en ligne.",
-  "services.advice.cta": "Je ne sais pas quel service choisir",
-  "services.advice.hint": "Dites-moi simplement ce que vous voulez faire : je vous oriente vers la bonne solution.",
-  "services.advice.message": "Bonjour Wesley, je ne sais pas quel service choisir pour mon besoin. Voici ce que je voudrais faire : ",
   "services.want.heading": "Vous voulez… quel service ?",
   "services.want.1": "Être trouvé sur Google et présenter mon activité",
   "services.want.2": "Vendre mes produits en ligne",
@@ -332,5 +329,8 @@
   "install.go": "Installer",
   "install.later": "Plus tard",
   "install.ios": "Touchez le bouton Partager, puis « Sur l’écran d’accueil ».",
-  "install.menu": "Ouvrez le menu de votre navigateur, puis choisissez « Installer l’application »."
+  "install.menu": "Ouvrez le menu de votre navigateur, puis choisissez « Installer l’application ».",
+  "photo.home.alt": "Une développeuse montre du code sur un ordinateur portable à un collègue, dans un bureau partagé",
+  "photo.team.alt": "Une équipe de développeurs travaille sur du code autour d’une table, avec plusieurs ordinateurs portables",
+  "photo.code.alt": "Un développeur écrit du code sur un ordinateur portable"
 }

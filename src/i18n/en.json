@@ -249,9 +249,6 @@
   "services.family2.intro": "The invisible part of an application, and AI added to what you already have.",
   "services.family3.title": "Automation, data and going live",
   "services.family3.intro": "Save time, collect data and keep your applications online.",
-  "services.advice.cta": "I do not know which service to choose",
-  "services.advice.hint": "Just tell me what you want to do and I will point you to the right solution.",
-  "services.advice.message": "Hello Wesley, I do not know which service to choose for my need. Here is what I would like to do: ",
   "services.want.heading": "You want… which service?",
   "services.want.1": "To be found on Google and present my business",
   "services.want.2": "To sell my products online",
@@ -332,5 +329,8 @@
   "install.go": "Install",
   "install.later": "Later",
   "install.ios": "Tap the Share button, then “Add to Home Screen”.",
-  "install.menu": "Open your browser menu, then choose “Install app”."
+  "install.menu": "Open your browser menu, then choose “Install app”.",
+  "photo.home.alt": "A developer shows code on a laptop to a colleague in a shared office",
+  "photo.team.alt": "A team of developers works on code around a table with several laptops",
+  "photo.code.alt": "A developer writes code on a laptop"
 }

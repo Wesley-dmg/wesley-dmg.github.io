@@ -3,11 +3,8 @@ import Banner from '../ui/Banner.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GlassCard from '../ui/GlassCard.astro';
 import CallToAction from '../ui/CallToAction.astro';
-import Button from '../ui/Button.astro';
 import { useTranslations, localizedPath, type Lang, type TranslationKey } from '../../i18n/utils';
 import { getServices, entrySlug } from '../../utils/content';
-import { contact } from '../../utils/site';
-import { whatsappUrl } from '../../scripts/whatsapp';
 import { faqNode } from '../../utils/seo';
 
 interface Props { lang: Lang }
@@ -63,12 +60,6 @@ const link = (id: string) => localizedPath(lang, `services/${entrySlug(id)}/`);
       <Banner variant="photo">
       <h1 id="services-title" class="text-4xl font-semibold md:text-5xl">{t('services.heading')}</h1>
       <p class="mt-4 max-w-2xl text-lg text-muted">{t('services.intro')}</p>
-      {contact.whatsapp && (
-        <div class="mt-6">
-          <Button href={whatsappUrl(contact.whatsapp, t('services.advice.message'))} variant="primary">{t('services.advice.cta')}</Button>
-          <p class="mt-3 text-sm text-muted">{t('services.advice.hint')}</p>
-        </div>
-      )}
       </Banner>
     </section>
 
