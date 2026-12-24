@@ -41,7 +41,7 @@ related: ["service-ai-chatbots", "service-process-automation", "service-backend-
 
 Le but est une amélioration petite et mesurable, pas une vitrine d'IA. J'ajoute la fonction à côté de votre application, souvent comme service séparé, pour que votre code existant reste tel quel.
 
-Wassa (un assistant avec validation humaine, MVP) et ragkit (une boîte à outils RAG modulaire, en cours) montrent ma manière de travailler. Les deux pages disent ce qui est terminé et ce qui ne l'est pas.
+Wassa (un assistant avec validation humaine, MVP) et ragkit (un assistant qui répond à partir de vos documents en citant ses sources, en cours) montrent ma manière de travailler.
 
 Choisir entre Claude et OpenAI dépend de la tâche, du coût et de vos contraintes ; la comparaison liée explique les critères.
 

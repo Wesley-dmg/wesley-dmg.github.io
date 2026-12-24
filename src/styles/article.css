@@ -80,6 +80,15 @@
   .prose-article figure img[src$=".svg"] { max-width: none; width: 760px; }
 }
 
+/* Fiche projet : l'essentiel en trois colonnes, et captures de téléphone côte à côte. */
+.project-summary { display: grid; gap: 1.25rem; }
+.project-summary > div { border-left: 3px solid #d9b36c; padding-left: 1rem; }
+.project-summary dt { font-weight: 700; color: #e3c27a; }
+.project-summary dd { margin-top: 0.25rem; line-height: 1.5; }
+@media (min-width: 640px) { .project-summary { grid-template-columns: repeat(3, 1fr); } }
+.prose-article .figure-phones { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 34rem; margin-inline: auto; }
+.prose-article .figure-phones img { border: 1px solid rgb(255 255 255 / 0.18); border-radius: 1.25rem; }
+
 /* Formats d'image, utilisables en HTML dans le fichier Markdown. */
 .prose-article .figure-wide {
   width: min(100vw - 2rem, 60rem);

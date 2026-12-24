@@ -49,6 +49,8 @@ const projects = defineCollection({
         result: z.string().optional(),
         demoUrl: z.url({ protocol: /^https$/ }).optional(),
         codeUrl: z.url({ protocol: /^https$/ }).optional(),
+        /** L'essentiel en trois phrases, affiché en haut de la fiche. Facultatif. */
+        summary: z.object({ need: z.string(), solution: z.string(), result: z.string() }).optional(),
         /** Questions fréquentes (réponses factuelles), reprises en JSON-LD FAQPage. Facultatif. */
         faq: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
         featured: z.boolean().default(false),

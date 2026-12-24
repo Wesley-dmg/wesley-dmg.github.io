@@ -41,7 +41,7 @@ related: ["service-ai-chatbots", "service-process-automation", "service-backend-
 
 The goal is a small, measurable improvement rather than an AI showcase. I add the feature next to your application, often as a separate service, so your existing code stays as it is.
 
-Wassa (an assistant with human approval, MVP) and ragkit (a modular RAG toolkit, in progress) show how I work on this. Both pages say what is finished and what is not.
+Wassa (an assistant with human approval, MVP) and ragkit (an assistant that answers from your documents and cites its sources, in progress) show how I work on this.
 
 Choosing between Claude and OpenAI depends on the task, the cost and your constraints; the linked comparison explains the criteria.
 

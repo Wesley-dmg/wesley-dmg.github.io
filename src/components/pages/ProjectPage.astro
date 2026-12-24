@@ -22,7 +22,7 @@ const { entry, lang } = Astro.props;
 const t = useTranslations(lang);
 const { Content } = await render(entry);
 const alternates = await getAlternates('projects', entry);
-const { title, description, draft, date, updated, tags, stack, codeUrl, demoUrl, image, imageAlt, faq } = entry.data;
+const { title, description, draft, date, updated, tags, stack, codeUrl, demoUrl, image, imageAlt, faq, summary } = entry.data;
 const path = `projects/${entrySlug(entry.id)}/`;
 // Services qui citent ce projet dans leur champ projects (le premier sert au bouton de commande).
 const relatedServices = (await getServices(lang)).filter((service) => service.data.projects.includes(entry.data.translationKey));
@@ -48,6 +48,14 @@ const schema = [projectNode({ lang, path, title, description, date, updated, tag
     <h1 class="mt-6 text-4xl font-semibold text-balance md:text-5xl">{title}</h1>
     <p class="mt-4 text-lg text-muted">{description}</p>
     </Banner>
+
+    {summary && (
+      <dl class="project-summary mt-6">
+        {(['need', 'solution', 'result'] as const).map((key) => (
+          <div><dt>{t(`project.summary.${key}`)}</dt><dd>{summary[key]}</dd></div>
+        ))}
+      </dl>
+    )}
 
     {demoUrl && <div class="mt-6"><Button href={demoUrl} variant="primary">{t('project.demo.cta')}</Button></div>}
 
