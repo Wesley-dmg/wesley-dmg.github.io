@@ -30,7 +30,7 @@ Django. Prévus pour la version 2 (non construite) : Crawl4AI, Playwright.
 
 ## Statut
 
-En préparation. Le code n’existe pas encore ; cette page passera à « en cours » quand il existera.
+En préparation. Le code n’est pas encore écrit.
 
 ## Lien
 

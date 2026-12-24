@@ -41,8 +41,8 @@ projects: ["quantix", "sgu", "telecom-compliance-platform"]
 related: ["service-web-application", "service-process-automation", "service-maintenance-deployment"]
 ---
 
-Le sur-mesure se justifie quand votre processus est spécifique et qu'un produit standard imposerait des compromis. Les exemples documentés sur ce site sont Quantix (stock et caisse), SGU (API de gestion universitaire) et une plateforme de conformité de sites télécoms ; leurs pages décrivent ce que fait chacun.
+Le sur-mesure se justifie quand votre processus est spécifique et qu'un produit standard imposerait des compromis. J'ai par exemple travaillé sur Quantix (stock et caisse), SGU (API de gestion universitaire) et une plateforme de conformité de sites télécoms.
 
 Je commence par comprendre comment le travail se fait aujourd'hui. Ensuite seulement je décide quoi construire, car un outil qui copie un mauvais processus ne fait que l'accélérer.
 
-Les prix ne sont pas affichés sur cette page : ils dépendent du périmètre, discuté lors du premier échange.
+Le prix dépend de ce que le logiciel doit faire. Nous en parlons dès le premier échange.

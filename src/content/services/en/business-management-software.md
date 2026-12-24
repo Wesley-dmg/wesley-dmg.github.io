@@ -41,8 +41,8 @@ projects: ["quantix", "sgu", "telecom-compliance-platform"]
 related: ["service-web-application", "service-process-automation", "service-maintenance-deployment"]
 ---
 
-Custom software makes sense when your process is specific and a standard product would force compromises. Documented examples on this site are Quantix (stock and cash register), SGU (university management API) and a compliance platform for telecom sites; their pages describe what each one does.
+Custom software makes sense when your process is specific and a standard product would force compromises. For example, I have worked on Quantix (stock and cash register), SGU (university management API) and a compliance platform for telecom sites.
 
 I start by understanding how the work is done today. Only then do I decide what to build, because a tool that mirrors a bad process only makes it faster.
 
-Prices are not listed on this page: they depend on the scope, discussed during the first conversation.
+The price depends on what the software has to do. We discuss it in the first conversation.
