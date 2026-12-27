@@ -82,7 +82,7 @@ Référence : le cahier des charges complet est dans `../cahier-des-charges/` (h
 
 ## Application installable et logo (24/12/2026)
 - Logo WD d'un seul trait : `components/ui/Logo.astro` ; icônes et favicon fabriqués par `node scripts/make-icons.mjs` (même tracé, à garder identique).
-- PWA : manifeste par langue (`src/pages/app/[lang].webmanifest.ts`), `public/sw.js` (pages : réseau d'abord ; `/_astro/` : copie d'abord), `public/offline.html`. Changer les noms de cache dans `sw.js` si sa logique change.
+- PWA : manifeste par langue (`src/pages/app/[lang].webmanifest.ts`), `public/sw.js` (pages : réseau d'abord ; `/_astro/` : copie d'abord), `public/offline.html`. Hors connexion : toutes les pages de la langue sont copiées d'avance (listes `/hors-ligne-<langue>.json` écrites par `astro.config.mjs`) et un message du formulaire écrit sans réseau part au retour (`OfflineSync.astro`, cache `envoi-v1`). Changer les noms de cache dans `sw.js` si sa logique change.
 - Message d'installation : `components/ui/InstallPrompt.astro`, 2,5 s après l'arrivée, encart non bloquant, 14 jours de pause après « Plus tard ».
 - Réseaux sociaux : icônes dans le pied de page, À propos et Contact ; pas dans le menu du haut (demande de Jorys).
 - Cartes : plus d'icône œil. Une ligne « Voir plus » (« Lire l'article » pour le blog) en bas, toute la carte est cliquable ; « Voir la démo » s'ajoute si le projet a un `demoUrl`. Image normale au repos, fondue au survol. Titres de projets en police de code (`.project-title`).

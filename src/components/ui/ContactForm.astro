@@ -16,7 +16,7 @@ const field = 'mt-1 w-full rounded-xl border border-glass-border bg-glass px-4 p
   <h2 id="form-title" class="text-2xl font-semibold">{t('contact.form.heading')}</h2>
 
   {formEndpoint ? (
-    <form method="POST" action={formEndpoint} class="mt-6 grid gap-5">
+    <form method="POST" action={formEndpoint} class="mt-6 grid gap-5" data-offline-form>
       {isWeb3Forms && web3formsKey && (
         <>
           <input type="hidden" name="access_key" value={web3formsKey} />

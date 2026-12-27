@@ -1,0 +1,126 @@
+---
+// Hors connexion : demande au service worker (public/sw.js) de garder toutes les pages de la langue, et met de côté
+// un message écrit sans réseau. Il part au retour de la connexion ; en ligne, le formulaire s'envoie comme d'habitude.
+import { useTranslations, localizedPath, type Lang } from '../../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<div
+  class="offline-note" role="status" data-offline-note data-lang={lang}
+  data-auto={t('offline.auto')} data-reopen={t('offline.reopen')} data-sent={t('offline.sent')} data-confirm={t('offline.confirm')} data-check={t('offline.check')} data-failed={t('offline.failed')}
+>
+  <p data-offline-text></p>
+  <a href={localizedPath(lang, 'contact/')} data-offline-link hidden>{t('offline.open')}</a>
+</div>
+
+<style>
+  .offline-note { position: fixed; z-index: 60; right: 1rem; bottom: 1rem; left: 1rem; max-width: 30rem; margin-inline: auto; border: 1px solid #d9b36c; border-radius: 1.25rem; background: #1b1512; color: #fff; line-height: 1.5; box-shadow: 0 16px 50px rgb(0 0 0 / 0.7); }
+  .offline-note:not(.is-on) { border: 0; box-shadow: none; pointer-events: none; }
+  .offline-note.is-on { padding: 1rem 1.25rem; }
+  .offline-note a { display: inline-block; padding-block: 0.6rem; color: #e3c27a; text-decoration: underline; text-underline-offset: 3px; }
+  .offline-note a[hidden] { display: none; }
+  :global(body:has(.offline-note.is-on) .install) { visibility: hidden; }
+</style>
+
+<script>
+  interface Waiting { action: string; fields: [string, string][]; refused?: boolean }
+  type SyncRegistration = ServiceWorkerRegistration & { sync?: { register(tag: string): Promise<void> } };
+
+  const OUTBOX = 'envoi-v1';
+  const note = document.querySelector<HTMLElement>('[data-offline-note]');
+  const text = note?.querySelector<HTMLElement>('[data-offline-text]');
+  const link = note?.querySelector<HTMLAnchorElement>('[data-offline-link]');
+  const form = document.querySelector<HTMLFormElement>('form[data-offline-form]');
+  let timer = 0;
+
+  const say = (key: 'auto' | 'reopen' | 'sent' | 'confirm' | 'check' | 'failed') => {
+    if (!note || !text || !link) return;
+    window.clearTimeout(timer);
+    text.textContent = note.dataset[key] ?? '';
+    link.hidden = key !== 'confirm';
+    note.classList.add('is-on');
+    if (key !== 'confirm') timer = window.setTimeout(() => { note.classList.remove('is-on'); text.textContent = ''; }, 12000);
+  };
+
+  const waiting = async (): Promise<[Request, Waiting][]> => {
+    if (!(await caches.has(OUTBOX))) return [];
+    const box = await caches.open(OUTBOX);
+    return Promise.all((await box.keys()).map(async (key) => [key, await (await box.match(key))!.json()] as [Request, Waiting]));
+  };
+
+  /** Vrai si le site répond : `navigator.onLine` ne suffit pas (Wi-Fi sans Internet). */
+  const connected = async () => {
+    if (!navigator.onLine) return false;
+    try { return (await fetch('/offline.html', { method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(5000) })).ok; } catch { return false; }
+  };
+
+  if (note && 'serviceWorker' in navigator && 'caches' in window && import.meta.env.PROD) {
+    const lang = note.dataset.lang;
+    let refusedKey: Request | null = null;
+
+    const wake = async () => { (await navigator.serviceWorker.ready).active?.postMessage({ type: 'envoyer' }); };
+
+    /** Message refusé par le service d'envoi : on le remet dans le formulaire, ou on propose d'y aller. */
+    const review = async () => {
+      const found = (await waiting()).find(([, item]) => item.refused);
+      if (!found) return;
+      if (!form) return say('confirm');
+      refusedKey = found[0];
+      for (const [name, value] of found[1].fields) {
+        const field = form.elements.namedItem(name);
+        if ((field instanceof HTMLInputElement && ['text', 'email'].includes(field.type)) || field instanceof HTMLTextAreaElement) field.value = value;
+      }
+      say('check');
+    };
+
+    navigator.serviceWorker.addEventListener('message', ({ data }) => {
+      if (data === 'envoye') say('sent');
+      if (data === 'a-confirmer') void review();
+    });
+    window.addEventListener('online', () => void wake());
+
+    window.addEventListener('load', () => {
+      void (async () => {
+        await review();
+        if ((await waiting()).some(([, item]) => !item.refused)) await wake();
+      })().catch(() => {});
+
+      // Copie des pages : une fois par visite, après le chargement, jamais en mode économie de données.
+      const network = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+      if (network?.saveData || /2g/.test(network?.effectiveType ?? '')) return;
+      window.setTimeout(async () => {
+        const key = `hors-ligne-${lang}`;
+        try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch { /* sans stockage : on demande quand même */ }
+        (await navigator.serviceWorker.ready).active?.postMessage({ type: 'preparer', lang });
+      }, 3000);
+    });
+
+    let busy = false;
+    form?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (busy) return;
+      busy = true;
+      try {
+        if (await connected()) {
+          if (refusedKey) await (await caches.open(OUTBOX)).delete(refusedKey);
+          form.submit();
+          return;
+        }
+        const fields = [...new FormData(form)].map(([name, value]) => [name, String(value)] as [string, string]);
+        if (fields.some(([name, value]) => (name === '_gotcha' || name === 'botcheck') && value)) return;
+        const item: Waiting = { action: form.action, fields };
+        await (await caches.open(OUTBOX)).put(`/envoi/${Date.now()}`, new Response(JSON.stringify(item)));
+        form.reset();
+        const registration = (await navigator.serviceWorker.getRegistration()) as SyncRegistration | undefined;
+        const automatic = await (registration?.sync?.register('envoi').then(() => true, () => false) ?? false);
+        say(automatic ? 'auto' : 'reopen');
+      } catch {
+        say('failed');
+      } finally {
+        busy = false;
+      }
+    });
+  }
+</script>

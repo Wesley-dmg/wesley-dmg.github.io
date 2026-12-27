@@ -1,4 +1,5 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
@@ -39,6 +40,25 @@ function blogLastmod(pathname) {
   const found = text.match(/^updated:\s*(\d{4}-\d{2}-\d{2})/m) ?? text.match(/^date:\s*(\d{4}-\d{2}-\d{2})/m);
   return found ? found[1] : undefined;
 }
+
+/** Écrit /hors-ligne-<langue>.json : les pages (avec une empreinte) et les fichiers que public/sw.js garde hors connexion. */
+const offlineLists = {
+  name: 'listes-hors-ligne',
+  hooks: {
+    'astro:build:done': ({ dir, pages }) => {
+      const files = readdirSync(new URL('_astro/', dir))
+        .filter((name) => /\.(css|js)$/.test(name) || (/\.woff2$/.test(name) && !/-(latin-ext|cyrillic|greek|vietnamese)/.test(name)))
+        .map((name) => `/_astro/${name}`);
+      for (const lang of ['fr', 'en']) {
+        const list = pages.filter(({ pathname }) => pathname.startsWith(`${lang}/`)).map(({ pathname }) => {
+          const html = readFileSync(new URL(`${pathname}index.html`, dir));
+          return [`/${pathname}`, createHash('sha256').update(html).digest('hex').slice(0, 10)];
+        });
+        writeFileSync(new URL(`hors-ligne-${lang}.json`, dir), JSON.stringify({ files, pages: Object.fromEntries(list) }));
+      }
+    },
+  },
+};
 
 export default defineConfig({
   site: 'https://wesley-dmg.github.io',
@@ -85,6 +105,7 @@ export default defineConfig({
     },
   },
   integrations: [
+    offlineLists,
     sitemap({
       i18n: { defaultLocale: 'en', locales: { en: 'en', fr: 'fr' } },
       // La page 404 et la redirection racine (noindex) n'ont pas leur place dans le sitemap.
