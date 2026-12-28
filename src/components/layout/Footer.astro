@@ -1,7 +1,7 @@
 ---
 import { useTranslations, localizedPath, type Lang } from '../../i18n/utils';
 import { pageLinks } from '../../i18n/nav';
-import { SITE_NAME } from '../../utils/site';
+import { companyUrl, SITE_NAME } from '../../utils/site';
 import SocialLinks from '../ui/SocialLinks.astro';
 
 interface Props {
@@ -28,7 +28,8 @@ const year = new Date().getFullYear();
 
     {legalLinks.length > 0 && (
       <nav aria-label={t('footer.legal')}>
-        <ul class="flex gap-5">
+        <ul class="flex flex-wrap gap-5">
+          <li><a href={`${companyUrl}/${lang}/`} class="text-muted transition hover:text-ink">DMG Corporate</a></li>
           {legalLinks.map((link) => (
             <li><a href={localizedPath(lang, link.path)} class="text-muted transition hover:text-ink">{t(link.label)}</a></li>
           ))}

@@ -9,6 +9,9 @@ export const profiles = {
   codeurSecond: 'https://www.codeur.com/-wesleyd',
 } as const;
 
+/** Société de Wesley, liée en pied de page (chaque site renvoie vers l'autre). */
+export const companyUrl = 'https://dmg-corporate.github.io';
+
 export const contact = {
   // WhatsApp validé par Wesley (15/12/2026). À tester sur un téléphone avant la mise en ligne.
   whatsapp: '+229 01 97 06 44 33',

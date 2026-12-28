@@ -22,8 +22,11 @@ const trust = lang === 'fr'
   <Image src={bureau} alt={t('photo.home.alt')} widths={[640, 1280, 2000]} sizes="(min-width: 768px) 72vw, 100vw" quality={75} format="webp" loading="eager" fetchpriority="high" class="photo-hero-img" />
   <div class="mx-auto w-full max-w-6xl">
     <div class="max-w-xl">
-      <p class="font-semibold text-cyan">Wesley Domingo · {t('site.role')}</p>
-      <h1 id="hero-title" class="mt-4 text-4xl text-balance md:text-5xl">{t('home.hero.title')}</h1>
+      {/* Le nom et le métier font partie du titre principal : c'est la réponse à une recherche sur « Wesley Domingo ». */}
+      <h1 id="hero-title" class="text-4xl text-balance md:text-5xl">
+        <span class="mb-4 block font-sans text-base font-semibold leading-normal tracking-normal text-cyan">{lang === 'fr' ? 'Wesley Domingo, développeur Python et Django au Bénin' : 'Wesley Domingo, Python and Django developer in Benin'}<span class="sr-only">. </span></span>
+        {t('home.hero.title')}
+      </h1>
       <p class="mt-5 text-lg text-pearl">{t('home.hero.subtitle')}</p>
       <ul class="trust mt-6">{trust.map(([value, label]) => <li><strong>{value}</strong> <span>{label}</span></li>)}</ul>
       <div class="btn-row mt-8">
