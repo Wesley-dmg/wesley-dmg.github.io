@@ -12,4 +12,6 @@ Conditions d'usage commercial : **non vérifiées**. Les conditions de Figma pou
 Anciens fonds (photos Unsplash, usage libre) : accueil par Rob Wingate (unsplash.com/photos/XG5q_aosoPo), blog par I'M ZION (unsplash.com/photos/rVcxGBT80j8). Remplacés car trop sombres.
 
 ## Photos du thème du 23/12/2026 (dossier home/)
-Unsplash, licence gratuite (unsplash.com/license) : code.jpg (unsplash.com/photos/tWjzmNXKup4), equipe.jpg (/YgOCJz9uGMk), formation.jpg (/IgUR1iX0mqM). Provisoires : à remplacer par des photos de Wesley.
+Unsplash, licence gratuite (unsplash.com/license) : code.jpg (unsplash.com/photos/tWjzmNXKup4), equipe.jpg (/YgOCJz9uGMk). Provisoires : à remplacer par des photos de Wesley.
+
+Photos personnelles de Wesley Domingo : home/wesley-domingo-developpeur-python-django.jpg (5 août 2025, image de vidéo, retournée ; retouche légère de lumière et de netteté), images/profile/wesley-domingo-portrait.jpg et public/wesley-domingo.jpg (7 août 2025).

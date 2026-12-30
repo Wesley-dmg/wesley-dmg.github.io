@@ -36,6 +36,7 @@ export function personNode(): JsonLdNode {
     name: SITE_NAME,
     url: localizedUrl(defaultLang),
     jobTitle: languages.map((code) => useTranslations(code)('site.role')),
+    image: `${siteRoot()}wesley-domingo.jpg`,
     sameAs: Object.values(profiles),
   };
 }
